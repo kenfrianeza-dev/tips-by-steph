@@ -1,0 +1,8 @@
+/opt/nextjs-prisma-postgres-boilerplate/CONTRIBUTING.md
+/opt/nextjs-prisma-postgres-boilerplate/README.md
+/opt/nextjs-prisma-postgres-boilerplate/build_output.txt
+/opt/nextjs-prisma-postgres-boilerplate/public/file.svg
+/opt/nextjs-prisma-postgres-boilerplate/public/globe.svg
+/opt/nextjs-prisma-postgres-boilerplate/public/next.svg
+/opt/nextjs-prisma-postgres-boilerplate/public/vercel.svg
+/opt/nextjs-prisma-postgres-boilerplate/public/window.svg
