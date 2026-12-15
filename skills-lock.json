@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "next-bundle-optimizer": {
+      "commit": "3db107b42c7ba3209ba09b9018c8f233f10815d3",
+      "computedHash": "8ef981aad74d41ef05808d2a4147a0e741126203b6144594e59fef541d68eba8",
+      "skillPath": "skills/next-bundle-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-cache-components-adoption": {
+      "commit": "3db107b42c7ba3209ba09b9018c8f233f10815d3",
+      "computedHash": "faf158a901777faa978d0999ee785a6579ee22eea2f43447962d0b53ff183b14",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-cache-components-optimizer": {
+      "commit": "3db107b42c7ba3209ba09b9018c8f233f10815d3",
+      "computedHash": "fb37bb1709345039ee9e172ad97df5e80d49c6066f57ba00fb80e660fac3a85f",
+      "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-dev-loop": {
+      "commit": "3db107b42c7ba3209ba09b9018c8f233f10815d3",
+      "computedHash": "7295a064e578716744de10dd24bff2b9a289354bb7c0fa525330201d44696b6c",
+      "skillPath": "skills/next-dev-loop/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-performance": {
+      "commit": "3db107b42c7ba3209ba09b9018c8f233f10815d3",
+      "computedHash": "2fb210201ecac38fa78da58ddeab7df296212f9522426ab4f69a010521c33123",
+      "skillPath": "skills/next-performance/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "e6e247e855b0a72d056db5645541a39399ddf6da",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "tailwind": {
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "computedHash": "042d71f31e9a51b38a5d33679ccd614a0f5f97ed087a39bcbe3c12b3962482fa",
+      "skillPath": "skills/.curated/tailwind/SKILL.md",
+      "source": "pproenca/dot-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
