@@ -24,7 +24,7 @@ All in **one Next.js app** with role-gated route groups.
 | Styling | Tailwind CSS (mobile-first) |
 | QR Generation | `qrcode.react` (SVG) + `qrcode` (PNG download) |
 | QR Scanning | `html5-qrcode` or `@zxing/browser` |
-| Auth (admin only) | NextAuth or Supabase Auth |
+| Auth (admin only) | Existing JWT (`lib/auth.ts`) |
 | Hosting | Vercel |
 
 ---
@@ -108,12 +108,22 @@ model BookingAttempt {
   id        String   @id @default(uuid())
   ip        String
   createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid())
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
 }
 
 model AuditLog {
   id         String   @id @default(uuid())
   action     String   // "REDEEM", "APPROVE", "DECLINE"
-  customerId String
+  customerId String?
   meta       String?  // JSON string for extra context
   createdAt  DateTime @default(now())
 }
@@ -153,9 +163,15 @@ flowchart TD
 
 **Anti-abuse built into this flow:**
 - **Rate limit** `POST /api/book` per IP, max 3 attempts/hour. Count `BookingAttempt` rows for that IP with `createdAt > now - 1h`. Reject with 429 when the count is already 3 or more, and insert a row on every attempt. No cleanup job in the MVP.
-- **Phone validation** — require valid PH mobile format (`09XXXXXXXXX`) before hitting the DB.
-- **File size/type guard** — accept only `image/*`, max 4MB (under Vercel's 4.5MB serverless body limit). The form blocks submit above 4MB. The API rejects with 413.
+- **Phone validation** — exactly 11 digits, PH mobile format (`09XXXXXXXXX`), before hitting the DB.
+- **Email validation** — required, at most 254 characters, checked with `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` on the client and again in `POST /api/book`. `inputMode="email"` only switches the mobile keyboard.
+- **Name** — required, at most 100 characters.
+- **File size/type guard** — PNG or JPEG only, max 4MB (under Vercel's 4.5MB serverless body limit). The form blocks submit above 4MB. The API rejects with 413. The API checks magic bytes (`89 50 4E 47` for PNG, `FF D8 FF` for JPEG), not the MIME type.
 - **Duplicate slot check** — if the slot is already full (`booked >= capacity`), reject before creating the record.
+
+### Auth
+
+`POST /login` rate-limits to 5 attempts/hour per IP using `LoginAttempt` rows (same pattern as `BookingAttempt`). Returns 429 when the count is already >= 5. Insert a row on every attempt.
 
 ### 2. Admin Review Flow
 
@@ -244,7 +260,7 @@ flowchart TD
 | **Customer UUID** (not raw phone) in loyalty QR | Privacy, stability (phone can change), non-enumerable. |
 | **Dedicated `/admin/scan` page** (not QR → customer page) | Preserves admin context, prevents accidental double-stamp, faster workflow. |
 | **30s cooldown** on stamp API | Prevents accidental double-stamps. |
-| **15s client-side polling** for loyalty page | Simpler than websockets for MVP. Customer sees update within ~15s. |
+| **15s client-side polling** for loyalty page | Simpler than websockets for MVP. `GET /api/loyalty/[customerId]/points` returns `{ points: number }` only. |
 | **QR encodes a URL** (not raw data) | Scanner just extracts the UUID from the URL. Simple, works with any QR reader. |
 | **`capture="environment"`** on file input | Opens camera directly on mobile for GCash screenshot. |
 | **HTTPS required** | `getUserMedia` (camera) is blocked on HTTP. Vercel provides HTTPS by default. |
@@ -259,6 +275,7 @@ flowchart TD
 - Use **session pooler** (port 6543) for the app, **direct connection** (port 5432) for Prisma CLI/migrations.
 - Prisma connects as `postgres` superuser → **bypasses RLS**. Enforce authorization in server code (API routes / server actions), not RLS.
 - If RLS is needed for the client-facing portal later, use `supabase-js` for user-scoped queries alongside Prisma.
+- `SUPABASE_SERVICE_ROLE_KEY` is server-only. Never prefix it with `NEXT_PUBLIC_`. It must not appear in any client bundle.
 
 ---
 
@@ -271,6 +288,15 @@ flowchart TD
 - Admin scan page: full-viewport camera, large buttons (≥ 56px), haptic feedback
 - Tablet in a stand is the ideal admin scanning setup at a counter
 - No PWA manifest needed for MVP (can add later)
+
+---
+
+## Security
+
+- **CSRF guard:** All mutating admin routes (`POST`, `PUT`, `DELETE` under `/api/loyalty/...` and `/api/reservations/...`) must reject the request if the `X-Requested-With: XMLHttpRequest` header is absent. Implement as a shared helper called at the top of each mutating route handler.
+- **Admin session:** Set the session cookie `maxAge` to 8 hours (one work shift). Add a "Sign out" button in the admin shell that clears the cookie and redirects to `/login`.
+- **Service role key:** `SUPABASE_SERVICE_ROLE_KEY` is server-only. Never prefix it with `NEXT_PUBLIC_`. It must not appear in any client bundle.
+- **XSS guard:** Never render user-submitted values (`name`, `email`) inside `dangerouslySetInnerHTML` or unescaped HTML attributes. Next.js JSX escaping (`{reservation.name}`) is sufficient.
 
 ---
 
