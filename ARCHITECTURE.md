@@ -213,7 +213,7 @@ flowchart TD
 **Edge cases:**
 - **Concurrent redeem + stamp** — use a transaction with a `WHERE loyaltyPoints >= 10` guard. If it fails, the stamp is rejected.
 - **Customer changes phone** — UUID stays the same; admin just updates the `phone` field. QR remains valid.
-- **QR lost** — admin can look up by phone in `/admin/loyalty` and reissue (show the QR again on the customer's loyalty page).
+- **QR lost** — admin looks the customer up on `/admin/loyalty`. Each row shows the loyalty card URL (`/loyalty/{customerId}`), a copy button, a link that opens the card, and a download button that saves the QR as a PNG the admin can send to the customer.
 
 ### 5. Status Tracker
 
