@@ -67,6 +67,7 @@ app/
 model Customer {
   id            String        @id @default(uuid())
   phone         String        @unique
+  email         String
   name          String
   loyaltyPoints Int           @default(0)
   createdAt     DateTime      @default(now())
@@ -79,18 +80,21 @@ model Reservation {
   customerId  String
   customer    Customer @relation(fields: [customerId], references: [id])
   slotId      String
+  slot        Slot     @relation(fields: [slotId], references: [id])
+  service     String   // Manicure, Gel polish, or Nail extensions
   status      Status   @default(PENDING)
-  proofUrl    String   // uploaded GCash screenshot
+  proofUrl    String   // Supabase object path, not a public URL
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
 
 model Slot {
-  id        String @id @default(uuid())
-  date      DateTime
-  time      String
-  capacity  Int    @default(1)
-  booked    Int    @default(0)
+  id           String        @id @default(uuid())
+  date         DateTime
+  time         String
+  capacity     Int           @default(1)
+  booked       Int           @default(0)
+  reservations Reservation[]
 }
 
 model Stamp {
@@ -100,12 +104,28 @@ model Stamp {
   createdAt  DateTime @default(now())
 }
 
+model BookingAttempt {
+  id        String   @id @default(uuid())
+  ip        String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  action     String   // "REDEEM", "APPROVE", "DECLINE"
+  customerId String
+  meta       String?  // JSON string for extra context
+  createdAt  DateTime @default(now())
+}
+
 enum Status {
   PENDING
   APPROVED
   DECLINED
 }
 ```
+
+Reservation events write `action`, `customerId`, and `meta`. The Prisma table already stores admin user audits, so those rows also keep `userId`, `entity`, `entityId`, and `metadata`.
 
 ---
 
@@ -117,7 +137,7 @@ enum Status {
 flowchart TD
     A[Customer opens landing page] --> B[Views calendar / available slots]
     B --> C[Selects slot]
-    C --> D[Fills form: name, phone, service]
+    C --> D[Fills form: name, phone, email, service]
     D --> E[Uploads GCash screenshot]
     E --> F[POST /api/book]
     F --> F1{Rate limit check: max 3/hour per IP}
@@ -132,9 +152,9 @@ flowchart TD
 ```
 
 **Anti-abuse built into this flow:**
-- **Rate limit** `POST /api/book` per IP (e.g., max 3 attempts/hour) — use Vercel's built-in rate limiting or a simple in-memory/Redis counter.
+- **Rate limit** `POST /api/book` per IP, max 3 attempts/hour. Count `BookingAttempt` rows for that IP with `createdAt > now - 1h`. Reject with 429 when the count is already 3 or more, and insert a row on every attempt. No cleanup job in the MVP.
 - **Phone validation** — require valid PH mobile format (`09XXXXXXXXX`) before hitting the DB.
-- **File size/type guard** — accept only `image/*`, max 5MB, reject otherwise.
+- **File size/type guard** — accept only `image/*`, max 4MB (under Vercel's 4.5MB serverless body limit). The form blocks submit above 4MB. The API rejects with 413.
 - **Duplicate slot check** — if the slot is already full (`booked >= capacity`), reject before creating the record.
 
 ### 2. Admin Review Flow
@@ -150,7 +170,9 @@ flowchart TD
 
 **Edge cases handled here:**
 - **Payment proof mismatch** — admin visually verifies the GCash screenshot matches the customer's name/phone. No automated check in MVP.
-- **Slot already taken by the time admin approves** — wrap the status update + slot increment in a **Prisma transaction** with a conditional check (`slot.booked < slot.capacity`). If it fails, mark as `DECLINED` with a note.
+- **Slot already taken by the time admin approves** — wrap the status update + slot increment in a **Prisma transaction** with a conditional check (`slot.booked < slot.capacity`). If it fails, mark as `DECLINED` and return the reason in the response.
+- **Payment proof** — private Supabase Storage object. `/admin/reservations` generates a signed URL with a **60 second** expiry when it renders. Do not cache that URL on the client.
+- **Audit** — approve and decline each write an `AuditLog` row (`APPROVE` or `DECLINE`).
 - **Admin can merge duplicate customers** — if the same person books with two different phone numbers, admin can merge (keep one UUID, update phone, reassign reservations).
 
 ### 3. Loyalty Scan Flow
@@ -184,7 +206,7 @@ flowchart TD
 flowchart TD
     A[Admin scans QR → sees 10/10] --> B[Taps "Redeem"]
     B --> C[Reset loyaltyPoints to 0]
-    C --> D[Log redemption event]
+    C --> D[Write AuditLog action REDEEM]
     D --> E[Customer page updates: 0/10]
 ```
 
@@ -227,7 +249,7 @@ flowchart TD
 | **`capture="environment"`** on file input | Opens camera directly on mobile for GCash screenshot. |
 | **HTTPS required** | `getUserMedia` (camera) is blocked on HTTP. Vercel provides HTTPS by default. |
 | **Prisma transactions** for slot + status updates | Prevents race conditions (two admins approving same slot simultaneously). |
-| **Rate limiting on booking API** | Prevents spam/scraping of the booking endpoint. |
+| **Rate limiting on booking API** | `BookingAttempt` rows in Postgres, max 3 per IP per hour. Works on stateless serverless. |
 
 ---
 
