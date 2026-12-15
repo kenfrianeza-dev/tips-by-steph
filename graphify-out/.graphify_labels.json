@@ -1,1 +1,25 @@
-{"0": "App Shell Navigation", "1": "Login And Session", "2": "Roles And Permissions", "3": "Settings And Errors", "4": "Roles Admin UI", "5": "Dashboard Charts", "6": "Users Admin UI", "7": "Docker Compose", "8": "Breadcrumbs And Nav", "9": "User Menu Avatars", "10": "Runtime Dependencies", "11": "TypeScript Config", "12": "Dev Dependencies", "13": "Component Aliases", "14": "Package Identity", "15": "Login Branding", "16": "Root Layout Theme", "17": "pnpm Workspace", "18": "Vitest Config", "19": "npm Scripts", "20": "ESLint Config", "21": "Prisma Config", "22": "Radix UI Package", "23": "Dropdown Menu Package", "24": "Scroll Area Package", "25": "Select Package", "26": "Tailwind Animate", "27": "PostCSS Config", "28": "Dashboard Action", "29": "Dashboard Client", "30": "Public Action"}
+{
+  "0": "App Shell Navigation",
+  "1": "Login And Session",
+  "2": "Roles And Permissions",
+  "3": "Settings And Errors",
+  "4": "Roles Admin UI",
+  "5": "Dashboard Charts",
+  "6": "Users Admin UI",
+  "7": "Docker Compose",
+  "8": "Breadcrumbs And Nav",
+  "11": "TypeScript Config",
+  "12": "Dev Dependencies",
+  "13": "Component Aliases",
+  "15": "Login Branding",
+  "16": "Root Layout Theme",
+  "17": "pnpm Workspace",
+  "18": "Vitest Config",
+  "19": "npm Scripts",
+  "20": "ESLint Config",
+  "21": "Prisma Config",
+  "27": "PostCSS Config",
+  "28": "Dashboard Action",
+  "29": "Dashboard Client",
+  "30": "Public Action"
+}

@@ -1,0 +1,279 @@
+# Reservation System — MVP Architecture & Plan
+
+## Overview
+
+A reservation system for a small business (e.g., salon/spa) with:
+- **Public landing page** with calendar showing available slots
+- **Guest booking** (no sign-up/sign-in) — customer fills form + uploads GCash screenshot
+- **Admin portal** to view/approve/decline reservations
+- **Digital loyalty card** (QR-based, replaces physical stamp card)
+- **Status tracker** per reservation (UUID-based, no auth)
+
+All in **one Next.js app** with role-gated route groups.
+
+---
+
+## Tech Stack
+
+| Layer | Choice |
+|-------|--------|
+| Framework | Next.js (App Router) |
+| Language | TypeScript |
+| Database | Supabase (Postgres) |
+| ORM | Prisma |
+| Styling | Tailwind CSS (mobile-first) |
+| QR Generation | `qrcode.react` (SVG) + `qrcode` (PNG download) |
+| QR Scanning | `html5-qrcode` or `@zxing/browser` |
+| Auth (admin only) | NextAuth or Supabase Auth |
+| Hosting | Vercel |
+
+---
+
+## Project Structure
+
+```
+app/
+├── (public)/
+│   ├── layout.tsx
+│   ├── page.tsx                    # Landing + calendar (available slots)
+│   └── book/
+│       └── [slotId]/
+│           ├── page.tsx            # Booking form (name, phone, payment proof upload)
+│           └── confirmation/
+│               └── page.tsx        # Status link + "Download your loyalty card" popup
+├── (admin)/
+│   ├── layout.tsx                  # Admin auth guard
+│   ├── reservations/page.tsx       # List + approve/decline
+│   ├── calendar/page.tsx           # Manage availability
+│   ├── loyalty/page.tsx            # View all customers, points
+│   └── scan/page.tsx               # Camera + QR scanner (mobile/tablet)
+├── status/
+│   └── [ref]/page.tsx              # Customer-facing status tracker (UUID, no auth)
+├── loyalty/
+│   └── [customerId]/page.tsx       # Customer-facing loyalty card (stamps UI + QR + download)
+└── api/
+    ├── book/route.ts               # POST: create reservation (no auth)
+    ├── loyalty/[customerId]/
+    │   ├── points/route.ts         # GET: current points (for polling)
+    │   └── stamp/route.ts          # POST: +1 stamp (admin auth, cooldown)
+    └── ...
+```
+
+---
+
+## Database Schema (Prisma)
+
+```prisma
+model Customer {
+  id            String        @id @default(uuid())
+  phone         String        @unique
+  name          String
+  loyaltyPoints Int           @default(0)
+  createdAt     DateTime      @default(now())
+  reservations  Reservation[]
+  stamps        Stamp[]
+}
+
+model Reservation {
+  id          String   @id @default(uuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  slotId      String
+  status      Status   @default(PENDING)
+  proofUrl    String   // uploaded GCash screenshot
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Slot {
+  id        String @id @default(uuid())
+  date      DateTime
+  time      String
+  capacity  Int    @default(1)
+  booked    Int    @default(0)
+}
+
+model Stamp {
+  id         String   @id @default(uuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+enum Status {
+  PENDING
+  APPROVED
+  DECLINED
+}
+```
+
+---
+
+## Key Flows
+
+### 1. Booking Flow
+
+```mermaid
+flowchart TD
+    A[Customer opens landing page] --> B[Views calendar / available slots]
+    B --> C[Selects slot]
+    C --> D[Fills form: name, phone, service]
+    D --> E[Uploads GCash screenshot]
+    E --> F[POST /api/book]
+    F --> F1{Rate limit check: max 3/hour per IP}
+    F1 -->|Exceeded| F2[Reject: 429 Too Many Requests]
+    F1 -->|OK| G{Customer exists by phone?}
+    G -->|Yes| H[upsert: reuse Customer UUID]
+    G -->|No| I[upsert: create new Customer]
+    H --> J[Create Reservation: PENDING]
+    I --> J
+    J --> K[Redirect to /book/slotId/confirmation]
+    K --> L[Shows status link + loyalty card popup]
+```
+
+**Anti-abuse built into this flow:**
+- **Rate limit** `POST /api/book` per IP (e.g., max 3 attempts/hour) — use Vercel's built-in rate limiting or a simple in-memory/Redis counter.
+- **Phone validation** — require valid PH mobile format (`09XXXXXXXXX`) before hitting the DB.
+- **File size/type guard** — accept only `image/*`, max 5MB, reject otherwise.
+- **Duplicate slot check** — if the slot is already full (`booked >= capacity`), reject before creating the record.
+
+### 2. Admin Review Flow
+
+```mermaid
+flowchart TD
+    A[Admin opens /admin/reservations] --> B[Sees list of PENDING bookings]
+    B --> C[Views details: info + proof screenshot]
+    C --> D{Approve or Decline?}
+    D -->|Approve| E[Status → APPROVED, slot booked+1]
+    D -->|Decline| F[Status → DECLINED]
+```
+
+**Edge cases handled here:**
+- **Payment proof mismatch** — admin visually verifies the GCash screenshot matches the customer's name/phone. No automated check in MVP.
+- **Slot already taken by the time admin approves** — wrap the status update + slot increment in a **Prisma transaction** with a conditional check (`slot.booked < slot.capacity`). If it fails, mark as `DECLINED` with a note.
+- **Admin can merge duplicate customers** — if the same person books with two different phone numbers, admin can merge (keep one UUID, update phone, reassign reservations).
+
+### 3. Loyalty Scan Flow
+
+```mermaid
+flowchart TD
+    A[Customer shows QR at counter] --> B[Admin on /admin/scan, camera live]
+    B --> C[Scans QR → extracts Customer UUID from URL]
+    C --> C1{UUID valid / exists?}
+    C1 -->|No| C2[Show "Customer not found"]
+    C1 -->|Yes| D[Shows: name, phone, current stamps, last visit]
+    D --> E{Admin taps +1 Stamp}
+    E --> F{Cooldown check: < 30s since last stamp?}
+    F -->|Yes| G[Reject: 429 "Already stamped recently"]
+    F -->|No| H[Transaction: increment points + create Stamp record]
+    H --> I[Success animation + haptic]
+    I --> J[Reset to scanning state]
+    J --> K[Customer's page auto-updates via 15s poll]
+```
+
+**Anti-abuse built into this flow:**
+- **30-second cooldown** — prevents accidental double-stamps from re-scanning.
+- **Explicit confirm button** — the scan alone does nothing; admin must tap "+1 Stamp".
+- **Recent scans list** — shows last 5 scans below the camera with an "Undo" option (within 10s).
+- **Admin auth required** — `POST /api/loyalty/[id]/stamp` rejects unauthenticated requests.
+- **Invalid UUID handling** — if the QR is corrupted or the customer was deleted, show a clear error, not a crash.
+
+### 4. Loyalty Redemption
+
+```mermaid
+flowchart TD
+    A[Admin scans QR → sees 10/10] --> B[Taps "Redeem"]
+    B --> C[Reset loyaltyPoints to 0]
+    C --> D[Log redemption event]
+    D --> E[Customer page updates: 0/10]
+```
+
+**Edge cases:**
+- **Concurrent redeem + stamp** — use a transaction with a `WHERE loyaltyPoints >= 10` guard. If it fails, the stamp is rejected.
+- **Customer changes phone** — UUID stays the same; admin just updates the `phone` field. QR remains valid.
+- **QR lost** — admin can look up by phone in `/admin/loyalty` and reissue (show the QR again on the customer's loyalty page).
+
+### 5. Status Tracker
+
+```mermaid
+flowchart TD
+    A[Customer opens /status/uuid] --> B{Reservation exists?}
+    B -->|No| C[404: "Reservation not found"]
+    B -->|Yes| D[Show: status, date, time, service]
+    D --> E{Optional: phone verification}
+    E -->|Match| F[Full details]
+    E -->|Mismatch| G["Enter your phone number"]
+```
+
+**Anti-abuse:**
+- **UUID is the gate** — 128-bit, unguessable. No rate limiting needed on the status page itself.
+- **Optional phone check** (second factor) — if you don't want the link to be shareable, require the phone as a query param or small form. The UUID prevents enumeration; the phone prevents sharing.
+- **No PII leak** — the status page only shows the customer's own booking details (name, time, status). No other customer data.
+
+---
+
+## Design Decisions & Rationale
+
+| Decision | Reason |
+|----------|--------|
+| **Single Next.js app** (not two separate deployments) | MVP simplicity: one DB connection, one auth, one deploy. Split later only if needed. |
+| **Guest checkout** (no customer sign-up) | Lower friction; phone number is the identity; industry standard (Resy, OpenTable). |
+| **UUID as "bearer token"** for status page | 128-bit, unguessable. No auth needed for customer to check status. |
+| **Customer UUID** (not raw phone) in loyalty QR | Privacy, stability (phone can change), non-enumerable. |
+| **Dedicated `/admin/scan` page** (not QR → customer page) | Preserves admin context, prevents accidental double-stamp, faster workflow. |
+| **30s cooldown** on stamp API | Prevents accidental double-stamps. |
+| **15s client-side polling** for loyalty page | Simpler than websockets for MVP. Customer sees update within ~15s. |
+| **QR encodes a URL** (not raw data) | Scanner just extracts the UUID from the URL. Simple, works with any QR reader. |
+| **`capture="environment"`** on file input | Opens camera directly on mobile for GCash screenshot. |
+| **HTTPS required** | `getUserMedia` (camera) is blocked on HTTP. Vercel provides HTTPS by default. |
+| **Prisma transactions** for slot + status updates | Prevents race conditions (two admins approving same slot simultaneously). |
+| **Rate limiting on booking API** | Prevents spam/scraping of the booking endpoint. |
+
+---
+
+## Supabase + Prisma Notes
+
+- Connect Prisma to Supabase Postgres via connection string.
+- Use **session pooler** (port 6543) for the app, **direct connection** (port 5432) for Prisma CLI/migrations.
+- Prisma connects as `postgres` superuser → **bypasses RLS**. Enforce authorization in server code (API routes / server actions), not RLS.
+- If RLS is needed for the client-facing portal later, use `supabase-js` for user-scoped queries alongside Prisma.
+
+---
+
+## Mobile Considerations
+
+- Mobile-first Tailwind (design at 375px, scale up)
+- `inputMode="tel"` for phone fields
+- `capture="environment"` for payment proof upload
+- QR on loyalty card ≥ 200×200px on screen
+- Admin scan page: full-viewport camera, large buttons (≥ 56px), haptic feedback
+- Tablet in a stand is the ideal admin scanning setup at a counter
+- No PWA manifest needed for MVP (can add later)
+
+---
+
+## MVP Scope (What's In / Out)
+
+**In:**
+- Landing page with calendar
+- Guest booking (form + screenshot upload)
+- Admin: view/approve/decline
+- Status tracker per reservation
+- Digital loyalty card (QR + 10-stamp UI)
+- Admin scan page with +1 stamp
+- Redemption (reset at 10/10)
+- Rate limiting on booking endpoint
+- Cooldown on stamp endpoint
+- Transactional slot updates
+- Mobile-friendly throughout
+
+**Out (future):**
+- Customer accounts / sign-in
+- SMS / email notifications (Resend, Twilio)
+- Real-time updates via websockets
+- PWA / native app
+- Multiple admin roles / permissions
+- Independent client portal deployment
+- Analytics dashboard
+- Automated payment verification (e.g., GCash API)
+

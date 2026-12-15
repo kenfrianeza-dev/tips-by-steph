@@ -1,0 +1,17 @@
+{
+  "9": "cn",
+  "10": "dependencies",
+  "14": "package.json",
+  "22": "✍️ Commit Message Guidelines",
+  "23": "Next.js + Prisma + PostgreSQL Boilerplate",
+  "24": "Option 1: Using Docker (Recommended)",
+  "25": "Option 2: Local Setup (Without Docker)",
+  "26": "class-variance-authority",
+  "31": "Troubleshooting",
+  "32": "Database Schema Overview",
+  "33": "Tech Stack",
+  "34": "Development Workflow",
+  "35": "Deployment",
+  "36": "@radix-ui/react-separator",
+  "37": "recharts"
+}

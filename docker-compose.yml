@@ -1,9 +1,9 @@
 services:
   app:
-    container_name: app
+    container_name: tips-by-steph-app
     build: .
     ports:
-      - "3000:3000"
+      - "3008:3000"
     depends_on:
       db:
         condition: service_healthy
@@ -19,14 +19,14 @@ services:
 
   db:
     image: postgres:18
-    container_name: postgres-db
+    container_name: tips-by-steph-db
     restart: always
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: secret
       POSTGRES_DB: homestead
     ports:
-      - "5432:5432"
+      - "5438:5432"
     volumes:  
       - postgres_data:/var/lib/postgresql
     healthcheck:
