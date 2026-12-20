@@ -32,16 +32,16 @@ export function ReservationActions({ id, status }: { id: string; status: string 
   }
 
   return (
-    <div className="space-y-2">
+    <div className="flex w-full flex-col gap-2">
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <div className="flex gap-2">
-        <Button type="button" className="h-14 flex-1" disabled={pending} onClick={() => update("APPROVED")}>
+        <Button type="button" className="h-9 flex-1" disabled={pending} onClick={() => update("APPROVED")}>
           Approve
         </Button>
         <Button
           type="button"
           variant="outline"
-          className="h-14 flex-1"
+          className="h-9 flex-1"
           disabled={pending}
           onClick={() => update("DECLINED")}
         >

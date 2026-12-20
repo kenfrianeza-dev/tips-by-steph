@@ -7,6 +7,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/app/_components/ui/dialog";
@@ -16,16 +17,18 @@ export function LoyaltyPopup({ customerId }: { customerId: string }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent>
+      <DialogContent className="shop-theme rounded-2xl border-border bg-card text-foreground">
         <DialogHeader>
-          <DialogTitle>Download your loyalty card</DialogTitle>
+          <DialogTitle className="font-serif text-2xl">Download your loyalty card</DialogTitle>
           <DialogDescription>
             Keep this card. The shop scans it to add stamps.
           </DialogDescription>
         </DialogHeader>
-        <Button asChild className="h-14">
-          <Link href={`/loyalty/${customerId}`}>Open loyalty card</Link>
-        </Button>
+        <DialogFooter>
+          <Button asChild className="h-11 w-full">
+            <Link href={`/loyalty/${customerId}`}>Open loyalty card</Link>
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

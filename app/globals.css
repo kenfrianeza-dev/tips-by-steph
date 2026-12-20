@@ -43,6 +43,12 @@
   --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
   --color-sidebar-border: hsl(var(--sidebar-border));
   --color-sidebar-ring: hsl(var(--sidebar-ring));
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --color-blush: #f3c1c2;
+  --color-dusty: #bf9b9c;
+  --color-mauve: #8c5656;
+  --color-rosewood: #592525;
+  --color-espresso: #330b0b;
 }
 
 :root {
@@ -79,6 +85,37 @@
   --sidebar-accent-foreground: 240 5.9% 10%;
   --sidebar-border: 220 13% 91%;
   --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+.shop-theme,
+.dark .shop-theme {
+  color-scheme: light;
+  --background: 0 56% 98%;
+  --foreground: 0 65% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 65% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 65% 12%;
+  --primary: 0 41% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 359 68% 85%;
+  --secondary-foreground: 0 41% 25%;
+  --muted: 359 68% 85%;
+  --muted-foreground: 0 24% 44%;
+  --accent: 359 68% 85%;
+  --accent-foreground: 0 41% 25%;
+  --destructive: 0 62% 38%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 359 22% 68%;
+  --input: 359 22% 68%;
+  --ring: 0 41% 25%;
+  --radius: 1rem;
+}
+
+.shop-theme .bg-primary:hover,
+.dark .shop-theme .bg-primary:hover {
+  background-color: #330b0b;
+  color: #fff;
 }
 
 .dark {

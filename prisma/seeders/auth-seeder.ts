@@ -92,9 +92,11 @@ export async function seedAuth(prisma: PrismaClient) {
   const password = process.env.SUPER_ADMIN_PASSWORD || generatePassword();
   const hashedPassword = await hashPassword(password);
 
+  const seedUserUpdate = IS_PROD ? {} : { passwordHash: hashedPassword, isActive: true };
+
   const superAdminUser = await prisma.user.upsert({
     where: { email },
-    update: {},
+    update: seedUserUpdate,
     create: {
       email,
       firstName: "Super",
@@ -110,7 +112,7 @@ export async function seedAuth(prisma: PrismaClient) {
   const adminEmail = "admin.dev@gmail.com";
   const adminUser = await prisma.user.upsert({
     where: { email: adminEmail },
-    update: {},
+    update: seedUserUpdate,
     create: {
       email: adminEmail,
       firstName: "System",
@@ -124,7 +126,7 @@ export async function seedAuth(prisma: PrismaClient) {
   const userEmail = "user.dev@gmail.com";
   const standardUser = await prisma.user.upsert({
     where: { email: userEmail },
-    update: {},
+    update: seedUserUpdate,
     create: {
       email: userEmail,
       firstName: "Standard",

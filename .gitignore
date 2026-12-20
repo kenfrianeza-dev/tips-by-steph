@@ -61,3 +61,8 @@ node_modules/.prisma/
 # =========================
 docker-data/
 *.pid
+
+# =========================
+# Local payment proofs
+# =========================
+.data/

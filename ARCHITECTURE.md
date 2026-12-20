@@ -4,7 +4,7 @@
 
 A reservation system for a small business (e.g., salon/spa) with:
 - **Public landing page** with calendar showing available slots
-- **Guest booking** (no sign-up/sign-in) — customer fills form + uploads GCash screenshot
+- **Guest booking** (no sign-up/sign-in) — customer fills form + uploads cashless payment screenshot
 - **Admin portal** to view/approve/decline reservations
 - **Digital loyalty card** (QR-based, replaces physical stamp card)
 - **Status tracker** per reservation (UUID-based, no auth)
@@ -148,7 +148,7 @@ flowchart TD
     A[Customer opens landing page] --> B[Views calendar / available slots]
     B --> C[Selects slot]
     C --> D[Fills form: name, phone, email, service]
-    D --> E[Uploads GCash screenshot]
+    D --> E[Uploads cashless payment screenshot]
     E --> F[POST /api/book]
     F --> F1{Rate limit check: max 3/hour per IP}
     F1 -->|Exceeded| F2[Reject: 429 Too Many Requests]
@@ -185,7 +185,7 @@ flowchart TD
 ```
 
 **Edge cases handled here:**
-- **Payment proof mismatch** — admin visually verifies the GCash screenshot matches the customer's name/phone. No automated check in MVP.
+- **Payment proof mismatch** — admin visually verifies the cashless payment screenshot matches the customer's name/phone. No automated check in MVP.
 - **Slot already taken by the time admin approves** — wrap the status update + slot increment in a **Prisma transaction** with a conditional check (`slot.booked < slot.capacity`). If it fails, mark as `DECLINED` and return the reason in the response.
 - **Payment proof** — private Supabase Storage object. `/admin/reservations` generates a signed URL with a **60 second** expiry when it renders. Do not cache that URL on the client.
 - **Audit** — approve and decline each write an `AuditLog` row (`APPROVE` or `DECLINE`).
@@ -262,7 +262,7 @@ flowchart TD
 | **30s cooldown** on stamp API | Prevents accidental double-stamps. |
 | **15s client-side polling** for loyalty page | Simpler than websockets for MVP. `GET /api/loyalty/[customerId]/points` returns `{ points: number }` only. |
 | **QR encodes a URL** (not raw data) | Scanner just extracts the UUID from the URL. Simple, works with any QR reader. |
-| **`capture="environment"`** on file input | Opens camera directly on mobile for GCash screenshot. |
+| **`capture="environment"`** on file input | Opens camera directly on mobile for cashless payment screenshot. |
 | **HTTPS required** | `getUserMedia` (camera) is blocked on HTTP. Vercel provides HTTPS by default. |
 | **Prisma transactions** for slot + status updates | Prevents race conditions (two admins approving same slot simultaneously). |
 | **Rate limiting on booking API** | `BookingAttempt` rows in Postgres, max 3 per IP per hour. Works on stateless serverless. |
@@ -323,5 +323,5 @@ flowchart TD
 - Multiple admin roles / permissions
 - Independent client portal deployment
 - Analytics dashboard
-- Automated payment verification (e.g., GCash API)
+- Automated payment verification (e.g., payment provider API)
 

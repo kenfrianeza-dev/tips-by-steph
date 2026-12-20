@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import QRCode from "qrcode";
+import { Badge } from "@/app/_components/ui/badge";
 import { Button } from "@/app/_components/ui/button";
+import { Skeleton } from "@/app/_components/ui/skeleton";
+import { cn } from "@/app/utils";
 import { LOYALTY_GOAL } from "@/lib/booking-rules";
 
 export function LoyaltyCard({
@@ -42,26 +45,31 @@ export function LoyaltyCard({
   const filled = Math.min(points, LOYALTY_GOAL);
 
   return (
-    <div className="space-y-6">
+    <div className="flex min-w-0 flex-col gap-6">
       <div className="grid grid-cols-5 gap-3">
         {Array.from({ length: LOYALTY_GOAL }, (_, index) => (
           <div
             key={index}
-            className={`aspect-square rounded-full border-2 ${
-              index < filled ? "border-primary bg-primary" : "border-muted-foreground/40"
-            }`}
+            className={cn(
+              "aspect-square rounded-full border-2 border-border",
+              index < filled ? "border-primary bg-primary" : "bg-secondary",
+            )}
           />
         ))}
       </div>
-      <p className="text-center text-lg font-medium">
-        {points}/{LOYALTY_GOAL}
-      </p>
+      <div className="flex justify-center">
+        <Badge variant="secondary" className="normal-case tracking-normal px-3 py-1 text-sm">
+          {points}/{LOYALTY_GOAL} stamps
+        </Badge>
+      </div>
       {url ? (
-        <div className="mx-auto w-[220px]">
-          <QRCodeSVG value={url} size={220} />
+        <div className="mx-auto w-[220px] max-w-full">
+          <QRCodeSVG value={url} size={220} className="h-auto w-full" />
         </div>
-      ) : null}
-      <Button type="button" className="h-14 w-full" onClick={download} disabled={!url}>
+      ) : (
+        <Skeleton className="mx-auto size-[220px] max-w-full" />
+      )}
+      <Button type="button" className="h-11 w-full" onClick={download} disabled={!url}>
         Download card
       </Button>
     </div>

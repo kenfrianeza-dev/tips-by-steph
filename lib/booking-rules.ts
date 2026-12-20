@@ -78,6 +78,18 @@ export function canBookSlot(booked: number, capacity: number) {
   return booked < capacity;
 }
 
+export function slotHeldCount(booked: number, pending: number) {
+  return booked + pending;
+}
+
+export function canHoldSlot(booked: number, pending: number, capacity: number) {
+  return canBookSlot(slotHeldCount(booked, pending), capacity);
+}
+
+export function isSlotTime(value: string) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
 export function isWithinMs(at: Date | null, now: number, windowMs: number) {
   if (!at) return false;
   return now - at.getTime() < windowMs;
@@ -119,6 +131,26 @@ export function formatSlotDate(date: Date) {
     day: "numeric",
     timeZone: "UTC",
   }).format(date);
+}
+
+export function formatSlotTime(time: string) {
+  if (!isSlotTime(time)) return time;
+  const [hours, minutes] = time.split(":").map(Number);
+  return new Intl.DateTimeFormat("en-PH", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(1970, 0, 1, hours, minutes)));
+}
+
+export function formatDateTime(value: Date | string) {
+  return new Intl.DateTimeFormat("en-PH", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    hour12: true,
+    timeZone: "Asia/Manila",
+  }).format(new Date(value));
 }
 
 export function slotDateKey(date: Date) {

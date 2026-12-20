@@ -1,4 +1,11 @@
 import { notFound } from "next/navigation";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/app/_components/ui/card";
 import { ShopShell } from "@/app/_components/shop-shell";
 import { prisma } from "@/lib/prisma";
 import { isUuid } from "@/lib/booking-rules";
@@ -22,10 +29,17 @@ export default async function LoyaltyPage({
 
   return (
     <ShopShell>
-      <div className="space-y-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Loyalty card</h1>
-        <LoyaltyCard customerId={customerId} initialPoints={customer.loyaltyPoints} />
-      </div>
+      <Card className="rounded-2xl border-border shadow-[0_18px_50px_-24px_rgba(51,11,11,0.28)]">
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+            Loyalty card
+          </CardTitle>
+          <CardDescription>Show this card at the shop so we can add your stamp.</CardDescription>
+        </CardHeader>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
+          <LoyaltyCard customerId={customerId} initialPoints={customer.loyaltyPoints} />
+        </CardContent>
+      </Card>
     </ShopShell>
   );
 }

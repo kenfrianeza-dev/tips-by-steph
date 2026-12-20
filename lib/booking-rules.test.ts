@@ -3,6 +3,7 @@ import {
   EMAIL_PATTERN,
   attemptWindowStart,
   canBookSlot,
+  canHoldSlot,
   customerIdFromQr,
   isJpeg,
   isOverBookingLimit,
@@ -13,6 +14,8 @@ import {
   isValidName,
   isValidPhone,
   isWithinMs,
+  formatDateTime,
+  formatSlotTime,
   proofKind,
 } from "./booking-rules";
 
@@ -63,9 +66,23 @@ describe("booking rules", () => {
   it("treats a full slot as closed and a recent stamp as cooling down", () => {
     expect(canBookSlot(1, 1)).toBe(false);
     expect(canBookSlot(0, 1)).toBe(true);
+    expect(canHoldSlot(0, 1, 1)).toBe(false);
+    expect(canHoldSlot(1, 0, 1)).toBe(false);
     const now = 1_000_000;
     expect(isWithinMs(new Date(now - 29_000), now, 30_000)).toBe(true);
     expect(isWithinMs(new Date(now - 30_000), now, 30_000)).toBe(false);
     expect(isWithinMs(null, now, 30_000)).toBe(false);
+  });
+
+  it("shows booking timestamps in Manila time", () => {
+    expect(formatDateTime("2026-12-20T20:29:36.052Z")).toBe("Dec 21, 2026, 4:29 AM");
+  });
+
+  it("shows slot times with AM and PM", () => {
+    expect(formatSlotTime("00:00")).toBe("12:00 AM");
+    expect(formatSlotTime("10:00")).toBe("10:00 AM");
+    expect(formatSlotTime("12:00")).toBe("12:00 PM");
+    expect(formatSlotTime("14:00")).toBe("2:00 PM");
+    expect(formatSlotTime("18:00")).toBe("6:00 PM");
   });
 });

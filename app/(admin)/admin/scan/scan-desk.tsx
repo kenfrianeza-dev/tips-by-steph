@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Html5Qrcode } from "html5-qrcode";
 import { Button } from "@/app/_components/ui/button";
 import { adminFetchHeaders } from "@/lib/csrf";
-import { customerIdFromQr, LOYALTY_GOAL, STAMP_UNDO_MS } from "@/lib/booking-rules";
+import { customerIdFromQr, formatDateTime, LOYALTY_GOAL, STAMP_UNDO_MS } from "@/lib/booking-rules";
 
 type CustomerView = {
   name: string;
@@ -183,7 +183,7 @@ export function ScanDesk() {
           </p>
           <p className="text-sm text-muted-foreground">
             {customer.lastVisit
-              ? `Last visit ${new Date(customer.lastVisit).toLocaleString()}`
+              ? `Last visit ${formatDateTime(customer.lastVisit)}`
               : "No visits yet"}
           </p>
           <Button type="button" className="h-14 w-full text-base" disabled={pending} onClick={stamp}>

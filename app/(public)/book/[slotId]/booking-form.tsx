@@ -1,9 +1,41 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { CalendarClock } from "lucide-react";
+import { toast } from "sonner";
+import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
+import { Badge } from "@/app/_components/ui/badge";
 import { Button } from "@/app/_components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/app/_components/ui/card";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+  FieldSet,
+  FieldLegend,
+} from "@/app/_components/ui/field";
 import { Input } from "@/app/_components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/app/_components/ui/select";
+import { Spinner } from "@/app/_components/ui/spinner";
 import {
   isProofTooLarge,
   isValidEmail,
@@ -12,8 +44,15 @@ import {
   PROOF_MAX_BYTES,
   SERVICES,
 } from "@/lib/booking-rules";
+import { ProofDropzone } from "./proof-dropzone";
 
-export function BookingForm({ slotId }: { slotId: string }) {
+export function BookingForm({
+  slotId,
+  slotLabel,
+}: {
+  slotId: string;
+  slotLabel: string;
+}) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -23,14 +62,42 @@ export function BookingForm({ slotId }: { slotId: string }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
+  const proofRequired = process.env.NODE_ENV === "production";
   const fileTooBig = file ? isProofTooLarge(file.size) : false;
+  const fileTypeOk =
+    !file || file.type === "image/png" || file.type === "image/jpeg" || file.type === "";
+  const nameOk = !name || isValidName(name);
+  const phoneOk = !phone || isValidPhone(phone);
   const emailOk = isValidEmail(email);
   const canSubmit =
-    isValidName(name) && isValidPhone(phone) && emailOk && Boolean(file) && !fileTooBig && !pending;
+    isValidName(name) &&
+    isValidPhone(phone) &&
+    emailOk &&
+    (!proofRequired || Boolean(file)) &&
+    !fileTooBig &&
+    fileTypeOk &&
+    !pending;
+
+  function onFile(next: File | null) {
+    setFile(next);
+    if (!next) {
+      setError("");
+      return;
+    }
+    if (isProofTooLarge(next.size)) {
+      setError("Image must be 4MB or smaller.");
+      return;
+    }
+    if (next.type && next.type !== "image/png" && next.type !== "image/jpeg") {
+      setError("Upload a PNG or JPEG payment screenshot.");
+      return;
+    }
+    setError("");
+  }
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    if (!file || fileTooBig || !canSubmit) return;
+    if ((proofRequired && !file) || fileTooBig || !fileTypeOk || !canSubmit) return;
     setPending(true);
     setError("");
 
@@ -40,12 +107,14 @@ export function BookingForm({ slotId }: { slotId: string }) {
     body.set("email", email.trim());
     body.set("service", service);
     body.set("slotId", slotId);
-    body.set("proof", file);
+    if (file) body.set("proof", file);
 
     const response = await fetch("/api/book", { method: "POST", body });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      setError(data.error || "Could not save the booking.");
+      const message = data.error || "Could not save the booking.";
+      setError(message);
+      toast.error(message);
       setPending(false);
       return;
     }
@@ -56,82 +125,149 @@ export function BookingForm({ slotId }: { slotId: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <label className="block space-y-1 text-sm">
-        <span>Name</span>
-        <Input
-          name="name"
-          maxLength={100}
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          required
-        />
-      </label>
-      <label className="block space-y-1 text-sm">
-        <span>Mobile number</span>
-        <Input
-          name="phone"
-          inputMode="tel"
-          maxLength={11}
-          placeholder="09XXXXXXXXX"
-          value={phone}
-          onChange={(event) => setPhone(event.target.value)}
-          required
-        />
-      </label>
-      <label className="block space-y-1 text-sm">
-        <span>Email</span>
-        <Input
-          name="email"
-          type="email"
-          inputMode="email"
-          maxLength={254}
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-      </label>
-      <label className="block space-y-1 text-sm">
-        <span>Service</span>
-        <select
-          name="service"
-          value={service}
-          onChange={(event) => setService(event.target.value)}
-          className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
-        >
-          {SERVICES.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block space-y-1 text-sm">
-        <span>GCash screenshot</span>
-        <Input
-          name="proof"
-          type="file"
-          accept="image/png,image/jpeg"
-          capture="environment"
-          onChange={(event) => {
-            const next = event.target.files?.[0] ?? null;
-            setFile(next);
-            setError(
-              next && isProofTooLarge(next.size) ? "Image must be 4MB or smaller." : "",
-            );
-          }}
-          required
-        />
-        <span className="text-xs text-muted-foreground">
-          PNG or JPEG, up to {PROOF_MAX_BYTES / (1024 * 1024)}MB.
-        </span>
-      </label>
-      {fileTooBig ? <p className="text-sm text-destructive">Image must be 4MB or smaller.</p> : null}
-      {email && !emailOk ? <p className="text-sm text-destructive">Enter a valid email address.</p> : null}
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" className="h-14 w-full" disabled={!canSubmit}>
-        {pending ? "Sending…" : "Request booking"}
-      </Button>
+    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <Card className="rounded-2xl border-border shadow-[0_18px_50px_-24px_rgba(51,11,11,0.28)]">
+        <CardHeader className="gap-1 space-y-0 p-4 pb-2 sm:px-6 sm:pt-5 sm:pb-2">
+          <Badge variant="secondary" className="w-fit gap-1.5 mx-auto px-2.5 py-1 text-sm font-medium normal-case tracking-normal">
+            <CalendarClock />
+            {slotLabel}
+          </Badge>
+          <CardTitle className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+            Your details
+          </CardTitle>
+          <CardDescription className="text-sm leading-5">
+            Tell us who the appointment is for, then upload your cashless payment screenshot.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3 p-4 pt-0 sm:px-6 sm:pb-4 sm:pt-0">
+          <FieldSet className="gap-2">
+            <FieldLegend className="mb-1">Client details</FieldLegend>
+            <FieldGroup className="gap-2.5">
+              <Field className="gap-1.5" data-invalid={!nameOk || undefined}>
+                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <Input
+                  id="name"
+                  name="name"
+                  maxLength={100}
+                  autoComplete="name"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  required
+                  aria-invalid={!nameOk}
+                  className="h-11"
+                />
+                {!nameOk ? <FieldError>Enter a name up to 100 characters.</FieldError> : null}
+              </Field>
+              <Field className="gap-1.5" data-invalid={!phoneOk || undefined}>
+                <FieldLabel htmlFor="phone">Mobile number</FieldLabel>
+                <Input
+                  id="phone"
+                  name="phone"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={11}
+                  placeholder="09XXXXXXXXX"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  required
+                  aria-invalid={!phoneOk}
+                  className="h-11"
+                />
+                {!phoneOk ? (
+                  <FieldError>Enter a mobile number like 09XXXXXXXXX.</FieldError>
+                ) : (
+                  <FieldDescription>Use the number we can text about this visit.</FieldDescription>
+                )}
+              </Field>
+              <Field className="gap-1.5" data-invalid={(email && !emailOk) || undefined}>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
+                  aria-invalid={Boolean(email) && !emailOk}
+                  className="h-11"
+                />
+                {email && !emailOk ? <FieldError>Enter a valid email address.</FieldError> : null}
+              </Field>
+              <Field className="gap-1.5">
+                <FieldLabel htmlFor="service">Service</FieldLabel>
+                <Select value={service} onValueChange={setService}>
+                  <SelectTrigger id="service" className="h-11! w-full">
+                    <SelectValue placeholder="Choose a service" />
+                  </SelectTrigger>
+                  <SelectContent className="shop-theme" position="popper">
+                    <SelectGroup>
+                      {SERVICES.map((item) => (
+                        <SelectItem key={item} value={item}>
+                          {item}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
+
+          <FieldSeparator className="my-1">Down Payment</FieldSeparator>
+
+          <FieldSet className="gap-2">
+            <FieldLegend className="mb-1">Cashless payment</FieldLegend>
+            <FieldDescription>
+              Send payment, then upload a screenshot of the receipt.
+            </FieldDescription>
+            <Field className="gap-1.5" data-invalid={fileTooBig || !fileTypeOk || undefined}>
+              <FieldLabel htmlFor="proof">
+                Screenshot of the receipt{proofRequired ? "" : " (optional for testing)"}
+              </FieldLabel>
+              <ProofDropzone
+                file={file}
+                onFile={onFile}
+                required={proofRequired}
+                invalid={fileTooBig || !fileTypeOk}
+              />
+              <FieldDescription>
+                {proofRequired
+                  ? `PNG or JPEG, up to ${PROOF_MAX_BYTES / (1024 * 1024)}MB.`
+                  : "Optional while testing. An attached PNG or JPEG is saved so admin can review it."}
+              </FieldDescription>
+              {fileTooBig ? <FieldError>Image must be 4MB or smaller.</FieldError> : null}
+              {!fileTypeOk ? (
+                <FieldError>Upload a PNG or JPEG payment screenshot.</FieldError>
+              ) : null}
+            </Field>
+          </FieldSet>
+
+          {error ? (
+            <Alert variant="destructive">
+              <AlertTitle>Could not send this request</AlertTitle>
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          ) : null}
+        </CardContent>
+        <CardFooter className="flex flex-col gap-2 p-4 pt-0 sm:flex-row sm:px-6 sm:pb-5 sm:pt-0">
+          <Button asChild variant="outline" className="h-11 w-full sm:w-auto">
+            <Link href="/">Back</Link>
+          </Button>
+          <Button type="submit" className="h-11 w-full flex-1 text-base" disabled={!canSubmit}>
+            {pending ? (
+              <>
+                <Spinner data-icon="inline-start" />
+                Sending…
+              </>
+            ) : (
+              "Request booking"
+            )}
+          </Button>
+        </CardFooter>
+      </Card>
     </form>
   );
 }
