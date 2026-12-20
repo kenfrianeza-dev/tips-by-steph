@@ -48,15 +48,6 @@ export function LoginCard({ className }: { className?: string }) {
 
           {/* Footer links */}
           <div className="mt-6 space-y-3 text-center">
-            <p className="text-sm text-muted-foreground">
-              Don&apos;t have an account?{' '}
-              <Link
-                href="/signup"
-                className="text-primary hover:text-primary/80 font-medium transition-colors duration-200"
-              >
-                Sign up
-              </Link>
-            </p>
             <p className="text-xs text-muted-foreground/70 leading-relaxed">
               By signing in, you agree to our{' '}
               <Link

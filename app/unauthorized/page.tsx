@@ -23,8 +23,8 @@ export default function Unauthorized() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/dashboard">
-              Go to Dashboard
+            <Link href="/admin/reservations">
+              Go to reservations
             </Link>
           </Button>
         </div>

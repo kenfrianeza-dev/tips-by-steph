@@ -146,7 +146,7 @@ export async function encryptRefresh(payload: SessionPayload) {
   return new EncryptJWT(payload as unknown as Record<string, unknown>)
     .setProtectedHeader({ alg: "dir", enc: "A256GCM" })
     .setIssuedAt()
-    .setExpirationTime("7d")
+    .setExpirationTime("8h")
     .encrypt(encodedRefreshKey);
 }
 
@@ -175,7 +175,7 @@ export async function decryptRefresh(session: string | undefined = "") {
 // ─── Session Management ──────────────────────────────────────────────────────
 export async function createSession(userId: string) {
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
-  const refreshExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  const refreshExpiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
 
   // 🔑 Load permissions ONCE
   const permissions = await getUserPermissions(userId);
@@ -288,7 +288,7 @@ export async function rotateSession(oldRefreshToken: string): Promise<{
 
   // Issue new tokens with fresh permissions
   const accessExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
-  const refreshExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  const refreshExpiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
   const freshPermissions = await getUserPermissions(userId);
 
   const newAccessToken = await encrypt({

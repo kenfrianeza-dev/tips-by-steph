@@ -1,11 +1,13 @@
 "use server";
 
+import { headers } from "next/headers";
 import { deleteSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { LoginFormSchema, FormState } from "@/lib/definitions";
 import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/password";
 import { createSession } from "@/lib/auth";
+import { attemptWindowStart, clientIpFrom, isOverLoginLimit } from "@/lib/booking-rules";
 
 export async function login(state: FormState, formData: FormData) {
   const messageErrors: Record<string, string> = {
@@ -24,6 +26,16 @@ export async function login(state: FormState, formData: FormData) {
   }
 
   const { email, password } = validatedFields.data;
+  const headerList = await headers();
+  const ip = clientIpFrom((name) => headerList.get(name));
+  const recent = await prisma.loginAttempt.count({
+    where: { ip, createdAt: { gt: attemptWindowStart() } },
+  });
+  await prisma.loginAttempt.create({ data: { ip } });
+  if (isOverLoginLimit(recent)) {
+    return { message: "Too many login attempts. Try again later." };
+  }
+
   const user = await prisma.user.findUnique({
     where: { email },
   });
@@ -44,10 +56,10 @@ export async function login(state: FormState, formData: FormData) {
 
   await createSession(user.id);
 
-  redirect("/dashboard");
+  redirect("/admin/reservations");
 }
 
 export async function logout() {
   await deleteSession();
-  redirect("/");
+  redirect("/login");
 }

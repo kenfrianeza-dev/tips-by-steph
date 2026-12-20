@@ -5,10 +5,18 @@ import { verifyPassword } from "@/lib/password";
 import { createSession, deleteSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ "x-forwarded-for": "127.0.0.1" }),
+}));
+
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     user: {
       findUnique: vi.fn(),
+    },
+    loginAttempt: {
+      count: vi.fn(),
+      create: vi.fn(),
     },
   },
 }));
@@ -29,6 +37,8 @@ vi.mock("next/navigation", () => ({
 describe("Auth Actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(prisma.loginAttempt.count).mockResolvedValue(0);
+    vi.mocked(prisma.loginAttempt.create).mockResolvedValue({} as never);
   });
 
   describe("login", () => {
@@ -110,16 +120,16 @@ describe("Auth Actions", () => {
       await login(undefined, formData);
 
       expect(createSession).toHaveBeenCalledWith("user_1");
-      expect(redirect).toHaveBeenCalledWith("/dashboard");
+      expect(redirect).toHaveBeenCalledWith("/admin/reservations");
     });
   });
 
   describe("logout", () => {
-    it("should delete the session and redirect to home", async () => {
+    it("should delete the session and redirect to login", async () => {
       await logout();
 
       expect(deleteSession).toHaveBeenCalled();
-      expect(redirect).toHaveBeenCalledWith("/");
+      expect(redirect).toHaveBeenCalledWith("/login");
     });
   });
 });

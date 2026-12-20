@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { decrypt, rotateSession } from "@/lib/auth";
 
 const protectedRoutes = ["/dashboard", "/admin"];
-const authRoutes = ["/signup"];
+const authRoutes = ["/login", "/signup"];
 
 // ─── Cookie Chunking Helpers (proxy-compatible) ─────────────────────────────
 // The proxy runs in the Edge/Node middleware context where we read cookies from
@@ -149,19 +149,14 @@ export default async function proxy(req: NextRequest) {
 
   // 🔒 Guard Checks (fully evaluated following any token rotation events)
   if (isProtectedRoute && !session?.userId) {
-    const loginUrl = new URL("/", req.nextUrl);
+    const loginUrl = new URL("/login", req.nextUrl);
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
   // 🔁 Prevent logged-in users from visiting login/signup
   if (isAuthRoute && session?.userId) {
-    return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
-  }
-
-  // Redirect logged-in users away from home
-  if (pathname === "/" && session?.userId) {
-    return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
+    return NextResponse.redirect(new URL("/admin/reservations", req.nextUrl));
   }
 
   return response;

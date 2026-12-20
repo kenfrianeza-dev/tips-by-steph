@@ -1,7 +1,5 @@
-import React from "react";
+import { ShopShell } from "@/app/_components/shop-shell";
 
-const PublicLayout = async ({ children }: { children: React.ReactNode }) => {
-  return <main>{children}</main>;
-};
-
-export default PublicLayout;
+export default function PublicLayout({ children }: { children: React.ReactNode }) {
+  return <ShopShell>{children}</ShopShell>;
+}

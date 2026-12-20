@@ -1,33 +1,60 @@
-import { redirect } from 'next/navigation';
-import { verifySession } from '@/lib/auth';
-import { BrandPanel } from '@/app/(public)/_components/brand-panel';
-import { MobileBrandHeader } from '@/app/(public)/_components/mobile-brand-header';
-import { BackgroundLayer } from '@/app/(public)/_components/background-layer';
-import { LoginCard } from '@/app/(public)/_components/login-card';
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { formatSlotDate, slotDateKey } from "@/lib/booking-rules";
 
-export default async function LoginPage() {
-  const session = await verifySession();
-  if (session) redirect('/dashboard');
+export const dynamic = "force-dynamic";
+
+export default async function LandingPage() {
+  const start = new Date();
+  start.setUTCHours(0, 0, 0, 0);
+
+  const slots = await prisma.slot.findMany({
+    where: { date: { gte: start } },
+    orderBy: [{ date: "asc" }, { time: "asc" }],
+  });
+  const open = slots.filter((slot) => slot.booked < slot.capacity);
+
+  const groups = new Map<string, typeof open>();
+  for (const slot of open) {
+    const key = slotDateKey(slot.date);
+    const list = groups.get(key) ?? [];
+    list.push(slot);
+    groups.set(key, list);
+  }
 
   return (
-    <div className="relative min-h-svh flex flex-col lg:flex-row bg-background text-foreground overflow-hidden">
-      {/* Full-screen background (visible on mobile, underneath brand panel on desktop) */}
-      <BackgroundLayer />
+    <div className="space-y-6">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold tracking-tight">Book a visit</h1>
+        <p className="text-sm text-muted-foreground">Choose an open time. No account needed.</p>
+      </div>
 
-      {/* ── LEFT: Brand Panel (desktop only, always dark) ── */}
-      <BrandPanel />
-
-      {/* ── RIGHT: Login Form ───────────────────────────── */}
-      <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-10 lg:px-12 lg:py-0">
-        {/* Subtle left edge accent on desktop */}
-        <div className="hidden lg:block absolute inset-y-0 left-0 w-px bg-linear-to-b from-transparent via-border to-transparent" />
-
-        {/* Mobile brand header (hidden on lg+) */}
-        <MobileBrandHeader />
-
-        {/* Login card */}
-        <LoginCard className="w-full max-w-[420px]" />
-      </section>
+      {open.length === 0 ? (
+        <p className="rounded-xl border px-4 py-6 text-sm text-muted-foreground">No open times yet.</p>
+      ) : (
+        <div className="space-y-5">
+          {[...groups.entries()].map(([key, daySlots]) => (
+            <section key={key} className="space-y-2">
+              <h2 className="text-sm font-medium">{formatSlotDate(daySlots[0].date)}</h2>
+              <ul className="space-y-2">
+                {daySlots.map((slot) => (
+                  <li key={slot.id}>
+                    <Link
+                      href={`/book/${slot.id}`}
+                      className="flex min-h-14 items-center justify-between rounded-xl border px-4 py-3"
+                    >
+                      <span className="font-medium">{slot.time}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {slot.capacity - slot.booked} open
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

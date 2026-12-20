@@ -81,14 +81,16 @@ model UserPermission {
 }
 
 model AuditLog {
-  id        String   @id @default(cuid())
-  userId    String?
-  action    String
-  entity    String
-  entityId  String?
-  metadata  Json?
-  createdAt DateTime @default(now())
-  user      User?    @relation(fields: [userId], references: [id])
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entity     String
+  entityId   String?
+  metadata   Json?
+  customerId String?
+  meta       String?
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id])
 }
 
 model Account {
@@ -150,4 +152,66 @@ model SystemSetting {
   category    SystemSettingCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   createdAt   DateTime              @default(now())
   updatedAt   DateTime              @updatedAt
+}
+
+enum Status {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+model Customer {
+  id            String        @id @default(uuid())
+  phone         String        @unique
+  email         String
+  name          String
+  loyaltyPoints Int           @default(0)
+  createdAt     DateTime      @default(now())
+  reservations  Reservation[]
+  stamps        Stamp[]
+}
+
+model Reservation {
+  id         String   @id @default(uuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  slotId     String
+  slot       Slot     @relation(fields: [slotId], references: [id])
+  service    String
+  status     Status   @default(PENDING)
+  proofUrl   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Slot {
+  id           String        @id @default(uuid())
+  date         DateTime
+  time         String
+  capacity     Int           @default(1)
+  booked       Int           @default(0)
+  reservations Reservation[]
+}
+
+model Stamp {
+  id         String   @id @default(uuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+model BookingAttempt {
+  id        String   @id @default(uuid())
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid())
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
 }

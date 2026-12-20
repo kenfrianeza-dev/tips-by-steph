@@ -42,7 +42,7 @@ export function DynamicBreadcrumbs() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem className="block">
-          <BreadcrumbLink href="/dashboard" className="flex items-center gap-1">
+          <BreadcrumbLink href="/admin/reservations" className="flex items-center gap-1">
             <Home className="h-3.5 w-3.5" />
           </BreadcrumbLink>
         </BreadcrumbItem>

@@ -1,37 +1,37 @@
 # Graph Report - tips-by-steph  (2026-12-16)
 
 ## Corpus Check
-- 162 files · ~35,374 words
+- 352 files · ~120,063 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .example 1, .ico 1)
+- Unclassified: 9 file(s) not represented in the graph (top: (none) 3, .css 2, .example 1)
 
 ## Summary
-- 782 nodes · 2248 edges · 38 communities (32 shown, 6 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.85)
+- 1695 nodes · 3434 edges · 188 communities (77 shown, 111 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cc7b3303`
+- Built from commit: `0927af3c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- App Shell Navigation
+- cn
 - Login And Session
-- Roles And Permissions
+- Button
 - Settings And Errors
-- Roles Admin UI
-- Dashboard Charts
-- Users Admin UI
+- booking-rules.ts
+- [customerId]/page.tsx
+- roles-client.tsx
 - Docker Compose
 - Breadcrumbs And Nav
-- cn
+- Design Systems from DESIGN.md
 - dependencies
 - TypeScript Config
 - Dev Dependencies
 - Component Aliases
 - package.json
-- Login Branding
+- badge.tsx
 - Root Layout Theme
 - pnpm Workspace
 - Vitest Config
@@ -42,108 +42,255 @@
 - Next.js + Prisma + PostgreSQL Boilerplate
 - Option 1: Using Docker (Recommended)
 - Option 2: Local Setup (Without Docker)
-- class-variance-authority
+- next-cache-components-adoption
 - PostCSS Config
 - Troubleshooting
 - Database Schema Overview
 - Tech Stack
 - Development Workflow
 - Deployment
-- @radix-ui/react-separator
-- recharts
+- The Design System Page
+- Bundle optimizer
+- next
+- prisma.ts
+- scan-desk.tsx
+- next-cache-components-optimizer
+- shadcn/ui
+- Reservation System — MVP Architecture & Plan
+- Commands
+- UI SDK
+- tailwind/SKILL.md
+- 5. Re-render Optimization
+- AGENTS.md
+- Tailwind CSS v4 Best Practices Skill
+- Quick Reference
+- 7. JavaScript Performance
+- Quick Reference
+- Customization & Theming
+- RED-test robustness: verify the RED before optimizing
+- What the rig must define
+- Component Composition
+- Styling & Customization
+- Tools
+- 6. Rendering Performance
+- next-dev-loop
+- Chat & Messaging
+- React Best Practices
+- 3. Server-Side Performance
+- Sections
+- React Best Practices
+- Sections
+- Registry Authoring and Addresses
+- Base vs Radix
+- showcase-coverage.mjs
+- loyalty-tools.tsx
+- formatSlotDate
+- Forms & Inputs
+- 1. Eliminating Waterfalls
+- 2. Bundle Size Optimization
+- Test template: the instant() guard
+- interface
+- Icons
+- Tailwind CSS v4
+- 8. Advanced Patterns
+- async-cheap-condition-before-await.md
+- Prefer Statically Analyzable Paths
+- server-hoist-static-io.md
+- Next.js performance
+- anim-3d-transforms.md
+- anim-gpu-accelerated.md
+- anim-gradient-interpolation.md
+- anim-starting-style.md
+- build-content-detection.md
+- build-css-import.md
+- build-node-version.md
+- build-vite-plugin.md
+- bundle-avoid-preprocessors.md
+- bundle-remove-unused-plugins.md
+- bundle-split-critical-css.md
+- comp-reference-directive.md
+- gen-css-first-config.md
+- gen-css-variable-syntax.md
+- gen-oklch-colors.md
+- gen-utility-directive.md
+- resp-container-queries.md
+- resp-hover-capability.md
+- resp-logical-properties.md
+- resp-mobile-first.md
+- theme-color-scheme.md
+- theme-dark-mode-class.md
+- theme-inline-static.md
+- theme-prefix-variables.md
+- theme-semantic-tokens.md
+- util-explicit-colors.md
+- util-gradient-via-none.md
+- util-important-modifier.md
+- util-opacity-modifier.md
+- util-variant-stacking.md
+- advanced-effect-event-deps.md
+- advanced-event-handler-refs.md
+- advanced-init-once.md
+- advanced-use-latest.md
+- async-api-routes.md
+- async-dependencies.md
+- async-parallel.md
+- async-suspense-boundaries.md
+- bundle-barrel-imports.md
+- bundle-conditional.md
+- bundle-defer-third-party.md
+- bundle-dynamic-imports.md
+- bundle-preload.md
+- client-event-listeners.md
+- client-localstorage-schema.md
+- client-passive-event-listeners.md
+- client-swr-dedup.md
+- js-batch-dom-css.md
+- js-cache-function-results.md
+- js-cache-property-access.md
+- js-cache-storage.md
+- js-combine-iterations.md
+- js-early-exit.md
+- js-flatmap-filter.md
+- js-hoist-regexp.md
+- js-index-maps.md
+- js-length-check-first.md
+- js-min-max-loop.md
+- js-request-idle-callback.md
+- js-set-map-lookups.md
+- js-tosorted-immutable.md
+- rendering-activity.md
+- rendering-animate-svg-wrapper.md
+- rendering-conditional-render.md
+- rendering-content-visibility.md
+- rendering-hoist-jsx.md
+- rendering-hydration-no-flicker.md
+- rendering-hydration-suppress-warning.md
+- rendering-resource-hints.md
+- rendering-script-defer-async.md
+- rendering-svg-precision.md
+- rendering-usetransition-loading.md
+- rerender-defer-reads.md
+- rerender-dependencies.md
+- rerender-derived-state.md
+- rerender-derived-state-no-effect.md
+- rerender-functional-setstate.md
+- rerender-lazy-state-init.md
+- rerender-memo.md
+- rerender-memo-with-default-value.md
+- rerender-move-effect-to-event.md
+- rerender-no-inline-components.md
+- rerender-simple-expression-in-memo.md
+- rerender-split-combined-hooks.md
+- rerender-transitions.md
+- rerender-use-deferred-value.md
+- rerender-use-ref-transient-values.md
+- server-after-nonblocking.md
+- server-auth-actions.md
+- server-cache-lru.md
+- server-dedup-props.md
+- server-parallel-fetching.md
+- server-parallel-nested-fetching.md
+- server-serialization.md
+- rules/_template.md
+- clsx
+- jose
+- @prisma/adapter-pg
+- qrcode.react
+- radix-ui
+- tailwind-merge
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 130 edges
-2. `react` - 46 edges
-3. `Button` - 45 edges
-4. `lucide-react` - 44 edges
-5. `Input` - 27 edges
-6. `next` - 26 edges
-7. `verifySession()` - 24 edges
-8. `Label` - 22 edges
-9. `RolePermissionsForm()` - 21 edges
-10. `SettingsCard()` - 19 edges
+1. `cn()` - 133 edges
+2. `Button` - 61 edges
+3. `react` - 53 edges
+4. `lucide-react` - 45 edges
+5. `next` - 43 edges
+6. `Input` - 31 edges
+7. `verifySession()` - 28 edges
+8. `isUuid()` - 25 edges
+9. `prisma` - 23 edges
+10. `Label` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `saveSettingsBulk()` --calls--> `verifySession()`  [EXTRACTED]
-  app/(admin)/system-settings/action.ts → lib/auth.ts
-- `saveSetting()` --calls--> `verifySession()`  [EXTRACTED]
-  app/(admin)/system-settings/action.ts → lib/auth.ts
-- `SystemSettingsPage()` --calls--> `verifySession()`  [EXTRACTED]
-  app/(admin)/system-settings/page.tsx → lib/auth.ts
-- `RolesPage()` --calls--> `verifySession()`  [EXTRACTED]
-  app/(admin)/user-management/roles-and-permissions/page.tsx → lib/auth.ts
-- `createUserAction()` --calls--> `verifySession()`  [EXTRACTED]
-  app/(admin)/user-management/users/action.ts → lib/auth.ts
+- `Type scale` --references--> `cn()`  [INFERRED]
+  .agents/skills/shadcn/design-system.md → app/utils/index.ts
+- `Use cn() for conditional classes` --references--> `cn()`  [INFERRED]
+  .agents/skills/shadcn/rules/styling.md → app/utils/index.ts
+- `Styling & Tailwind → [styling.md](./rules/styling.md)` --references--> `cn()`  [INFERRED]
+  .agents/skills/shadcn/SKILL.md → app/utils/index.ts
+- `Step 5: Map Component Recipes to Variants` --references--> `Select()`  [INFERRED]
+  .agents/skills/shadcn/design-system.md → app/_components/ui/select.tsx
+- `GET()` --calls--> `isUuid()`  [EXTRACTED]
+  app/api/loyalty/[customerId]/points/route.ts → lib/booking-rules.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (38 total, 6 thin omitted)
+## Communities (188 total, 111 thin omitted)
 
-### Community 0 - "App Shell Navigation"
-Cohesion: 0.09
-Nodes (48): AdminLayout(), NavItem, NavMain(), NavSubItem, AppSidebar(), AppSidebarProps, SidebarBrand(), SidebarBrandProps (+40 more)
+### Community 0 - "cn"
+Cohesion: 0.06
+Nodes (85): AdminLayout(), RoleActionsCell(), UserActionsCell(), getUserColumns(), NavItem, NavMain(), NavSubItem, AppSidebar() (+77 more)
 
 ### Community 1 - "Login And Session"
 Cohesion: 0.07
-Nodes (45): logout(), signup(), SignupPage(), createSession(), decrypt(), decryptRefresh(), deleteChunkedCookie(), deleteSession() (+37 more)
+Nodes (45): login(), logout(), BrandPanelProps, LoginCardProps, LoginFormFieldsProps, LoginFormState, OAuthSectionProps, PasswordInputProps (+37 more)
 
-### Community 2 - "Roles And Permissions"
-Cohesion: 0.13
-Nodes (45): CreateRoleDialog(), CreateUserDialog(), DeleteRoleDialog(), DeleteUserDialog(), EditRoleDialog(), EditUserDialog(), Permission, RolePermissionsForm() (+37 more)
+### Community 2 - "Button"
+Cohesion: 0.07
+Nodes (78): CalendarPage(), COLORS, DashboardChart(), DashboardClient(), DashboardClientProps, DashboardStats(), icons, DashboardStore (+70 more)
 
 ### Community 3 - "Settings And Errors"
-Cohesion: 0.06
-Nodes (42): DashboardPage(), dummyDashboardData, saveSetting(), saveSettingsBulk(), SettingsEmptyState(), ICON_MAP, SettingsList(), SettingsListProps (+34 more)
+Cohesion: 0.05
+Nodes (49): DashboardPage(), dummyDashboardData, saveSetting(), saveSettingsBulk(), SettingsCardProps, SettingsEmptyState(), ICON_MAP, SettingsList() (+41 more)
 
-### Community 4 - "Roles Admin UI"
-Cohesion: 0.08
-Nodes (44): CreateRoleDialogProps, DataTableSearch(), DataTableSearchProps, DeleteRoleDialogProps, EditRoleDialogProps, RolePermissionsList(), RolePermissionsListProps, createRoleAction() (+36 more)
+### Community 4 - "booking-rules.ts"
+Cohesion: 0.13
+Nodes (31): dynamic, POST(), BookingForm(), BookPage(), dynamic, ATTEMPT_WINDOW_MS, attemptWindowStart(), BOOKING_LIMIT (+23 more)
 
-### Community 5 - "Dashboard Charts"
-Cohesion: 0.09
-Nodes (38): COLORS, DashboardChart(), DashboardClient(), DashboardClientProps, DashboardStats(), icons, DashboardStore, useDashboardStore (+30 more)
+### Community 5 - "[customerId]/page.tsx"
+Cohesion: 0.21
+Nodes (9): ShopShell(), LoyaltyCard(), dynamic, LoyaltyPage(), PublicLayout(), dynamic, labels, StatusPage() (+1 more)
 
-### Community 6 - "Users Admin UI"
-Cohesion: 0.14
-Nodes (25): CreateUserDialogProps, DeleteUserDialogProps, EditUserDialogProps, createUserAction(), deleteUserAction(), updateUserAction(), UserActionState, UserSchema (+17 more)
+### Community 6 - "roles-client.tsx"
+Cohesion: 0.07
+Nodes (61): CreateRoleDialogProps, CreateUserDialogProps, DataTableSearch(), DataTableSearchProps, DeleteRoleDialogProps, DeleteUserDialogProps, EditRoleDialogProps, EditUserDialogProps (+53 more)
 
 ### Community 7 - "Docker Compose"
 Cohesion: 0.06
 Nodes (33): build, command, container_name, depends_on, environment, ports, volumes, condition (+25 more)
 
 ### Community 8 - "Breadcrumbs And Nav"
-Cohesion: 0.13
-Nodes (23): DynamicBreadcrumbs(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage(), BreadcrumbSeparator() (+15 more)
-
-### Community 9 - "cn"
 Cohesion: 0.11
-Nodes (31): RolesTable(), UsersTable(), buttonVariants, CardFooter, Pagination(), PaginationContent(), PaginationEllipsis(), PaginationLink() (+23 more)
+Nodes (28): DynamicBreadcrumbs(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage(), BreadcrumbSeparator() (+20 more)
+
+### Community 9 - "Design Systems from DESIGN.md"
+Cohesion: 0.09
+Nodes (22): Contents, Coverage check, Dark mode, Design Systems from DESIGN.md, Elevation, Focus, Fonts, Inputs to Confirm (+14 more)
 
 ### Community 10 - "dependencies"
-Cohesion: 0.08
-Nodes (26): dependencies, jose@^6.1.3, lucide-react@^0.562.0, next@16.1.1, pg@^8.16.3, @prisma/adapter-pg@^7.2.0, radix-ui@^1.4.3, @radix-ui/react-select@^2.2.6 (+18 more)
+Cohesion: 0.07
+Nodes (30): start(), dependencies, class-variance-authority@^0.7.1, html5-qrcode@^2.3.9, lucide-react@^0.562.0, next@16.1.1, pg@^8.16.3, @prisma/client@^7.2.0 (+22 more)
 
 ### Community 11 - "TypeScript Config"
 Cohesion: 0.09
 Nodes (22): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+14 more)
 
 ### Community 12 - "Dev Dependencies"
-Cohesion: 0.10
-Nodes (21): devDependencies, jsdom@^29.1.1, tailwindcss@^4, @tailwindcss/postcss@^4, ts-node@^10.9.2, tsx@^4.21.0, @types/node@^20, @types/pg@^8.16.0 (+13 more)
+Cohesion: 0.09
+Nodes (23): devDependencies, jsdom@^29.1.1, tailwindcss@^4, @tailwindcss/postcss@^4, ts-node@^10.9.2, tsx@^4.21.0, @types/node@^20, @types/pg@^8.16.0 (+15 more)
 
 ### Community 13 - "Component Aliases"
 Cohesion: 0.11
 Nodes (17): aliases, components, hooks, ui, utils, iconLibrary, registries, rsc (+9 more)
 
 ### Community 14 - "package.json"
-Cohesion: 0.12
-Nodes (16): clsx@^2.1.1, @radix-ui/react-collapsible@^1.1.12, @radix-ui/react-dropdown-menu@^2.1.16, @radix-ui/react-label@^2.1.8, @radix-ui/react-scroll-area@^1.2.10, name, prisma, seed (+8 more)
+Cohesion: 0.10
+Nodes (20): @radix-ui/react-avatar@^1.1.11, @radix-ui/react-select@^2.2.6, @radix-ui/react-toggle@^1.1.10, @radix-ui/react-tooltip@^1.2.8, react-dom@19.2.3, @supabase/supabase-js@^2.120.0, zustand@^5.0.13, name (+12 more)
 
-### Community 15 - "Login Branding"
-Cohesion: 0.17
-Nodes (15): getUserColumns(), Avatar(), AvatarFallback(), Badge(), badgeVariants, BackgroundLayer(), BrandPanel(), features (+7 more)
+### Community 15 - "badge.tsx"
+Cohesion: 0.31
+Nodes (8): Badge(), badgeVariants, LoginPage(), BackgroundLayer(), BrandPanel(), features, features, MobileBrandHeader()
 
 ### Community 16 - "Root Layout Theme"
 Cohesion: 0.24
@@ -185,9 +332,9 @@ Nodes (9): Installation & Setup, Option 1: Using Docker (Recommended), Step 1: C
 Cohesion: 0.25
 Nodes (8): Option 2: Local Setup (Without Docker), Step 1: Clone the Repository, Step 2: Install Dependencies, Step 3: Set Up PostgreSQL Database, Step 4: Create Environment Variables, Step 5: Initialize the Database with Prisma, Step 6: (Optional) Seed the Database, Step 7: Start the Development Server
 
-### Community 26 - "class-variance-authority"
-Cohesion: 0.33
-Nodes (6): Toggle(), toggleVariants, class-variance-authority@^0.7.1, @radix-ui/react-toggle@^1.1.10, class-variance-authority, @radix-ui/react-toggle
+### Community 26 - "next-cache-components-adoption"
+Cohesion: 0.06
+Nodes (29): dev-only validation sweep, gotchas, the loop, what the build misses, when this shrinks, when to run it, deciding what to do with a blocking read, per-page decisions: removing `instant = false` (+21 more)
 
 ### Community 31 - "Troubleshooting"
 Cohesion: 0.29
@@ -209,25 +356,205 @@ Nodes (4): Adding New Pages, Creating New Components, Development Workflow, Maki
 Cohesion: 0.67
 Nodes (3): Deploy to Vercel (Recommended), Deploy with Docker, Deployment
 
+### Community 36 - "The Design System Page"
+Cohesion: 0.08
+Nodes (29): ColorPair(), contrast(), luminance(), toHex(), toRgb(), defaultStates, previewState(), StateMatrix() (+21 more)
+
+### Community 37 - "Bundle optimizer"
+Cohesion: 0.08
+Nodes (22): Client dependencies, Discover emitted modules, Trace findings, Validate candidates, Duplicate browser dependency, Fix patterns, Lazy interaction feature, Other attributed assets (+14 more)
+
+### Community 38 - "next"
+Cohesion: 0.20
+Nodes (18): dynamic, POST(), dynamic, GET(), DELETE(), dynamic, POST(), dynamic (+10 more)
+
+### Community 39 - "prisma.ts"
+Cohesion: 0.16
+Nodes (13): createSlot(), deleteSlot(), requireUser(), dynamic, dynamic, GET(), parseSlotDate(), adapter (+5 more)
+
+### Community 40 - "scan-desk.tsx"
+Cohesion: 0.15
+Nodes (15): ReservationActions(), update(), dynamic, ScanPage(), CustomerView, RecentScan, ScanDesk(), redeem() (+7 more)
+
+### Community 41 - "next-cache-components-optimizer"
+Cohesion: 0.10
+Nodes (18): 0. SETUP: discover this project's rig, once per repo, A. RIG: a production build with the testing API exposed, After optimization, B. BASELINE (unlocked): development scaffold, do not ship, C. RED (locked) + the VERIFY-RED gate, D. FIX: apply the documented pattern, Driving the navigation in tests, E. PARITY: the refactor changed only whether the route is instant (+10 more)
+
+### Community 42 - "shadcn/ui"
+Cohesion: 0.10
+Nodes (20): Chat & Messaging → [chat.md](./rules/chat.md), CLI, Component Docs, Examples, and Usage, Component Selection, Component Structure → [composition.md](./rules/composition.md), Critical Rules, Current Project Context, Design Systems from DESIGN.md (+12 more)
+
+### Community 43 - "Reservation System — MVP Architecture & Plan"
+Cohesion: 0.11
+Nodes (17): 1. Booking Flow, 2. Admin Review Flow, 3. Loyalty Scan Flow, 4. Loyalty Redemption, 5. Status Tracker, Auth, Database Schema (Prisma), Design Decisions & Rationale (+9 more)
+
+### Community 44 - "Commands"
+Cohesion: 0.12
+Nodes (17): `add` — Add components, `apply` — Apply a preset to an existing project, `build` — Build a custom registry, Commands, Contents, `diff` — Check for updates, `docs` — Get component documentation URLs, Dry-Run Mode (+9 more)
+
+### Community 45 - "UI SDK"
+Cohesion: 0.12
+Nodes (17): Accordion and ToggleGroup, Calendar, Checkbox Indeterminate, Combobox Chips, Composition: render, No nativeButton, Contents, Data Attributes, Keep the ui-sdk Layer First (+9 more)
+
+### Community 46 - "tailwind/SKILL.md"
+Cohesion: 0.12
+Nodes (8): {Rule Title}, Use Correct CLI Package, Remove Redundant PostCSS Plugins, Avoid Overusing @apply, Leverage Smart Utility Sorting, Understand Utility File Scope, Avoid Excessive Theme Variables, Leverage Runtime CSS Variables
+
+### Community 47 - "5. Re-render Optimization"
+Cohesion: 0.12
+Nodes (16): 5.10 Subscribe to Derived State, 5.11 Use Functional setState Updates, 5.12 Use Lazy State Initialization, 5.13 Use Transitions for Non-Urgent Updates, 5.14 Use useDeferredValue for Expensive Derived Renders, 5.15 Use useRef for Transient Values, 5.1 Calculate Derived State During Rendering, 5.2 Defer State Reads to Usage Point (+8 more)
+
+### Community 48 - "AGENTS.md"
+Cohesion: 0.13
+Nodes (7): Avoid Play CDN in Production, Enable CSS Minification in Production, Customize Container with @utility, Use @custom-variant for Custom Variant Definitions, Use Dynamic Utility Values, Define Custom Breakpoints in @theme, Use Renamed Utility Classes
+
+### Community 49 - "Tailwind CSS v4 Best Practices Skill"
+Cohesion: 0.13
+Nodes (14): Acknowledgments, Contributing, Creating a New Rule, File Naming Convention, Getting Started, Impact Levels, Installation, Overview (+6 more)
+
+### Community 50 - "Quick Reference"
+Cohesion: 0.13
+Nodes (15): 1. Build Configuration (CRITICAL), 2. CSS Generation (CRITICAL), 3. Bundle Optimization (HIGH), 4. Utility Patterns (HIGH), 5. Component Architecture (MEDIUM-HIGH), 6. Theming & Design Tokens (MEDIUM), 7. Responsive & Adaptive (MEDIUM), 8. Animation & Transitions (LOW-MEDIUM) (+7 more)
+
+### Community 51 - "7. JavaScript Performance"
+Cohesion: 0.13
+Nodes (15): 7.10 Hoist RegExp Creation, 7.11 Use flatMap to Map and Filter in One Pass, 7.12 Use Loop for Min/Max Instead of Sort, 7.13 Use Set/Map for O(1) Lookups, 7.14 Use toSorted() Instead of sort() for Immutability, 7.1 Avoid Layout Thrashing, 7.2 Build Index Maps for Repeated Lookups, 7.3 Cache Property Access in Loops (+7 more)
+
+### Community 52 - "Quick Reference"
+Cohesion: 0.13
+Nodes (14): 1. Eliminating Waterfalls (CRITICAL), 2. Bundle Size Optimization (CRITICAL), 3. Server-Side Performance (HIGH), 4. Client-Side Data Fetching (MEDIUM-HIGH), 5. Re-render Optimization (MEDIUM), 6. Rendering Performance (MEDIUM), 7. JavaScript Performance (LOW-MEDIUM), 8. Advanced Patterns (LOW) (+6 more)
+
+### Community 53 - "Customization & Theming"
+Cohesion: 0.14
+Nodes (14): 1. Built-in variants, 2. Tailwind classes via `className`, 3. Add a new variant, 4. Wrapper components, Adding Custom Colors, Border Radius, Changing the Theme, Checking for Updates (+6 more)
+
+### Community 54 - "RED-test robustness: verify the RED before optimizing"
+Cohesion: 0.15
+Nodes (12): Cookie and session reads are not lock probes, Determinism and the rig, Differential check (capture in the PR), `instant()` guards need no retries and no prefetch warming, `instant()` is not a stopwatch, RED-test robustness: verify the RED before optimizing, Silent no-op: the testing API must be exposed in the measured build, Taxonomy: red for the wrong reason (+4 more)
+
+### Community 55 - "What the rig must define"
+Cohesion: 0.15
+Nodes (12): Artifact liveness, Check the rig before writing the baseline, Drift, Iteration loop, Production build and server, Production `instant()` rig, Test command and base URL, Test context (+4 more)
+
+### Community 56 - "Component Composition"
+Cohesion: 0.15
+Nodes (13): Avatar always needs AvatarFallback, Button has no isPending or isLoading prop, Callouts use Alert, Card structure, Choosing between overlay components, Component Composition, Contents, Dialog, Sheet, and Drawer always need a Title (+5 more)
+
+### Community 57 - "Styling & Customization"
+Cohesion: 0.15
+Nodes (13): Built-in variants first, className for layout only, Contents, No manual dark: color overrides, No manual z-index on overlay components, No raw color values for status/state indicators, No space-x-* / space-y-*, Prefer size-* over w-* h-* when equal (+5 more)
+
+### Community 59 - "Tools"
+Cohesion: 0.17
+Nodes (11): Configuring Registries, Setup, `shadcn:get_add_command_for_items`, `shadcn:get_audit_checklist`, `shadcn:get_item_examples_from_registries`, `shadcn:get_project_registries`, `shadcn:list_items_in_registries`, shadcn MCP Server (+3 more)
+
+### Community 60 - "6. Rendering Performance"
+Cohesion: 0.17
+Nodes (12): 6.10 Use React DOM Resource Hints, 6.11 Use useTransition Over Manual Loading States, 6.1 Animate SVG Wrapper Instead of SVG Element, 6.2 CSS content-visibility for Long Lists, 6.3 Hoist Static JSX Elements, 6.4 Optimize SVG Precision, 6.5 Prevent Hydration Mismatch Without Flickering, 6.6 Suppress Expected Hydration Mismatches (+4 more)
+
+### Community 61 - "next-dev-loop"
+Cohesion: 0.18
+Nodes (10): after the edit — verify, before the edit — narrow the scope, gotchas, loop, next-dev-loop, preflight, reference, Report Next.js friction (+2 more)
+
+### Community 62 - "Chat & Messaging"
+Cohesion: 0.18
+Nodes (11): Assistant activity uses Trace, Attachments use Attachment, Chat & Messaging, Code and tool output use CodeBlock, Contents, Escape hatch: the scroller hooks, Message rows use Message, Message surfaces use Bubble (+3 more)
+
+### Community 63 - "React Best Practices"
+Cohesion: 0.18
+Nodes (10): Acknowledgments, Contributing, Creating a New Rule, File Naming Convention, Getting Started, Impact Levels, React Best Practices, Rule File Structure (+2 more)
+
+### Community 64 - "3. Server-Side Performance"
+Cohesion: 0.18
+Nodes (10): 3.10 Use after() for Non-Blocking Operations, 3.1 Authenticate Server Actions Like API Routes, 3.2 Avoid Duplicate Serialization in RSC Props, 3.3 Avoid Shared Module State for Request Data, 3.4 Cross-Request LRU Caching, 3.5 Hoist Static I/O to Module Level, 3.6 Minimize Serialization at RSC Boundaries, 3.7 Parallel Data Fetching with Component Composition (+2 more)
+
+### Community 65 - "Sections"
+Cohesion: 0.20
+Nodes (9): 1. Build Configuration (build), 2. CSS Generation (gen), 3. Bundle Optimization (bundle), 4. Utility Patterns (util), 5. Component Architecture (comp), 6. Theming & Design Tokens (theme), 7. Responsive & Adaptive (resp), 8. Animation & Transitions (anim) (+1 more)
+
+### Community 66 - "React Best Practices"
+Cohesion: 0.20
+Nodes (9): 4.1 Deduplicate Global Event Listeners, 4.2 Use Passive Event Listeners for Scrolling Performance, 4.3 Use SWR for Automatic Deduplication, 4.4 Version and Minimize localStorage Data, 4. Client-Side Data Fetching, Abstract, React Best Practices, References (+1 more)
+
+### Community 67 - "Sections"
+Cohesion: 0.20
+Nodes (9): 1. Eliminating Waterfalls (async), 2. Bundle Size Optimization (bundle), 3. Server-Side Performance (server), 4. Client-Side Data Fetching (client), 5. Re-render Optimization (rerender), 6. Rendering Performance (rendering), 7. JavaScript Performance (js), 8. Advanced Patterns (advanced) (+1 more)
+
+### Community 68 - "Registry Authoring and Addresses"
+Cohesion: 0.22
+Nodes (9): Address Schemes, Build and Verify, GitHub Registries, Include, Item Definitions, Mental Model, Registry Authoring and Addresses, Registry Dependencies (+1 more)
+
+### Community 69 - "Base vs Radix"
+Cohesion: 0.22
+Nodes (9): Accordion, Base vs Radix, Button / trigger as non-button element (base only), Composition: asChild (radix) vs render (base), Contents, Select, Select — multiple selection and object values (base only), Slider (+1 more)
+
+### Community 70 - "showcase-coverage.mjs"
+Cohesion: 0.22
+Nodes (6): components, missing, source, [uiArg, ...roots], uiDir, walk()
+
+### Community 71 - "loyalty-tools.tsx"
+Cohesion: 0.28
+Nodes (5): LoyaltyTools(), AdminLoyaltyPage(), dynamic, qrcode@^1.5.4, qrcode
+
+### Community 72 - "formatSlotDate"
+Cohesion: 0.33
+Nodes (7): dynamic, ReservationsPage(), dynamic, LandingPage(), formatSlotDate(), slotDateKey(), signProofUrl()
+
+### Community 73 - "Forms & Inputs"
+Cohesion: 0.25
+Nodes (8): Buttons inside inputs use InputGroup + InputGroupAddon, Contents, Field validation and disabled states, FieldSet + FieldLegend for grouping related fields, Forms & Inputs, Forms use FieldGroup + Field, InputGroup requires InputGroupInput/InputGroupTextarea, Option sets (2–7 choices) use ToggleGroup
+
+### Community 74 - "1. Eliminating Waterfalls"
+Cohesion: 0.29
+Nodes (7): 1.1 Check Cheap Conditions Before Async Flags, 1.2 Defer Await Until Needed, 1.3 Dependency-Based Parallelization, 1.4 Prevent Waterfall Chains in API Routes, 1.5 Promise.all() for Independent Operations, 1.6 Strategic Suspense Boundaries, 1. Eliminating Waterfalls
+
+### Community 75 - "2. Bundle Size Optimization"
+Cohesion: 0.29
+Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 Defer Non-Critical Third-Party Libraries, 2.4 Dynamic Imports for Heavy Components, 2.5 Prefer Statically Analyzable Paths, 2.6 Preload Based on User Intent, 2. Bundle Size Optimization
+
+### Community 76 - "Test template: the instant() guard"
+Cohesion: 0.33
+Nodes (5): Baseline scaffold: do not ship, Initial load (hard navigation), Self-validating variant (recommended for routes with deferred content), Soft navigation (client-side navigation), Test template: the instant() guard
+
+### Community 77 - "interface"
+Cohesion: 0.33
+Nodes (5): interface, display_name, icon_large, icon_small, short_description
+
+### Community 78 - "Icons"
+Cohesion: 0.40
+Nodes (4): Icons, Icons in Button use data-icon attribute, No sizing classes on icons inside components, Pass icons as component objects, not string keys
+
+### Community 79 - "Tailwind CSS v4"
+Cohesion: 0.40
+Nodes (5): Abstract, References, Source Files, Table of Contents, Tailwind CSS v4
+
+### Community 80 - "8. Advanced Patterns"
+Cohesion: 0.40
+Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App Once, Not Per Mount, 8.3 Store Event Handlers in Refs, 8.4 useEffectEvent for Stable Callback Refs, 8. Advanced Patterns
+
+### Community 82 - "Prefer Statically Analyzable Paths"
+Cohesion: 0.50
+Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
+
 ## Knowledge Gaps
 - **5 isolated node(s):** `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `BAD_REQUEST`, `INTERNAL_ERROR`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 206 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 849 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **111 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Dashboard Charts` to `App Shell Navigation`, `Login And Session`, `Roles And Permissions`, `Settings And Errors`, `Roles Admin UI`, `Users Admin UI`, `Breadcrumbs And Nav`, `cn`, `dependencies`, `package.json`, `Login Branding`, `Root Layout Theme`, `class-variance-authority`?**
-  _High betweenness centrality (0.136) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `Button`, `Settings And Errors`, `roles-client.tsx`, `Breadcrumbs And Nav`, `Design Systems from DESIGN.md`, `shadcn/ui`, `badge.tsx`, `Styling & Customization`?**
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `cn()` (e.g. with `Type scale` and `Use cn() for conditional classes`) actually correct?**
+  _`cn()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `App Shell Navigation` be split into smaller, more focused modules?**
-  _Cohesion score 0.0903954802259887 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `cn` to `App Shell Navigation`, `Roles And Permissions`, `Settings And Errors`, `Roles Admin UI`, `Dashboard Charts`, `Breadcrumbs And Nav`, `Login Branding`, `class-variance-authority`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+- **Should `cn` be split into smaller, more focused modules?**
+  _Cohesion score 0.056890012642225034 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `Button` to `cn`, `Login And Session`, `Settings And Errors`, `The Design System Page`, `[customerId]/page.tsx`, `roles-client.tsx`, `loyalty-tools.tsx`, `scan-desk.tsx`, `Breadcrumbs And Nav`, `booking-rules.ts`, `prisma.ts`, `dependencies`, `package.json`, `badge.tsx`, `Root Layout Theme`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Should `Login And Session` be split into smaller, more focused modules?**
-  _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `Next.js + Prisma + PostgreSQL Boilerplate` connect `Next.js + Prisma + PostgreSQL Boilerplate` to `Database Schema Overview`, `Tech Stack`, `Development Workflow`, `Deployment`, `Option 1: Using Docker (Recommended)`, `Troubleshooting`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
-- **Should `Roles And Permissions` be split into smaller, more focused modules?**
-  _Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06502732240437159 - nodes in this community are weakly interconnected._
+- **Why does `Styling & Customization` connect `Styling & Customization` to `shadcn/SKILL.md`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
