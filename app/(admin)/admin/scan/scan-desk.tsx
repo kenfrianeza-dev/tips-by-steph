@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Html5Qrcode } from "html5-qrcode";
 import { Button } from "@/app/_components/ui/button";
 import { adminFetchHeaders } from "@/lib/csrf";
@@ -22,17 +23,101 @@ type RecentScan = {
   undone?: boolean;
 };
 
+async function fetchCustomer(customerId: string) {
+  const response = await fetch(`/api/loyalty/${customerId}`);
+  if (!response.ok) throw new Error("Customer not found");
+  return (await response.json()) as CustomerView;
+}
+
+async function readError(response: Response, fallback: string) {
+  const data = await response.json().catch(() => ({}));
+  throw new Error(data.error || fallback);
+}
+
 export function ScanDesk() {
+  const queryClient = useQueryClient();
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const busy = useRef(false);
   const onScan = useRef<(text: string) => void>(() => {});
-  const [customer, setCustomer] = useState<CustomerView | null>(null);
   const [customerId, setCustomerId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-  const [pending, setPending] = useState(false);
   const [recent, setRecent] = useState<RecentScan[]>([]);
   const [now, setNow] = useState(Date.now());
+
+  const customerQuery = useQuery({
+    queryKey: ["loyalty-customer", customerId],
+    queryFn: () => fetchCustomer(customerId!),
+    enabled: Boolean(customerId),
+  });
+  const customer = customerQuery.data ?? null;
+
+  const stamp = useMutation({
+    mutationFn: async (id: string) => {
+      const response = await fetch(`/api/loyalty/${id}/stamp`, {
+        method: "POST",
+        headers: adminFetchHeaders(),
+      });
+      if (!response.ok) await readError(response, "Could not add a stamp.");
+      return (await response.json()) as { points: number };
+    },
+    onSuccess: (data, id) => {
+      queryClient.setQueryData<CustomerView>(["loyalty-customer", id], (current) =>
+        current ? { ...current, points: data.points } : current,
+      );
+      setRecent((items) =>
+        items.map((item, index) => (index === 0 ? { ...item, stampedAt: Date.now() } : item)),
+      );
+      setMessage("Stamp added");
+      navigator.vibrate?.(40);
+    },
+    onError: (err) => {
+      setError(err.message || "Could not add a stamp.");
+    },
+  });
+
+  const undo = useMutation({
+    mutationFn: async (item: RecentScan) => {
+      const response = await fetch(`/api/loyalty/${item.customerId}/stamp`, {
+        method: "DELETE",
+        headers: adminFetchHeaders(),
+      });
+      if (!response.ok) throw new Error("That stamp can no longer be undone.");
+      const data = (await response.json()) as { points: number };
+      return { item, points: data.points };
+    },
+    onSuccess: ({ item, points }) => {
+      setRecent((items) => items.map((row) => (row.key === item.key ? { ...row, undone: true } : row)));
+      queryClient.setQueryData<CustomerView>(["loyalty-customer", item.customerId], (current) =>
+        current ? { ...current, points } : current,
+      );
+    },
+    onError: (err) => {
+      setError(err.message || "That stamp can no longer be undone.");
+    },
+  });
+
+  const redeem = useMutation({
+    mutationFn: async (id: string) => {
+      const response = await fetch(`/api/loyalty/${id}/redeem`, {
+        method: "POST",
+        headers: adminFetchHeaders(),
+      });
+      if (!response.ok) await readError(response, "Could not redeem.");
+      return (await response.json()) as { points: number };
+    },
+    onSuccess: (data, id) => {
+      queryClient.setQueryData<CustomerView>(["loyalty-customer", id], (current) =>
+        current ? { ...current, points: data.points } : current,
+      );
+      setMessage("Redeemed");
+    },
+    onError: (err) => {
+      setError(err.message || "Could not redeem.");
+    },
+  });
+
+  const pending = stamp.isPending || redeem.isPending;
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
@@ -41,7 +126,6 @@ export function ScanDesk() {
 
   async function resume() {
     busy.current = false;
-    setCustomer(null);
     setCustomerId(null);
     setError("");
     setMessage("");
@@ -63,24 +147,23 @@ export function ScanDesk() {
 
     const id = customerIdFromQr(text);
     if (!id) {
-      setCustomer(null);
       setCustomerId(null);
       setError("Customer not found");
       return;
     }
 
-    const response = await fetch(`/api/loyalty/${id}`);
-    if (!response.ok) {
-      setCustomer(null);
+    try {
+      const data = await queryClient.fetchQuery({
+        queryKey: ["loyalty-customer", id],
+        queryFn: () => fetchCustomer(id),
+      });
+      setCustomerId(id);
+      setError("");
+      setRecent((items) => [{ key: crypto.randomUUID(), customerId: id, name: data.name }, ...items].slice(0, 5));
+    } catch {
       setCustomerId(null);
       setError("Customer not found");
-      return;
     }
-    const data = (await response.json()) as CustomerView;
-    setCustomer(data);
-    setCustomerId(id);
-    setError("");
-    setRecent((items) => [{ key: crypto.randomUUID(), customerId: id, name: data.name }, ...items].slice(0, 5));
   };
 
   useEffect(() => {
@@ -112,61 +195,6 @@ export function ScanDesk() {
     };
   }, []);
 
-  async function stamp() {
-    if (!customerId || !customer) return;
-    setPending(true);
-    setMessage("");
-    const response = await fetch(`/api/loyalty/${customerId}/stamp`, {
-      method: "POST",
-      headers: adminFetchHeaders(),
-    });
-    const data = await response.json().catch(() => ({}));
-    setPending(false);
-    if (!response.ok) {
-      setError(data.error || "Could not add a stamp.");
-      return;
-    }
-    setCustomer({ ...customer, points: data.points });
-    setRecent((items) =>
-      items.map((item, index) => (index === 0 ? { ...item, stampedAt: Date.now() } : item)),
-    );
-    setMessage("Stamp added");
-    navigator.vibrate?.(40);
-  }
-
-  async function undo(item: RecentScan) {
-    const response = await fetch(`/api/loyalty/${item.customerId}/stamp`, {
-      method: "DELETE",
-      headers: adminFetchHeaders(),
-    });
-    if (!response.ok) {
-      setError("That stamp can no longer be undone.");
-      return;
-    }
-    const data = await response.json();
-    setRecent((items) => items.map((row) => (row.key === item.key ? { ...row, undone: true } : row)));
-    if (customerId === item.customerId && customer) {
-      setCustomer({ ...customer, points: data.points });
-    }
-  }
-
-  async function redeem() {
-    if (!customerId || !customer) return;
-    setPending(true);
-    const response = await fetch(`/api/loyalty/${customerId}/redeem`, {
-      method: "POST",
-      headers: adminFetchHeaders(),
-    });
-    const data = await response.json().catch(() => ({}));
-    setPending(false);
-    if (!response.ok) {
-      setError(data.error || "Could not redeem.");
-      return;
-    }
-    setCustomer({ ...customer, points: data.points });
-    setMessage("Redeemed");
-  }
-
   return (
     <div className="flex flex-col gap-4 p-4">
       <h1 className="text-2xl font-semibold tracking-tight">Scan</h1>
@@ -186,11 +214,29 @@ export function ScanDesk() {
               ? `Last visit ${formatDateTime(customer.lastVisit)}`
               : "No visits yet"}
           </p>
-          <Button type="button" className="h-14 w-full text-base" disabled={pending} onClick={stamp}>
+          <Button
+            type="button"
+            className="h-14 w-full text-base"
+            disabled={pending}
+            onClick={() => {
+              if (!customerId) return;
+              setMessage("");
+              stamp.mutate(customerId);
+            }}
+          >
             +1 Stamp
           </Button>
           {customer.points >= LOYALTY_GOAL ? (
-            <Button type="button" variant="outline" className="h-14 w-full" disabled={pending} onClick={redeem}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-14 w-full"
+              disabled={pending}
+              onClick={() => {
+                if (!customerId) return;
+                redeem.mutate(customerId);
+              }}
+            >
               Redeem
             </Button>
           ) : null}
@@ -206,7 +252,7 @@ export function ScanDesk() {
             <li key={item.key} className="flex items-center justify-between gap-2 text-sm">
               <span>{item.name}</span>
               {canUndo ? (
-                <Button type="button" variant="ghost" onClick={() => undo(item)}>
+                <Button type="button" variant="ghost" onClick={() => undo.mutate(item)}>
                   Undo
                 </Button>
               ) : null}

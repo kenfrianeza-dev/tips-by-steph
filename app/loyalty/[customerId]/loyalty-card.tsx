@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { QRCodeSVG } from "qrcode.react";
 import QRCode from "qrcode";
 import { Badge } from "@/app/_components/ui/badge";
@@ -16,21 +17,23 @@ export function LoyaltyCard({
   customerId: string;
   initialPoints: number;
 }) {
-  const [points, setPoints] = useState(initialPoints);
   const [url, setUrl] = useState("");
+  const pointsQuery = useQuery({
+    queryKey: ["loyalty-points", customerId],
+    queryFn: async () => {
+      const response = await fetch(`/api/loyalty/${customerId}/points`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Could not load stamps.");
+      const data = await response.json();
+      if (typeof data.points !== "number") throw new Error("Could not load stamps.");
+      return data.points as number;
+    },
+    initialData: initialPoints,
+    refetchInterval: 15_000,
+  });
+  const points = pointsQuery.data;
 
   useEffect(() => {
     setUrl(`${window.location.origin}/loyalty/${customerId}`);
-  }, [customerId]);
-
-  useEffect(() => {
-    const timer = window.setInterval(async () => {
-      const response = await fetch(`/api/loyalty/${customerId}/points`, { cache: "no-store" });
-      if (!response.ok) return;
-      const data = await response.json();
-      if (typeof data.points === "number") setPoints(data.points);
-    }, 15_000);
-    return () => window.clearInterval(timer);
   }, [customerId]);
 
   async function download() {

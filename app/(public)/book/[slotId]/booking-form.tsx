@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useMutation } from "@tanstack/react-query";
 import { CalendarClock } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
@@ -60,7 +61,27 @@ export function BookingForm({
   const [service, setService] = useState<string>(SERVICES[0]);
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
+  const book = useMutation({
+    mutationFn: async (body: FormData) => {
+      const response = await fetch("/api/book", { method: "POST", body });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "Could not save the booking.");
+      }
+      return data as { reservationId: string; customerId: string };
+    },
+    onSuccess: (data) => {
+      router.push(
+        `/book/${slotId}/confirmation?ref=${data.reservationId}&customer=${data.customerId}`,
+      );
+    },
+    onError: (err) => {
+      const message = err.message || "Could not save the booking.";
+      setError(message);
+      toast.error(message);
+    },
+  });
+  const pending = book.isPending;
 
   const proofRequired = process.env.NODE_ENV === "production";
   const fileTooBig = file ? isProofTooLarge(file.size) : false;
@@ -95,10 +116,9 @@ export function BookingForm({
     setError("");
   }
 
-  async function onSubmit(event: React.FormEvent) {
+  function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     if ((proofRequired && !file) || fileTooBig || !fileTypeOk || !canSubmit) return;
-    setPending(true);
     setError("");
 
     const body = new FormData();
@@ -109,19 +129,7 @@ export function BookingForm({
     body.set("slotId", slotId);
     if (file) body.set("proof", file);
 
-    const response = await fetch("/api/book", { method: "POST", body });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const message = data.error || "Could not save the booking.";
-      setError(message);
-      toast.error(message);
-      setPending(false);
-      return;
-    }
-
-    router.push(
-      `/book/${slotId}/confirmation?ref=${data.reservationId}&customer=${data.customerId}`,
-    );
+    book.mutate(body);
   }
 
   return (
