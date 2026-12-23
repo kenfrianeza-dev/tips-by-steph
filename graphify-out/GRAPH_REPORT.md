@@ -1,7 +1,7 @@
 # Graph Report - tips-by-steph  (2026-12-24)
 
 ## Corpus Check
-- 372 files · ~130,330 words
+- 372 files · ~130,364 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 3, .css 2, .ico 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `60fe6f6a`
+- Built from commit: `47a5686b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -214,8 +214,8 @@
 6. `Card` - 39 edges
 7. `RangeScheduler()` - 37 edges
 8. `BookingForm()` - 37 edges
-9. `CardHeader` - 36 edges
-10. `CardContent` - 36 edges
+9. `CardContent` - 36 edges
+10. `CardHeader` - 36 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Type scale` --references--> `cn()`  [INFERRED]
@@ -226,8 +226,8 @@
   .agents/skills/shadcn/SKILL.md → app/utils/index.ts
 - `Step 5: Map Component Recipes to Variants` --references--> `Select()`  [INFERRED]
   .agents/skills/shadcn/design-system.md → app/_components/ui/select.tsx
-- `Helpers` --references--> `ColorPair()`  [INFERRED]
-  .agents/skills/shadcn/design-system-page.md → .agents/skills/shadcn/assets/showcase/color-pair.tsx
+- `GET()` --calls--> `isUuid()`  [EXTRACTED]
+  app/api/loyalty/[customerId]/points/route.ts → lib/booking-rules.ts
 
 ## Import Cycles
 - None detected.
@@ -591,7 +591,7 @@ Cohesion: 0.16
 Nodes (23): NavItem, NavMain(), NavSubItem, SidebarBrand(), SidebarBrandProps, SidebarContext, SidebarContextProps, SidebarGroup() (+15 more)
 
 ## Knowledge Gaps
-- **5 isolated node(s):** `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `BAD_REQUEST`, `INTERNAL_ERROR`
+- **5 isolated node(s):** `BAD_REQUEST`, `FORBIDDEN`, `INTERNAL_ERROR`, `NOT_FOUND`, `UNAUTHORIZED`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 871 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **105 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -602,13 +602,13 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.145) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `cn()` (e.g. with `Type scale` and `Use cn() for conditional classes`) actually correct?**
   _`cn()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND` to the rest of the system?**
+- **What connects `BAD_REQUEST`, `FORBIDDEN`, `INTERNAL_ERROR` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `next` be split into smaller, more focused modules?**
   _Cohesion score 0.12762762762762764 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `cn` to `auth.ts`, `booking-form.tsx`, `Card`, `popover.tsx`, `package.json`, `availability-calendar.tsx`, `range-scheduler.tsx`, `roles-client.tsx`, `The Design System Page`, `CardTitle`, `[slotId]/page.tsx`, `toggle-group.tsx`, `verifySession`, `(admin)/layout.tsx`, `app/layout.tsx`, `sheet.tsx`, `(public)/_types/index.ts`, `nav-sidebar.tsx`, `scan-desk.tsx`, `sidebar.tsx`, `dynamic-breadcrumbs.tsx`, `Badge`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **Should `auth.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.13118279569892474 - nodes in this community are weakly interconnected._
 - **Why does `Styling & Customization` connect `Styling & Customization` to `shadcn/SKILL.md`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._

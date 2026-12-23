@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "app/(public)/_components/brand-panel.tsx": {
-    "mtime": 1780329093.6711698,
-    "seen": 1797373447.8020813,
-    "ast_hash": "b73bac972c57980cc0ba1efa2a097bc1",
+    "mtime": 1798056796.6508608,
+    "seen": 1798056807.6436703,
+    "ast_hash": "f2efad7ff214cb25a02017fd02bb46e4",
     "semantic_hash": ""
   },
   "app/(public)/_components/google-oauth-button.tsx": {

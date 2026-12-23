@@ -276,7 +276,7 @@ Nodes (21): Contents, Coverage check, Dark mode, Design Systems from DESIGN.md, 
 
 ### Community 10 - "package.json"
 Cohesion: 0.04
-Nodes (63): dependencies, clsx@^2.1.1, date-fns@^4.4.0, @date-fns/tz@^1.5.0, jose@^6.1.3, lucide-react@^0.562.0, next@16.1.1, pg@^8.16.3 (+55 more)
+Nodes (63): dependencies, clsx@^2.1.1, date-fns@^4.4.0, @date-fns/tz@^1.5.0, jose@^6.1.3, lucide-react@^0.562.0, next@16.2.12, pg@^8.16.3 (+55 more)
 
 ### Community 11 - "TypeScript Config"
 Cohesion: 0.09
@@ -316,7 +316,7 @@ Nodes (7): scripts, build, dev, lint, postinstall, start, test
 
 ### Community 20 - "ESLint Config"
 Cohesion: 0.33
-Nodes (5): eslintConfig, eslint@^9, eslint-config-next@16.1.1, eslint, eslint-config-next
+Nodes (5): eslintConfig, eslint@^9, eslint-config-next@16.2.12, eslint, eslint-config-next
 
 ### Community 21 - "Prisma Config"
 Cohesion: 0.40
