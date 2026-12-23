@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Link } from "lucide-react";
 import QRCode from "qrcode";
 import { Button } from "@/app/_components/ui/button";
+import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
 
 export function LoyaltyTools({ customerId }: { customerId: string }) {
   const [copied, setCopied] = useState(false);
@@ -28,18 +30,24 @@ export function LoyaltyTools({ customerId }: { customerId: string }) {
   }
 
   return (
-    <div className="space-y-2">
-      <p className="break-all text-xs text-muted-foreground">{url || `/loyalty/${customerId}`}</p>
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" onClick={copy}>
+    <div className="flex flex-col gap-2">
+      <InfoLine
+        icon={Link}
+        className="text-xs leading-4 text-muted-foreground"
+        title={url || `/loyalty/${customerId}`}
+      >
+        {url || `/loyalty/${customerId}`}
+      </InfoLine>
+      <div className="flex gap-2">
+        <Button type="button" variant="outline" className="h-9 flex-1" onClick={copy}>
           {copied ? "Copied" : "Copy link"}
         </Button>
-        <Button type="button" variant="outline" asChild>
+        <Button type="button" variant="outline" className="h-9 flex-1" asChild>
           <a href={`/loyalty/${customerId}`} target="_blank" rel="noreferrer">
             Open card
           </a>
         </Button>
-        <Button type="button" onClick={download}>
+        <Button type="button" className="h-9 flex-1" onClick={download}>
           Download
         </Button>
       </div>
