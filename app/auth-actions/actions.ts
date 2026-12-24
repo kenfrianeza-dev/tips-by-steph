@@ -26,14 +26,16 @@ export async function login(state: FormState, formData: FormData) {
   }
 
   const { email, password } = validatedFields.data;
-  const headerList = await headers();
-  const ip = clientIpFrom((name) => headerList.get(name));
-  const recent = await prisma.loginAttempt.count({
-    where: { ip, createdAt: { gt: attemptWindowStart() } },
-  });
-  await prisma.loginAttempt.create({ data: { ip } });
-  if (isOverLoginLimit(recent)) {
-    return { message: "Too many login attempts. Try again later." };
+  if (process.env.NODE_ENV === "production") {
+    const headerList = await headers();
+    const ip = clientIpFrom((name) => headerList.get(name));
+    const recent = await prisma.loginAttempt.count({
+      where: { ip, createdAt: { gt: attemptWindowStart() } },
+    });
+    await prisma.loginAttempt.create({ data: { ip } });
+    if (isOverLoginLimit(recent)) {
+      return { message: "Too many login attempts. Try again later." };
+    }
   }
 
   const user = await prisma.user.findUnique({

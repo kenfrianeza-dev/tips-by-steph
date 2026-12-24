@@ -3,7 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { PlusIcon, Trash2Icon } from "lucide-react";
+import { CalendarPlusIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import type { DateRange } from "react-day-picker";
 import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
 import { Badge } from "@/app/_components/ui/badge";
@@ -136,13 +136,13 @@ export function RangeScheduler() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Open a date range</CardTitle>
-        <CardDescription>
+      <CardHeader className="gap-1.5 p-4">
+        <CardTitle className="leading-6">Open a date range</CardTitle>
+        <CardDescription className="leading-5">
           Pick the first and last day, set the daily times, then exclude or edit any date before publishing.
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-6">
+      <CardContent className="flex flex-col gap-4 p-4 pt-0">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
           <Calendar
             mode="range"
@@ -151,19 +151,24 @@ export function RangeScheduler() {
             numberOfMonths={1}
             disabled={{ before: new Date(new Date().setUTCHours(0, 0, 0, 0)) }}
             timeZone="UTC"
-            className="rounded-lg border [--cell-size:--spacing(10)] [&_button:disabled]:opacity-100!"
+            className="mx-auto w-full max-w-sm shrink-0 rounded-lg border p-2 sm:max-w-md sm:p-3 [--cell-size:--spacing(11)] lg:mx-0 lg:w-[calc(var(--cell-size)*7+1.5rem+2px)] lg:max-w-none lg:[--cell-size:--spacing(10)] [&_button:disabled]:opacity-100!"
+            classNames={{
+              root: "mx-auto w-full max-w-sm shrink-0 sm:max-w-md lg:mx-0 lg:w-[calc(var(--cell-size)*7+1.5rem+2px)] lg:max-w-none",
+              months: "relative flex w-full flex-col gap-3",
+              month: "flex w-full flex-col gap-3",
+            }}
           />
-          <FieldGroup className="min-w-0 flex-1">
+          <FieldGroup className="min-w-0 flex-1 gap-4">
             <Field>
               <FieldLabel>Selected range</FieldLabel>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm leading-5 text-muted-foreground">
                 {range?.from
                   ? `${format(range.from, "MMM d, yyyy")}${
                       range.to ? ` – ${format(range.to, "MMM d, yyyy")}` : ""
                     }`
                   : "Choose a start date, then an end date."}
               </p>
-              <FieldDescription>Ranges can cover up to {RANGE_MAX_DAYS} days.</FieldDescription>
+              <FieldDescription className="leading-5">Ranges can cover up to {RANGE_MAX_DAYS} days.</FieldDescription>
             </Field>
             <Field>
               <FieldLabel htmlFor="range-capacity">Seats per time</FieldLabel>
@@ -175,7 +180,7 @@ export function RangeScheduler() {
                 onChange={(event) => setCapacity(Number(event.target.value) || 1)}
               />
             </Field>
-            <FieldSet>
+            <FieldSet className="gap-3">
               <FieldLegend variant="label">Days of the week</FieldLegend>
               <ToggleGroup
                 type="multiple"
@@ -193,7 +198,7 @@ export function RangeScheduler() {
                 ))}
               </ToggleGroup>
             </FieldSet>
-            <FieldSet>
+            <FieldSet className="gap-3">
               <FieldLegend variant="label">Default daily times</FieldLegend>
               <div className="flex flex-wrap gap-2">
                 {defaultTimes.map((time) => (
@@ -214,15 +219,16 @@ export function RangeScheduler() {
                   </Badge>
                 ))}
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
                   type="time"
                   lang="en-US"
                   value={draftTime}
                   onChange={(event) => setDraftTime(event.target.value)}
                   aria-label="Add a default time"
+                  className="sm:flex-1"
                 />
-                <Button type="button" variant="outline" onClick={addDefaultTime}>
+                <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={addDefaultTime}>
                   <PlusIcon data-icon="inline-start" />
                   Add time
                 </Button>
@@ -232,12 +238,12 @@ export function RangeScheduler() {
         </div>
 
         {previewDates.length > 0 ? (
-          <FieldSet>
+          <FieldSet className="gap-3">
             <FieldLegend variant="label">Dates in this range</FieldLegend>
-            <FieldDescription>
+            <FieldDescription className="leading-5">
               Uncheck a date to skip it, or edit that day’s times without changing the rest of the range.
             </FieldDescription>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex max-h-112 flex-col gap-2 overflow-y-auto">
               {previewDates.map((dateKey) => {
                 const excluded = excludedDates.includes(dateKey);
                 const times = timesFor(dateKey);
@@ -250,7 +256,7 @@ export function RangeScheduler() {
                           checked={!excluded}
                           onCheckedChange={(checked) => toggleExcluded(dateKey, checked !== true)}
                         />
-                        <FieldLabel htmlFor={`include-${dateKey}`} className="font-normal">
+                        <FieldLabel htmlFor={`include-${dateKey}`} className="font-normal leading-5">
                           {format(dateFromKey(dateKey), "EEE, MMM d")}
                         </FieldLabel>
                       </Field>
@@ -263,10 +269,19 @@ export function RangeScheduler() {
                         <Button
                           type="button"
                           variant="ghost"
-                          size="sm"
                           onClick={() => setEditingDate(editingDate === dateKey ? null : dateKey)}
                         >
-                          {editingDate === dateKey ? "Done" : "Edit times"}
+                          {editingDate === dateKey ? (
+                            <>
+                              <CheckIcon data-icon="inline-start" />
+                              Done
+                            </>
+                          ) : (
+                            <>
+                              <PencilIcon data-icon="inline-start" />
+                              Edit times
+                            </>
+                          )}
                         </Button>
                       </div>
                     </div>
@@ -278,7 +293,6 @@ export function RangeScheduler() {
                               key={time}
                               type="button"
                               variant="outline"
-                              size="sm"
                               onClick={() =>
                                 updateOverride(
                                   dateKey,
@@ -286,21 +300,24 @@ export function RangeScheduler() {
                                 )
                               }
                             >
+                              <Trash2Icon data-icon="inline-start" />
                               Remove {formatSlotTime(time)}
                             </Button>
                           ))}
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-col gap-2 sm:flex-row">
                           <Input
                             type="time"
                             lang="en-US"
                             defaultValue={times[0] ?? "10:00"}
                             id={`override-${dateKey}`}
                             aria-label={`Add a time for ${dateKey}`}
+                            className="sm:flex-1"
                           />
                           <Button
                             type="button"
                             variant="outline"
+                            className="w-full sm:w-auto"
                             onClick={() => {
                               const input = document.getElementById(
                                 `override-${dateKey}`,
@@ -310,6 +327,7 @@ export function RangeScheduler() {
                               updateOverride(dateKey, [...times, next]);
                             }}
                           >
+                            <PlusIcon data-icon="inline-start" />
                             Add time
                           </Button>
                         </div>
@@ -335,14 +353,14 @@ export function RangeScheduler() {
           </Alert>
         ) : null}
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-4 pt-0">
         <Button
           type="button"
-          className="h-12"
+          className="w-full sm:w-auto"
           disabled={pending || publishDates.length === 0 || defaultTimes.length === 0}
           onClick={publish}
         >
-          {pending ? <Spinner data-icon="inline-start" /> : null}
+          {pending ? <Spinner data-icon="inline-start" /> : <CalendarPlusIcon data-icon="inline-start" />}
           {pending ? "Publishing…" : `Publish ${publishDates.length} day${publishDates.length === 1 ? "" : "s"}`}
         </Button>
       </CardFooter>

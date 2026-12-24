@@ -37,8 +37,8 @@ export function LoyaltyCard({
   }, [customerId]);
 
   async function download() {
-    if (!url) return;
-    const dataUrl = await QRCode.toDataURL(url, { width: 512, margin: 1 });
+    const value = url || `${window.location.origin}/loyalty/${customerId}`;
+    const dataUrl = await QRCode.toDataURL(value, { width: 512, margin: 1 });
     const link = document.createElement("a");
     link.href = dataUrl;
     link.download = "loyalty-card.png";
@@ -72,7 +72,7 @@ export function LoyaltyCard({
       ) : (
         <Skeleton className="mx-auto size-[220px] max-w-full" />
       )}
-      <Button type="button" className="h-11 w-full" onClick={download} disabled={!url}>
+      <Button type="button" className="h-11 w-full" onClick={download}>
         Download card
       </Button>
     </div>

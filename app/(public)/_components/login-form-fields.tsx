@@ -28,9 +28,9 @@ export function LoginFormFields({ state, action, isPending }: LoginFormFieldsPro
           id="email"
           name="email"
           type="email"
-          placeholder="you@example.com"
+          placeholder="Your email"
           required
-          className="h-11 bg-transparent border-input placeholder:text-muted-foreground/50 focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring transition-all duration-200"
+          className="h-11 bg-transparent border-input placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring transition-all duration-200"
         />
         {state?.errors?.email && (
           <p className="text-xs text-destructive mt-1">{state.errors.email}</p>

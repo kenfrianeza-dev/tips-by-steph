@@ -148,7 +148,12 @@ export default async function proxy(req: NextRequest) {
   }
 
   // 🔒 Guard Checks (fully evaluated following any token rotation events)
-  if (isProtectedRoute && !session?.userId) {
+  // Server actions must reach the action handler. A login HTML redirect makes
+  // the client throw "An unexpected response was received from the server."
+  const isServerAction =
+    req.method === "POST" && Boolean(req.headers.get("next-action"));
+
+  if (isProtectedRoute && !session?.userId && !isServerAction) {
     const loginUrl = new URL("/login", req.nextUrl);
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);

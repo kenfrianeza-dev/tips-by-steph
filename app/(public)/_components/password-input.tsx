@@ -35,7 +35,7 @@ export function PasswordInput({
         required={required}
         className={cn(
           'h-11 bg-transparent border-input pr-10',
-          'placeholder:text-muted-foreground/50',
+          'placeholder:text-gray-500',
           'focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring',
           'transition-all duration-200',
           className,

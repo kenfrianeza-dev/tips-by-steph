@@ -235,6 +235,39 @@ export async function verifySession() {
   };
 }
 
+export async function refreshSession() {
+  const refreshToken = await getChunkedCookie("refreshToken");
+  if (!refreshToken) return null;
+
+  const rotated = await rotateSession(refreshToken);
+  if (!rotated) return null;
+
+  const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+  };
+
+  await setChunkedCookie("accessToken", rotated.accessToken, {
+    ...cookieOptions,
+    expires: rotated.accessExpiresAt,
+  });
+  await setChunkedCookie("refreshToken", rotated.refreshToken, {
+    ...cookieOptions,
+    expires: rotated.refreshExpiresAt,
+  });
+
+  const session = await decrypt(rotated.accessToken);
+  if (!session?.userId) return null;
+
+  return {
+    isAuth: true,
+    userId: session.userId as string,
+    permissions: session.permissions as string[],
+  };
+}
+
 /**
  * Refresh Token Rotation (RTR)
  *

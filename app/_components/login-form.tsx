@@ -42,7 +42,7 @@ function LoginForm({
                 id="email"
                 name="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="Your email"
                 className="h-10 bg-white dark:bg-secondary/50"
                 required
               />

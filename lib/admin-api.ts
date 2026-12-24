@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { verifySession } from "@/lib/auth";
+import { refreshSession, verifySession } from "@/lib/auth";
 import { hasCsrfHeader } from "@/lib/csrf";
 
 export async function requireAdmin() {
-  const session = await verifySession();
+  const session = (await verifySession()) ?? (await refreshSession());
   if (!session?.userId) return null;
   return session;
 }

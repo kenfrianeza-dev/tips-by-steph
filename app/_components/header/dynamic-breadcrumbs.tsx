@@ -47,12 +47,13 @@ export function DynamicBreadcrumbs() {
           </BreadcrumbLink>
         </BreadcrumbItem>
         
-        {segments.length > 0 && <BreadcrumbSeparator className="block" />}
+        {segments.length > 0 && <BreadcrumbSeparator />}
 
         {segments.map((segment, index) => {
           const href = `/${segments.slice(0, index + 1).join("/")}`
           const isLast = index === segments.length - 1
-          const label = formatLabel(segment)
+          const navItem = allNavItems.find((item) => `/${item.slug}` === href)
+          const label = navItem?.name ?? formatLabel(segment)
           const isClickable = isRouteClickable(segment)
 
           return (
@@ -64,7 +65,7 @@ export function DynamicBreadcrumbs() {
                   <BreadcrumbLink href={href}>{label}</BreadcrumbLink>
                 )}
               </BreadcrumbItem>
-              {!isLast && <BreadcrumbSeparator className="hidden md:block" />}
+              {!isLast && <BreadcrumbSeparator />}
             </React.Fragment>
           )
         })}

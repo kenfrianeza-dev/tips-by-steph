@@ -37,6 +37,7 @@ vi.mock("next/navigation", () => ({
 describe("Auth Actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
     vi.mocked(prisma.loginAttempt.count).mockResolvedValue(0);
     vi.mocked(prisma.loginAttempt.create).mockResolvedValue({} as never);
   });
@@ -97,6 +98,38 @@ describe("Auth Actions", () => {
       });
       expect(verifyPassword).toHaveBeenCalledWith("ChangeMeImmediately!", "hashed_password");
       expect(createSession).not.toHaveBeenCalled();
+    });
+
+    it("skips the login attempt limit outside production", async () => {
+      const formData = new FormData();
+      formData.append("email", "nonexistent@example.com");
+      formData.append("password", "password123");
+
+      vi.mocked(prisma.loginAttempt.count).mockResolvedValue(10);
+      vi.mocked(prisma.user.findUnique).mockResolvedValue(null);
+
+      const result = await login(undefined, formData);
+
+      expect(result).toEqual({
+        message: "Invalid email or password.",
+      });
+      expect(prisma.loginAttempt.count).not.toHaveBeenCalled();
+    });
+
+    it("returns too many login attempts in production after the limit", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      const formData = new FormData();
+      formData.append("email", "user@example.com");
+      formData.append("password", "password123");
+
+      vi.mocked(prisma.loginAttempt.count).mockResolvedValue(5);
+
+      const result = await login(undefined, formData);
+
+      expect(result).toEqual({
+        message: "Too many login attempts. Try again later.",
+      });
+      expect(prisma.user.findUnique).not.toHaveBeenCalled();
     });
 
     it("should create a session and redirect to dashboard if login is successful", async () => {

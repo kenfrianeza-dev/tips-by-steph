@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
+import { CheckIcon, XIcon } from "lucide-react";
 import { Button } from "@/app/_components/ui/button";
 import { adminFetchHeaders } from "@/lib/csrf";
 
@@ -46,6 +47,7 @@ export function ReservationActions({ id, status }: { id: string; status: string 
             update.mutate("APPROVED");
           }}
         >
+          <CheckIcon data-icon="inline-start" />
           Approve
         </Button>
         <Button
@@ -58,6 +60,7 @@ export function ReservationActions({ id, status }: { id: string; status: string 
             update.mutate("DECLINED");
           }}
         >
+          <XIcon data-icon="inline-start" />
           Decline
         </Button>
       </div>

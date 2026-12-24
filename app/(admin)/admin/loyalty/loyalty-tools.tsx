@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Link } from "lucide-react";
 import QRCode from "qrcode";
 import { Button } from "@/app/_components/ui/button";
 import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
@@ -40,14 +40,17 @@ export function LoyaltyTools({ customerId }: { customerId: string }) {
       </InfoLine>
       <div className="flex gap-2">
         <Button type="button" variant="outline" className="h-9 flex-1" onClick={copy}>
+          {copied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
           {copied ? "Copied" : "Copy link"}
         </Button>
         <Button type="button" variant="outline" className="h-9 flex-1" asChild>
           <a href={`/loyalty/${customerId}`} target="_blank" rel="noreferrer">
+            <ExternalLink data-icon="inline-start" />
             Open card
           </a>
         </Button>
         <Button type="button" className="h-9 flex-1" onClick={download}>
+          <Download data-icon="inline-start" />
           Download
         </Button>
       </div>

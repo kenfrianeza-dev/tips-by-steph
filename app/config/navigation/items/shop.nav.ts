@@ -16,7 +16,7 @@ export const calendarNav: NavItem = {
 };
 
 export const scanNav: NavItem = {
-  name: "Scan",
+  name: "Loyalty Card Scanner",
   slug: "admin/scan",
   icon: ScanLine,
   children: [],

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { Status } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { verifySession } from "@/lib/auth";
 import { isSlotTime, isUuid, parseSlotDate } from "@/lib/booking-rules";
@@ -10,6 +11,7 @@ import {
   normalizeTimes,
   RANGE_MAX_DAYS,
 } from "@/lib/availability";
+import { idsForDeleteAll } from "./slot-delete";
 
 async function requireUser() {
   const session = await verifySession();
@@ -19,7 +21,28 @@ async function requireUser() {
 
 function revalidateCalendars() {
   revalidatePath("/admin/calendar");
+  revalidatePath("/admin/reservations");
   revalidatePath("/");
+}
+
+const ACTIVE_BOOKING: Status[] = [Status.PENDING, Status.APPROVED];
+
+async function deleteSlotsById(ids: string[], userId: string, action: string) {
+  if (ids.length === 0) return;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.reservation.deleteMany({ where: { slotId: { in: ids } } });
+    await tx.slot.deleteMany({ where: { id: { in: ids } } });
+    await tx.auditLog.create({
+      data: {
+        action,
+        entity: "Slot",
+        entityId: ids.length === 1 ? ids[0] : undefined,
+        userId,
+        meta: JSON.stringify({ ids, count: ids.length }),
+      },
+    });
+  });
 }
 
 export async function createSlot(formData: FormData) {
@@ -143,18 +166,55 @@ export async function deleteSlot(formData: FormData) {
   const id = String(formData.get("id") || "");
   if (!isUuid(id)) redirect("/admin/calendar?error=invalid");
 
-  const bookings = await prisma.reservation.count({ where: { slotId: id } });
-  if (bookings > 0) redirect("/admin/calendar?error=has-bookings");
-
-  const slot = await prisma.slot.delete({ where: { id } });
-  await prisma.auditLog.create({
-    data: {
-      action: "DELETE_SLOT",
-      entity: "Slot",
-      entityId: id,
-      userId: session.userId,
-      meta: JSON.stringify({ time: slot.time }),
+  const slot = await prisma.slot.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      booked: true,
+      reservations: {
+        where: { status: { in: ACTIVE_BOOKING } },
+        select: { id: true },
+      },
     },
   });
+  if (!slot) redirect("/admin/calendar?error=invalid");
+
+  const hasBooking = slot.booked > 0 || slot.reservations.length > 0;
+  if (hasBooking && formData.get("confirmBookings") !== "1") {
+    redirect("/admin/calendar?error=has-bookings");
+  }
+
+  await deleteSlotsById([id], session.userId, "DELETE_SLOT");
+  revalidateCalendars();
+}
+
+export async function deleteAllSlots(formData: FormData) {
+  const session = await requireUser();
+  const confirmedBookedIds = formData
+    .getAll("bookedId")
+    .map(String)
+    .filter(isUuid);
+
+  const slots = await prisma.slot.findMany({
+    select: {
+      id: true,
+      booked: true,
+      reservations: {
+        where: { status: { in: ACTIVE_BOOKING } },
+        select: { id: true },
+      },
+    },
+  });
+
+  const ids = idsForDeleteAll(
+    slots.map((slot) => ({
+      id: slot.id,
+      booked: slot.booked,
+      pending: slot.reservations.length,
+    })),
+    confirmedBookedIds,
+  );
+
+  await deleteSlotsById(ids, session.userId, "DELETE_SLOT_ALL");
   revalidateCalendars();
 }
