@@ -10,13 +10,11 @@ import {
 } from '@/app/_components/ui/card';
 import { useLoginActions } from '@/app/(public)/_hooks/use-login-actions';
 import { LoginFormFields } from '@/app/(public)/_components/login-form-fields';
-import { OAuthDivider } from '@/app/(public)/_components/oauth-divider';
-import { GoogleOAuthButton } from '@/app/(public)/_components/google-oauth-button';
 
 /**
  * The login card — the right-side content of the split-screen layout.
  * 
- * Orchestrates the form fields, OAuth section, and footer links.
+ * Orchestrates the form fields and footer links.
  * All state lives in the Zustand store and the useLoginActions hook;
  * this component wires them together without prop-drilling.
  */
@@ -41,10 +39,6 @@ export function LoginCard({ className }: { className?: string }) {
             action={action}
             isPending={isPending}
           />
-
-          <OAuthDivider />
-
-          <GoogleOAuthButton />
 
           {/* Footer links */}
           <div className="mt-6 space-y-3 text-center">

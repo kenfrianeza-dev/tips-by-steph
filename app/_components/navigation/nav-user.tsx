@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import {
   ChevronsUpDown,
   LogOut,
@@ -26,6 +27,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/app/_components/ui/sidebar"
+import { Spinner } from "@/app/_components/ui/spinner"
 import { logout } from "@/app/auth-actions/actions"
 import { useTheme } from "next-themes"
 
@@ -40,6 +42,7 @@ export default function NavUser({
 }) {
   const { isMobile } = useSidebar()
   const { theme, setTheme } = useTheme()
+  const [signingOut, setSigningOut] = useState(false)
   const initials = user?.name
     ?.split(" ")
     ?.map((n) => n[0])
@@ -91,8 +94,16 @@ export default function NavUser({
               <span>Toggle Theme</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={logout}>
-              <LogOut />
+            <DropdownMenuItem
+              disabled={signingOut}
+              onSelect={(event) => {
+                event.preventDefault()
+                if (signingOut) return
+                setSigningOut(true)
+                void logout()
+              }}
+            >
+              {signingOut ? <Spinner /> : <LogOut />}
               Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { decrypt, rotateSession } from "@/lib/auth";
 
 const protectedRoutes = ["/dashboard", "/admin"];
-const authRoutes = ["/login", "/signup"];
+const authRoutes = ["/login"];
 
 // ─── Cookie Chunking Helpers (proxy-compatible) ─────────────────────────────
 // The proxy runs in the Edge/Node middleware context where we read cookies from
@@ -97,6 +97,10 @@ function deleteChunkedCookieOnResponse(
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  if (pathname.startsWith("/signup")) {
+    return NextResponse.redirect(new URL("/login", req.nextUrl));
+  }
+
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );
@@ -159,7 +163,7 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // 🔁 Prevent logged-in users from visiting login/signup
+  // 🔁 Prevent logged-in users from visiting login
   if (isAuthRoute && session?.userId) {
     return NextResponse.redirect(new URL("/admin/reservations", req.nextUrl));
   }

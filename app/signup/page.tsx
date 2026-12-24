@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { signup } from './action';
 import Link from 'next/link';
+import { Spinner } from '@/app/_components/ui/spinner';
 
 export default function SignupPage() {
   const [state, action, pending] = useActionState(signup, undefined);
@@ -145,6 +146,7 @@ export default function SignupPage() {
               disabled={pending}
               className="group relative flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:bg-indigo-400"
             >
+              {pending ? <Spinner className="mr-2" /> : null}
               {pending ? 'Creating account...' : 'Sign up'}
             </button>
           </div>

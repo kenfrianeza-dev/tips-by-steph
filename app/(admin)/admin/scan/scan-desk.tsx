@@ -20,6 +20,7 @@ import { Badge } from "@/app/_components/ui/badge";
 import { Button } from "@/app/_components/ui/button";
 import { Card } from "@/app/_components/ui/card";
 import { Separator } from "@/app/_components/ui/separator";
+import { Spinner } from "@/app/_components/ui/spinner";
 import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
 import { cn } from "@/app/utils";
 import { adminFetchHeaders } from "@/lib/csrf";
@@ -308,7 +309,7 @@ export function ScanDesk() {
                     stamp.mutate(customerId);
                   }}
                 >
-                  <Stamp data-icon="inline-start" />
+                  {stamp.isPending ? <Spinner data-icon="inline-start" /> : <Stamp data-icon="inline-start" />}
                   +1 Stamp
                 </Button>
                 {customer.points >= LOYALTY_GOAL ? (
@@ -322,7 +323,7 @@ export function ScanDesk() {
                       redeem.mutate(customerId);
                     }}
                   >
-                    <Gift data-icon="inline-start" />
+                    {redeem.isPending ? <Spinner data-icon="inline-start" /> : <Gift data-icon="inline-start" />}
                     Redeem
                   </Button>
                 ) : null}
@@ -338,10 +339,10 @@ export function ScanDesk() {
               <Button
                 type="button"
                 variant="outline"
-                disabled={undo.isPending}
+                disabled={pending}
                 onClick={() => undo.mutate(undoable)}
               >
-                <Undo2 data-icon="inline-start" />
+                {undo.isPending ? <Spinner data-icon="inline-start" /> : <Undo2 data-icon="inline-start" />}
                 Undo
               </Button>
             ) : null}

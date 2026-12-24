@@ -1,7 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { PlusIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
-import { Button } from "@/app/_components/ui/button";
 import {
   Card,
   CardContent,
@@ -16,6 +14,7 @@ import {
 } from "@/app/_components/ui/field";
 import { Input } from "@/app/_components/ui/input";
 import { createSlot } from "./actions";
+import { AddSlotButton } from "./add-slot-button";
 import { PublishedTimes } from "./published-times";
 import { RangeScheduler } from "./range-scheduler";
 
@@ -86,10 +85,7 @@ export default async function CalendarPage({
                 <FieldLabel htmlFor="slot-capacity">Capacity</FieldLabel>
                 <Input id="slot-capacity" type="number" name="capacity" min={1} defaultValue={1} required />
               </Field>
-              <Button type="submit" className="w-full sm:w-auto">
-                <PlusIcon data-icon="inline-start" />
-                Add slot
-              </Button>
+              <AddSlotButton />
             </FieldGroup>
           </form>
         </CardContent>

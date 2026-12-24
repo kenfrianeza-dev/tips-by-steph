@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { CheckIcon, XIcon } from "lucide-react";
 import { Button } from "@/app/_components/ui/button";
+import { Spinner } from "@/app/_components/ui/spinner";
 import { adminFetchHeaders } from "@/lib/csrf";
 
 export function ReservationActions({ id, status }: { id: string; status: string }) {
@@ -47,7 +48,11 @@ export function ReservationActions({ id, status }: { id: string; status: string 
             update.mutate("APPROVED");
           }}
         >
-          <CheckIcon data-icon="inline-start" />
+          {update.isPending && update.variables === "APPROVED" ? (
+            <Spinner data-icon="inline-start" />
+          ) : (
+            <CheckIcon data-icon="inline-start" />
+          )}
           Approve
         </Button>
         <Button
@@ -60,7 +65,11 @@ export function ReservationActions({ id, status }: { id: string; status: string 
             update.mutate("DECLINED");
           }}
         >
-          <XIcon data-icon="inline-start" />
+          {update.isPending && update.variables === "DECLINED" ? (
+            <Spinner data-icon="inline-start" />
+          ) : (
+            <XIcon data-icon="inline-start" />
+          )}
           Decline
         </Button>
       </div>

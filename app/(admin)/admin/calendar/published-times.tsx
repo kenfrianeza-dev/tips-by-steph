@@ -69,6 +69,16 @@ function ConfirmSubmit({
   );
 }
 
+function DeleteSubmit() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" variant="outline" className="w-full sm:w-auto" disabled={pending}>
+      {pending ? <Spinner data-icon="inline-start" /> : <Trash2Icon data-icon="inline-start" />}
+      Delete
+    </Button>
+  );
+}
+
 function SlotBadges({ slot }: { slot: PublishedSlot }) {
   return (
     <div className="flex min-w-0 flex-wrap gap-2">
@@ -174,10 +184,7 @@ export function PublishedTimes({ slots }: { slots: PublishedSlot[] }) {
               ) : (
                 <form action={deleteSlot} className="w-full shrink-0 sm:w-auto">
                   <input type="hidden" name="id" value={slot.id} />
-                  <Button type="submit" variant="outline" className="w-full sm:w-auto">
-                    <Trash2Icon data-icon="inline-start" />
-                    Delete
-                  </Button>
+                  <DeleteSubmit />
                 </form>
               )}
             </li>
