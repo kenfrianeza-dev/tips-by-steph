@@ -38,18 +38,18 @@ export function LoyaltyTools({ customerId }: { customerId: string }) {
       >
         {url || `/loyalty/${customerId}`}
       </InfoLine>
-      <div className="flex gap-2">
-        <Button type="button" variant="outline" className="h-9 flex-1" onClick={copy}>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" className="h-9 min-w-32 flex-1" onClick={copy}>
           {copied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
           {copied ? "Copied" : "Copy link"}
         </Button>
-        <Button type="button" variant="outline" className="h-9 flex-1" asChild>
+        <Button type="button" variant="outline" className="h-9 min-w-32 flex-1" asChild>
           <a href={`/loyalty/${customerId}`} target="_blank" rel="noreferrer">
             <ExternalLink data-icon="inline-start" />
             Open card
           </a>
         </Button>
-        <Button type="button" className="h-9 flex-1" onClick={download}>
+        <Button type="button" className="h-9 min-w-32 flex-1" onClick={download}>
           <Download data-icon="inline-start" />
           Download
         </Button>

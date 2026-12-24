@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Html5Qrcode } from "html5-qrcode";
 import {
@@ -52,6 +52,43 @@ async function fetchCustomer(customerId: string) {
 async function readError(response: Response, fallback: string) {
   const data = await response.json().catch(() => ({}));
   throw new Error(data.error || fallback);
+}
+
+function isAbortError(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "name" in error &&
+    (error as { name: unknown }).name === "AbortError"
+  );
+}
+
+let mediaPlayGuarded = false;
+
+function guardInterruptedMediaPlay() {
+  if (mediaPlayGuarded || typeof HTMLMediaElement === "undefined") return;
+  mediaPlayGuarded = true;
+  const originalPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function play() {
+    return originalPlay.call(this).catch((error: unknown) => {
+      if (isAbortError(error)) return;
+      throw error;
+    });
+  };
+}
+
+async function stopScanner(scanner: Html5Qrcode | null) {
+  if (!scanner) return;
+  try {
+    await scanner.stop();
+  } catch {
+    // Scanner may still be starting, already stopped, or the view is gone.
+  }
+  try {
+    scanner.clear();
+  } catch {
+    // Clear fails while a scan is ongoing or after the reader node is removed.
+  }
 }
 
 export function ScanDesk() {
@@ -202,13 +239,14 @@ export function ScanDesk() {
     }
   };
 
-  useEffect(() => {
-    let stopped = false;
+  useLayoutEffect(() => {
+    guardInterruptedMediaPlay();
+    let cancelled = false;
     let scanner: Html5Qrcode | null = null;
 
-    async function start() {
+    const startPromise = (async () => {
       const { Html5Qrcode } = await import("html5-qrcode");
-      if (stopped) return;
+      if (cancelled || !document.getElementById("qr-reader")) return;
       scanner = new Html5Qrcode("qr-reader");
       scannerRef.current = scanner;
       await scanner.start(
@@ -219,15 +257,22 @@ export function ScanDesk() {
         },
         () => {},
       );
-    }
+      if (cancelled) {
+        await stopScanner(scanner);
+        if (scannerRef.current === scanner) scannerRef.current = null;
+      }
+    })();
 
-    start().catch(() => {
-      if (!stopped) setError("Camera is unavailable. Use HTTPS and allow camera access.");
+    startPromise.catch(() => {
+      if (!cancelled) setError("Camera is unavailable. Use HTTPS and allow camera access.");
     });
 
     return () => {
-      stopped = true;
-      scanner?.stop().catch(() => {});
+      cancelled = true;
+      scannerRef.current = null;
+      void startPromise.finally(() => {
+        void stopScanner(scanner);
+      });
     };
   }, []);
 

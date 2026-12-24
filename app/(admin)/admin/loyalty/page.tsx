@@ -18,7 +18,7 @@ export default async function AdminLoyaltyPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Loyalty</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Client's Loyalty Card</h1>
       <LoyaltyList items={items} />
     </div>
   );

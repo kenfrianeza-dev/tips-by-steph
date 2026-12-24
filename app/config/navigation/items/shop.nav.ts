@@ -23,7 +23,7 @@ export const scanNav: NavItem = {
 };
 
 export const loyaltyNav: NavItem = {
-  name: "Loyalty",
+  name: "Client's Loyalty Card",
   slug: "admin/loyalty",
   icon: Stamp,
   children: [],
