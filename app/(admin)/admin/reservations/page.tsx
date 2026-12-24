@@ -22,7 +22,8 @@ export default async function ReservationsPage() {
       phone: reservation.customer.phone,
       email: reservation.customer.email,
     },
-    scheduleLabel: `Scheduled on ${formatSlotDate(reservation.slot.date)} at ${formatSlotTime(reservation.slot.time)} · Created booking at ${formatDateTime(reservation.createdAt)}`,
+    scheduleLabel: `Scheduled on ${formatSlotDate(reservation.slot.date)} at ${formatSlotTime(reservation.slot.time)}`,
+    createdLabel: `Created booking at ${formatDateTime(reservation.createdAt)}`,
     proofUrl: proofs[index] ?? null,
   }));
 

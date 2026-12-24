@@ -37,6 +37,7 @@ export type ReservationListItem = {
     email: string;
   };
   scheduleLabel: string;
+  createdLabel: string;
   proofUrl: string | null;
 };
 
@@ -140,6 +141,9 @@ export function ReservationsList({ items }: { items: ReservationListItem[] }) {
                 </div>
                 <InfoLine icon={CalendarClock} wrap className="text-xs leading-4 text-muted-foreground">
                   {reservation.scheduleLabel}
+                </InfoLine>
+                <InfoLine icon={CalendarClock} className="text-xs leading-4 text-muted-foreground">
+                  {reservation.createdLabel}
                 </InfoLine>
                 <Separator className="my-1" />
                 <InfoLine icon={ImageIcon} className="text-sm font-medium leading-4">

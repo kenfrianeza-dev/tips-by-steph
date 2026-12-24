@@ -47,6 +47,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
+        // Firefox restores a button's last disabled state on reload, which breaks hydration.
+        {...(!asChild ? { autoComplete: "off" } : {})}
         {...props}
       />
     )

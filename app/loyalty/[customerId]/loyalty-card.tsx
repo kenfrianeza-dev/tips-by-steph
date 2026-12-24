@@ -28,7 +28,7 @@ export function LoyaltyCard({
       return data.points as number;
     },
     initialData: initialPoints,
-    refetchInterval: 15_000,
+    // refetchInterval: 15_000,
   });
   const points = pointsQuery.data;
 

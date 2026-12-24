@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { CalendarPlusIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import type { DateRange } from "react-day-picker";
+import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
 import { Badge } from "@/app/_components/ui/badge";
 import { Button } from "@/app/_components/ui/button";
@@ -65,6 +66,7 @@ export function RangeScheduler() {
   const [editingDate, setEditingDate] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const startKey = range?.from ? localDateKey(range.from) : "";
   const endKey = range?.to ? localDateKey(range.to) : range?.from ? localDateKey(range.from) : "";
@@ -81,13 +83,38 @@ export function RangeScheduler() {
 
   const publishDates = previewDates.filter((key) => !excludedDates.includes(key));
 
+  useEffect(() => {
+    if (!message && !error) return;
+    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [message, error]);
+
   function addDefaultTime() {
     if (!isSlotTime(draftTime)) {
       setError("Enter a time like 10:00 AM.");
       return;
     }
+    if (defaultTimes.includes(draftTime)) {
+      toast.error("Time already added", {
+        description: `${formatSlotTime(draftTime)} is already in the list.`,
+      });
+      return;
+    }
     setDefaultTimes((current) => normalizeTimes([...current, draftTime]));
     setError("");
+  }
+
+  function addOverrideTime(dateKey: string) {
+    const input = document.getElementById(`override-${dateKey}`) as HTMLInputElement | null;
+    const next = input?.value ?? "";
+    if (!isSlotTime(next)) return;
+    const times = timesFor(dateKey);
+    if (times.includes(next)) {
+      toast.error("Time already added", {
+        description: `${formatSlotTime(next)} is already in the list.`,
+      });
+      return;
+    }
+    updateOverride(dateKey, [...times, next]);
   }
 
   function toggleExcluded(dateKey: string, excluded: boolean) {
@@ -219,7 +246,7 @@ export function RangeScheduler() {
                   </Badge>
                 ))}
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="flex flex-col gap-4 sm:flex-row">
                 <Input
                   type="time"
                   lang="en-US"
@@ -243,13 +270,13 @@ export function RangeScheduler() {
             <FieldDescription className="leading-5">
               Uncheck a date to skip it, or edit that day’s times without changing the rest of the range.
             </FieldDescription>
-            <ul className="flex max-h-112 flex-col gap-2 overflow-y-auto">
+            <ul className="flex max-h-112 flex-col gap-4 overflow-y-auto">
               {previewDates.map((dateKey) => {
                 const excluded = excludedDates.includes(dateKey);
                 const times = timesFor(dateKey);
                 return (
                   <li key={dateKey} className="rounded-lg border p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center justify-between gap-3">
                       <Field orientation="horizontal" data-disabled={excluded || undefined}>
                         <Checkbox
                           id={`include-${dateKey}`}
@@ -260,30 +287,31 @@ export function RangeScheduler() {
                           {format(dateFromKey(dateKey), "EEE, MMM d")}
                         </FieldLabel>
                       </Field>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {times.map((time) => (
-                          <Badge key={time} variant="outline" className="normal-case tracking-normal">
-                            {formatSlotTime(time)}
-                          </Badge>
-                        ))}
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          onClick={() => setEditingDate(editingDate === dateKey ? null : dateKey)}
-                        >
-                          {editingDate === dateKey ? (
-                            <>
-                              <CheckIcon data-icon="inline-start" />
-                              Done
-                            </>
-                          ) : (
-                            <>
-                              <PencilIcon data-icon="inline-start" />
-                              Edit times
-                            </>
-                          )}
-                        </Button>
-                      </div>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        className="shrink-0"
+                        onClick={() => setEditingDate(editingDate === dateKey ? null : dateKey)}
+                      >
+                        {editingDate === dateKey ? (
+                          <>
+                            <CheckIcon data-icon="inline-start" />
+                            Done
+                          </>
+                        ) : (
+                          <>
+                            <PencilIcon data-icon="inline-start" />
+                            Edit
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      {times.map((time) => (
+                        <Badge key={time} variant="outline" className="normal-case tracking-normal">
+                          {formatSlotTime(time)}
+                        </Badge>
+                      ))}
                     </div>
                     {editingDate === dateKey ? (
                       <div className="mt-3 flex flex-col gap-2">
@@ -293,6 +321,7 @@ export function RangeScheduler() {
                               key={time}
                               type="button"
                               variant="outline"
+                              aria-label={`Remove ${formatSlotTime(time)}`}
                               onClick={() =>
                                 updateOverride(
                                   dateKey,
@@ -301,7 +330,7 @@ export function RangeScheduler() {
                               }
                             >
                               <Trash2Icon data-icon="inline-start" />
-                              Remove {formatSlotTime(time)}
+                              {formatSlotTime(time)}
                             </Button>
                           ))}
                         </div>
@@ -318,14 +347,7 @@ export function RangeScheduler() {
                             type="button"
                             variant="outline"
                             className="w-full sm:w-auto"
-                            onClick={() => {
-                              const input = document.getElementById(
-                                `override-${dateKey}`,
-                              ) as HTMLInputElement | null;
-                              const next = input?.value ?? "";
-                              if (!isSlotTime(next)) return;
-                              updateOverride(dateKey, [...times, next]);
-                            }}
+                            onClick={() => addOverrideTime(dateKey)}
                           >
                             <PlusIcon data-icon="inline-start" />
                             Add time
@@ -340,17 +362,20 @@ export function RangeScheduler() {
           </FieldSet>
         ) : null}
 
-        {error ? (
-          <Alert variant="destructive">
-            <AlertTitle>Could not publish this range</AlertTitle>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        ) : null}
-        {message ? (
-          <Alert>
-            <AlertTitle>Schedule updated</AlertTitle>
-            <AlertDescription>{message}</AlertDescription>
-          </Alert>
+        {error || message ? (
+          <div ref={resultRef}>
+            {error ? (
+              <Alert variant="destructive">
+                <AlertTitle>Could not publish this range</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            ) : (
+              <Alert variant="success">
+                <AlertTitle>Schedule updated</AlertTitle>
+                <AlertDescription>{message}</AlertDescription>
+              </Alert>
+            )}
+          </div>
         ) : null}
       </CardContent>
       <CardFooter className="p-4 pt-0">

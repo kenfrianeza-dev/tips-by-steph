@@ -116,7 +116,13 @@ export async function POST(req: Request) {
 
       const customer = await tx.customer.upsert({
         where: { phone: phone.trim() },
-        create: { phone: phone.trim(), email: email.trim(), name: name.trim() },
+        create: {
+          phone: phone.trim(),
+          email: email.trim(),
+          name: name.trim(),
+          loyaltyPoints: 1,
+          stamps: { create: {} },
+        },
         update: { email: email.trim(), name: name.trim() },
       });
       const reservation = await tx.reservation.create({
