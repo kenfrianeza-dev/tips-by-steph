@@ -8,7 +8,7 @@ import { Badge } from '@/app/_components/ui/badge';
  * Fully theme-aware — uses semantic tokens so it adapts to light/dark.
  */
 
-const features = ['TypeScript', 'Docker Ready', 'Role-Based Access'] as const;
+const features = ['Nail appointments', 'Loyalty stamps', 'Reservations'] as const;
 
 export function MobileBrandHeader() {
   return (
@@ -21,15 +21,14 @@ export function MobileBrandHeader() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500 dark:bg-emerald-400" />
         </span>
-        Welcome
+        Staff
       </Badge>
 
       <h1 className="text-3xl font-bold tracking-tight text-foreground">
         {process.env.NEXT_PUBLIC_APP_NAME}
       </h1>
       <p className="text-sm text-muted-foreground leading-relaxed max-w-sm font-light">
-        A modern, production-ready boilerplate for building full-stack web
-        applications.
+        Sign in to manage nail appointments, reservations, and loyalty cards.
       </p>
 
       <div className="flex flex-wrap gap-2 pt-1">

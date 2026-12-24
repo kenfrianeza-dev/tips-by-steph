@@ -26,10 +26,10 @@ export function LoginCard({ className }: { className?: string }) {
       <Card className="border-border/60 bg-card/80 backdrop-blur-xl shadow-xl shadow-black/5 dark:shadow-black/20">
         <CardHeader className="space-y-1 pb-6">
           <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
-            Welcome back
+            Staff sign in
           </CardTitle>
           <CardDescription className="text-sm text-muted-foreground">
-            Sign in to your account to continue
+            Use your shop account to manage visits and loyalty.
           </CardDescription>
         </CardHeader>
 

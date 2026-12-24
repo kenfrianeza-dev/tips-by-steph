@@ -28,9 +28,9 @@ function LoginForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card className="bg-white dark:bg-secondary/25 dark:backdrop-blur-2xl text-card-foreground">
         <CardHeader className="space-y-2">
-          <CardTitle className="text-3xl font-bold">Welcome Back</CardTitle>
+          <CardTitle className="text-3xl font-bold">Staff sign in</CardTitle>
           <CardDescription className="text-base">
-            Sign in to your account to continue
+            Use your shop account to manage visits and loyalty.
           </CardDescription>
         </CardHeader>
         <CardContent>

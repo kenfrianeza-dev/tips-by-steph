@@ -12,9 +12,9 @@ import { Badge } from '@/app/_components/ui/badge';
  */
 
 const features = [
-  'TypeScript',
-  'Docker Ready',
-  'Role-Based Access',
+  'Nail appointments',
+  'Loyalty stamps',
+  'Reservations',
 ] as const;
 
 export function BrandPanel() {
@@ -57,7 +57,7 @@ export function BrandPanel() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500 dark:bg-emerald-400" />
           </span>
-          Welcome
+          Staff
         </Badge>
 
         <div className="space-y-3">
@@ -65,8 +65,8 @@ export function BrandPanel() {
             {process.env.NEXT_PUBLIC_APP_NAME}
           </h1>
           <p className="text-base xl:text-lg text-muted-foreground leading-relaxed max-w-md font-light">
-            A modern, production-ready boilerplate for building full-stack web
-            applications with Next.js, Prisma, and PostgreSQL.
+            Sign in to manage nail appointments, approve reservations, and stamp
+            loyalty cards.
           </p>
         </div>
       </div>
