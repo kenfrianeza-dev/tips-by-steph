@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { isUuid } from "@/lib/booking-rules";
+import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
+import { appErrorResponse } from "@/lib/admin-api";
 
 export const dynamic = "force-dynamic";
 
@@ -9,17 +9,10 @@ export async function GET(
   context: { params: Promise<{ customerId: string }> },
 ) {
   const { customerId } = await context.params;
-  if (!isUuid(customerId)) {
-    return NextResponse.json({ error: "Customer not found" }, { status: 404 });
+  try {
+    const points = await LoyaltyService.getPublicPoints(customerId);
+    return NextResponse.json({ points });
+  } catch (error) {
+    return appErrorResponse(error) ?? NextResponse.json({ error: "Could not load stamps." }, { status: 500 });
   }
-
-  const customer = await prisma.customer.findUnique({
-    where: { id: customerId },
-    select: { loyaltyPoints: true },
-  });
-  if (!customer) {
-    return NextResponse.json({ error: "Customer not found" }, { status: 404 });
-  }
-
-  return NextResponse.json({ points: customer.loyaltyPoints });
 }

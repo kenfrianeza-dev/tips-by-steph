@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin-api";
-import { readLocalProof } from "@/lib/proof-storage";
+import { ReservationsService } from "@/domain/reservations/reservations.service";
+import { appErrorResponse, requireAdmin, unauthorizedResponse } from "@/lib/admin-api";
 
 export const dynamic = "force-dynamic";
 
@@ -9,21 +9,19 @@ export async function GET(
   context: { params: Promise<{ filename: string }> },
 ) {
   const session = await requireAdmin();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  if (!session) return unauthorizedResponse();
 
   const { filename } = await context.params;
-  const proof = await readLocalProof(filename);
-  if (!proof) {
-    return NextResponse.json({ error: "Proof not found" }, { status: 404 });
+  try {
+    const proof = await ReservationsService.readProof(session.permissions, filename);
+    return new NextResponse(proof.bytes, {
+      headers: {
+        "Content-Type": proof.contentType,
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch (error) {
+    return appErrorResponse(error) ?? NextResponse.json({ error: "Proof not found" }, { status: 500 });
   }
-
-  return new NextResponse(proof.bytes, {
-    headers: {
-      "Content-Type": proof.contentType,
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
 }

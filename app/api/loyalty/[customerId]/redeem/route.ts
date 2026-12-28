@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { csrfRejection, requireAdmin } from "@/lib/admin-api";
-import { writeAudit } from "@/lib/audit";
-import { isUuid, LOYALTY_GOAL } from "@/lib/booking-rules";
+import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
+import {
+  appErrorResponse,
+  csrfRejection,
+  requireAdmin,
+  unauthorizedResponse,
+} from "@/lib/admin-api";
 
 export const dynamic = "force-dynamic";
 
@@ -13,41 +16,13 @@ export async function POST(
   const blocked = csrfRejection(req);
   if (blocked) return blocked;
   const session = await requireAdmin();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session) return unauthorizedResponse();
 
   const { customerId } = await context.params;
-  if (!isUuid(customerId)) {
-    return NextResponse.json({ error: "Customer not found" }, { status: 404 });
+  try {
+    const result = await LoyaltyService.redeem(session.permissions, session.userId, customerId);
+    return NextResponse.json(result);
+  } catch (error) {
+    return appErrorResponse(error) ?? NextResponse.json({ error: "Could not redeem the reward." }, { status: 500 });
   }
-
-  const result = await prisma.$transaction(async (tx) => {
-    const rows = await tx.$queryRaw<Array<{ id: string; loyaltyPoints: number }>>`
-      SELECT id, "loyaltyPoints" FROM "Customer" WHERE id::text = ${customerId} FOR UPDATE
-    `;
-    const customer = rows[0];
-    if (!customer) return { error: "missing" as const };
-    if (customer.loyaltyPoints < LOYALTY_GOAL) return { error: "short" as const };
-
-    await tx.customer.update({
-      where: { id: customerId },
-      data: { loyaltyPoints: 0 },
-    });
-    await writeAudit(tx, {
-      action: "REDEEM",
-      entity: "Customer",
-      entityId: customerId,
-      customerId,
-      userId: session.userId,
-      meta: JSON.stringify({ previousPoints: customer.loyaltyPoints }),
-    });
-    return { points: 0 };
-  });
-
-  if ("error" in result && result.error === "missing") {
-    return NextResponse.json({ error: "Customer not found" }, { status: 404 });
-  }
-  if ("error" in result && result.error === "short") {
-    return NextResponse.json({ error: "Not enough stamps to redeem." }, { status: 409 });
-  }
-  return NextResponse.json(result);
 }

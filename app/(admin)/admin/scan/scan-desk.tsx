@@ -45,6 +45,7 @@ type RecentScan = {
 async function fetchCustomer(customerId: string) {
   const response = await fetch(`/api/loyalty/${customerId}`);
   if (response.status === 401) throw new Error("Sign in again to look up this card.");
+  if (response.status === 403) throw new Error("You do not have permission to look up this card.");
   if (!response.ok) throw new Error("Customer not found");
   return (await response.json()) as CustomerView;
 }

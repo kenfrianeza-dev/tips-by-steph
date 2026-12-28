@@ -6,6 +6,10 @@ export enum ErrorCode {
   FORBIDDEN = 'FORBIDDEN',      // 403: Authenticated but no permission
   NOT_FOUND = 'NOT_FOUND',      // 404: Resource not found
   BAD_REQUEST = 'BAD_REQUEST',  // 400: Invalid input
+  CONFLICT = 'CONFLICT',        // 409: State conflict
+  PAYLOAD_TOO_LARGE = 'PAYLOAD_TOO_LARGE', // 413: Body too large
+  TOO_MANY_REQUESTS = 'TOO_MANY_REQUESTS', // 429: Rate or cooldown
+  UNAVAILABLE = 'UNAVAILABLE',  // 503: Dependency unavailable
   INTERNAL_ERROR = 'INTERNAL_ERROR', // 500: Server error
 }
 
@@ -50,6 +54,22 @@ export class AppError extends Error {
    */
   static badRequest(message: string = "Bad request.") {
     return new AppError(ErrorCode.BAD_REQUEST, message);
+  }
+
+  static conflict(message: string = "This action conflicts with the current state.") {
+    return new AppError(ErrorCode.CONFLICT, message);
+  }
+
+  static payloadTooLarge(message: string = "Payload too large.") {
+    return new AppError(ErrorCode.PAYLOAD_TOO_LARGE, message);
+  }
+
+  static tooManyRequests(message: string = "Too many requests.") {
+    return new AppError(ErrorCode.TOO_MANY_REQUESTS, message);
+  }
+
+  static unavailable(message: string = "Service unavailable.") {
+    return new AppError(ErrorCode.UNAVAILABLE, message);
   }
 }
 

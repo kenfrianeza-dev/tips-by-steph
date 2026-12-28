@@ -15,64 +15,14 @@ import {
   EmptyTitle,
 } from "@/app/_components/ui/empty";
 import { Separator } from "@/app/_components/ui/separator";
-import { prisma } from "@/lib/prisma";
-import { slotDateKey } from "@/lib/booking-rules";
-import {
-  dayAvailability,
-  slotState,
-  type PublicDay,
-  type SlotOccupancy,
-} from "@/lib/availability";
+import { BookingService } from "@/domain/booking/booking.service";
 import { AvailabilityCalendar } from "./_components/availability-calendar";
 import { BookingProgress } from "./_components/booking-progress";
 
 export const dynamic = "force-dynamic";
 
 export default async function LandingPage() {
-  const start = new Date();
-  start.setUTCHours(0, 0, 0, 0);
-
-  const slots = await prisma.slot.findMany({
-    where: { date: { gte: start } },
-    include: {
-      reservations: {
-        where: { status: "PENDING" },
-        select: { id: true },
-      },
-    },
-    orderBy: [{ date: "asc" }, { time: "asc" }],
-  });
-
-  const grouped = new Map<string, { day: PublicDay; occupancy: SlotOccupancy[] }>();
-  for (const slot of slots) {
-    const dateKey = slotDateKey(slot.date);
-    const pending = slot.reservations.length;
-    const occupancy = {
-      booked: slot.booked,
-      pending,
-      capacity: slot.capacity,
-    };
-    const state = slotState(occupancy);
-    const current = grouped.get(dateKey) ?? {
-      day: { dateKey, state: "closed" as const, slots: [] },
-      occupancy: [],
-    };
-    current.occupancy.push(occupancy);
-    current.day.slots.push({
-      id: slot.id,
-      dateKey,
-      time: slot.time,
-      open: Math.max(slot.capacity - slot.booked - pending, 0),
-      state,
-    });
-    grouped.set(dateKey, current);
-  }
-
-  const days = [...grouped.values()].map(({ day, occupancy }) => ({
-    ...day,
-    state: dayAvailability(occupancy),
-  }));
-
+  const days = await BookingService.getPublicAvailability();
   const hasOpenDay = days.some((day) => day.state === "available");
 
   return (

@@ -52,6 +52,27 @@ export async function seedPermissions(prisma: PrismaClient) {
     
     { module: "System Settings", action: "read", resource: "system-settings.developer-integration", description: "View developer integration settings" },
     { module: "System Settings", action: "update", resource: "system-settings.developer-integration", description: "Update developer integration settings" },
+
+    // Shop
+    { module: "Shop", action: "read", resource: "shop", description: "Access shop desk" },
+    { module: "Shop", action: "manage", resource: "shop", description: "Full shop desk access" },
+
+    { module: "Shop", action: "read", resource: "shop.reservations", description: "View reservations" },
+    { module: "Shop", action: "update", resource: "shop.reservations", description: "Approve or decline reservations" },
+    { module: "Shop", action: "manage", resource: "shop.reservations", description: "Full reservations access" },
+
+    { module: "Shop", action: "read", resource: "shop.calendar", description: "View calendar" },
+    { module: "Shop", action: "create", resource: "shop.calendar", description: "Publish appointment times" },
+    { module: "Shop", action: "update", resource: "shop.calendar", description: "Update appointment times" },
+    { module: "Shop", action: "delete", resource: "shop.calendar", description: "Delete appointment times" },
+    { module: "Shop", action: "manage", resource: "shop.calendar", description: "Full calendar access" },
+
+    { module: "Shop", action: "read", resource: "shop.scan", description: "Use loyalty card scanner" },
+    { module: "Shop", action: "update", resource: "shop.scan", description: "Stamp, undo, or redeem loyalty cards" },
+    { module: "Shop", action: "manage", resource: "shop.scan", description: "Full loyalty scanner access" },
+
+    { module: "Shop", action: "read", resource: "shop.loyalty", description: "View client loyalty cards" },
+    { module: "Shop", action: "manage", resource: "shop.loyalty", description: "Full loyalty list access" },
   ];
 
   for (const p of permissions) {

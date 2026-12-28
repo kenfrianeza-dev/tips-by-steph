@@ -7,8 +7,8 @@ import {
   CardTitle,
 } from "@/app/_components/ui/card";
 import { ShopShell } from "@/app/_components/shop-shell";
-import { prisma } from "@/lib/prisma";
-import { isUuid } from "@/lib/booking-rules";
+import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
+import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { LoyaltyCard } from "./loyalty-card";
 
 export const dynamic = "force-dynamic";
@@ -19,13 +19,14 @@ export default async function LoyaltyPage({
   params: Promise<{ customerId: string }>;
 }) {
   const { customerId } = await params;
-  if (!isUuid(customerId)) notFound();
 
-  const customer = await prisma.customer.findUnique({
-    where: { id: customerId },
-    select: { loyaltyPoints: true },
-  });
-  if (!customer) notFound();
+  let points: number;
+  try {
+    points = await LoyaltyService.getPublicPoints(customerId);
+  } catch (error) {
+    if (isAppErrorCode(error, ErrorCode.NOT_FOUND)) notFound();
+    throw error;
+  }
 
   return (
     <ShopShell>
@@ -37,7 +38,7 @@ export default async function LoyaltyPage({
           <CardDescription>Show this card at the shop so we can add your stamp.</CardDescription>
         </CardHeader>
         <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
-          <LoyaltyCard customerId={customerId} initialPoints={customer.loyaltyPoints} />
+          <LoyaltyCard customerId={customerId} initialPoints={points} />
         </CardContent>
       </Card>
     </ShopShell>

@@ -13,8 +13,8 @@ import {
 } from "@/app/_components/ui/card";
 import { Separator } from "@/app/_components/ui/separator";
 import { ShopShell } from "@/app/_components/shop-shell";
-import { prisma } from "@/lib/prisma";
-import { formatSlotDate, formatSlotTime, isUuid } from "@/lib/booking-rules";
+import { BookingService } from "@/domain/booking/booking.service";
+import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 
 export const dynamic = "force-dynamic";
 
@@ -32,13 +32,14 @@ const badgeVariant = {
 
 export default async function StatusPage({ params }: { params: Promise<{ ref: string }> }) {
   const { ref } = await params;
-  if (!isUuid(ref)) notFound();
 
-  const reservation = await prisma.reservation.findUnique({
-    where: { id: ref },
-    include: { customer: true, slot: true },
-  });
-  if (!reservation) notFound();
+  let reservation: Awaited<ReturnType<typeof BookingService.getPublicStatus>>;
+  try {
+    reservation = await BookingService.getPublicStatus(ref);
+  } catch (error) {
+    if (isAppErrorCode(error, ErrorCode.NOT_FOUND)) notFound();
+    throw error;
+  }
 
   return (
     <ShopShell>
@@ -55,14 +56,14 @@ export default async function StatusPage({ params }: { params: Promise<{ ref: st
           </CardTitle>
           <CardDescription className="flex items-center gap-2 text-sm leading-6">
             <CalendarClock />
-            {formatSlotDate(reservation.slot.date)} at {formatSlotTime(reservation.slot.time)}
+            {reservation.scheduleLabel}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 p-4 pt-0 text-sm sm:p-6 sm:pt-0">
           <Separator />
           <div className="flex flex-col gap-1">
             <p className="text-muted-foreground">Name</p>
-            <p className="font-medium">{reservation.customer.name}</p>
+            <p className="font-medium">{reservation.customerName}</p>
           </div>
           <Separator />
           <div className="flex flex-col gap-1">

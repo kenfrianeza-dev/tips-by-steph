@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { redirect } from "next/navigation";
 import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
 import {
   Card,
@@ -13,6 +13,9 @@ import {
   FieldLabel,
 } from "@/app/_components/ui/field";
 import { Input } from "@/app/_components/ui/input";
+import { verifySession } from "@/lib/auth";
+import { ErrorCode, isAppErrorCode } from "@/lib/errors";
+import { CalendarService } from "@/domain/calendar/calendar.service";
 import { createSlot } from "./actions";
 import { AddSlotButton } from "./add-slot-button";
 import { PublishedTimes } from "./published-times";
@@ -25,16 +28,20 @@ export default async function CalendarPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  const session = await verifySession();
+  if (!session) redirect("/");
+
   const { error } = await searchParams;
-  const slots = await prisma.slot.findMany({
-    include: {
-      reservations: {
-        where: { status: "PENDING" },
-        select: { id: true },
-      },
-    },
-    orderBy: [{ date: "asc" }, { time: "asc" }],
-  });
+
+  let slots;
+  try {
+    slots = await CalendarService.listSlots(session.permissions);
+  } catch (caught) {
+    if (isAppErrorCode(caught, ErrorCode.FORBIDDEN)) {
+      redirect("/unauthorized");
+    }
+    throw caught;
+  }
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-4">
@@ -99,16 +106,7 @@ export default async function CalendarPage({
           </CardDescription>
         </CardHeader>
         <CardContent className="min-w-0 p-4 pt-0">
-          <PublishedTimes
-            slots={slots.map((slot) => ({
-              id: slot.id,
-              date: slot.date.toISOString(),
-              time: slot.time,
-              booked: slot.booked,
-              capacity: slot.capacity,
-              pending: slot.reservations.length,
-            }))}
-          />
+          <PublishedTimes slots={slots} />
         </CardContent>
       </Card>
     </div>

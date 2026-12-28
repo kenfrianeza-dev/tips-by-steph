@@ -11,8 +11,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/app/_components/ui/card";
-import { prisma } from "@/lib/prisma";
-import { canHoldSlot, formatSlotDate, formatSlotTime, isUuid } from "@/lib/booking-rules";
+import { BookingService } from "@/domain/booking/booking.service";
+import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { BookingProgress } from "../../_components/booking-progress";
 import { BookingForm } from "./booking-form";
 
@@ -20,23 +20,16 @@ export const dynamic = "force-dynamic";
 
 export default async function BookPage({ params }: { params: Promise<{ slotId: string }> }) {
   const { slotId } = await params;
-  if (!isUuid(slotId)) notFound();
 
-  const slot = await prisma.slot.findUnique({
-    where: { id: slotId },
-    include: {
-      reservations: {
-        where: { status: "PENDING" },
-        select: { id: true },
-      },
-    },
-  });
-  if (!slot) notFound();
+  let slot: Awaited<ReturnType<typeof BookingService.getBookableSlot>>;
+  try {
+    slot = await BookingService.getBookableSlot(slotId);
+  } catch (error) {
+    if (isAppErrorCode(error, ErrorCode.NOT_FOUND)) notFound();
+    throw error;
+  }
 
-  const pending = slot.reservations.length;
-  const full = !canHoldSlot(slot.booked, pending, slot.capacity);
-  const held = pending > 0 && slot.booked < slot.capacity;
-  const slotLabel = `${formatSlotDate(slot.date)} at ${formatSlotTime(slot.time)}`;
+  const { full, held, slotLabel } = slot;
 
   return (
     <div className="flex min-w-0 flex-col gap-4">

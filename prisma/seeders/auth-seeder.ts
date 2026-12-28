@@ -68,6 +68,8 @@ export async function seedAuth(prisma: PrismaClient) {
   // Super Admin gets everything
   await assignPermissions(superAdminRole.id, [allPermission.id]);
 
+  const shopManagePermission = await getPermission("manage", "shop");
+
   // Admin gets specific access
   await assignPermissions(adminRole.id, [
     dashboardPermission.id,
@@ -78,11 +80,13 @@ export async function seedAuth(prisma: PrismaClient) {
     (await getPermission("update", "system-settings.organization")).id,
     (await getPermission("read", "system-settings.module-toggles")).id,
     (await getPermission("update", "system-settings.module-toggles")).id,
+    shopManagePermission.id,
   ]);
 
-  // User gets basic access
+  // User keeps shop desk access; RBAC still gates other modules
   await assignPermissions(userRole.id, [
     dashboardPermission.id,
+    shopManagePermission.id,
   ]);
 
   /**
