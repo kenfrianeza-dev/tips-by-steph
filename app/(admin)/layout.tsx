@@ -1,10 +1,12 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { AppSidebar } from "@/app/_components/navigation";
 import { DynamicBreadcrumbs } from "@/app/_components/header";
 import { getAuthContext } from "@/lib/auth-context";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/app/_components/ui/sidebar";
 import { getAppSettings } from "@/lib/app-settings";
 import { SessionExpiryGuard } from "@/app/(admin)/_components/session-expiry-guard";
+import { SIGNING_OUT_COOKIE } from "@/lib/session-expiry";
 
 const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
   const auth = await getAuthContext();
@@ -12,6 +14,9 @@ const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
   const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
 
   if (!auth || !auth.user) {
+    if (cookieStore.get(SIGNING_OUT_COOKIE)?.value === "1") {
+      redirect("/login");
+    }
     return (
       <div className="flex min-h-svh items-center justify-center bg-background">
         <SessionExpiryGuard initiallyExpired />

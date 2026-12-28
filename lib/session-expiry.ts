@@ -1,4 +1,5 @@
 export const SESSION_CHECK_PATH = "/api/admin/session";
+export const SIGNING_OUT_COOKIE = "signing_out";
 
 export function isFullDocumentRequest(getHeader: (name: string) => string | null) {
   if (getHeader("rsc") === "1") return false;

@@ -12,6 +12,12 @@ import {
 } from "@/app/_components/ui/dialog";
 import { SESSION_CHECK_PATH } from "@/lib/session-expiry";
 
+let signingOut = false;
+
+export function markSigningOut() {
+  signingOut = true;
+}
+
 function requestUrl(input: RequestInfo | URL) {
   if (typeof input === "string") return input;
   if (input instanceof URL) return input.href;
@@ -48,10 +54,12 @@ export function SessionExpiryGuard({
 }: {
   initiallyExpired?: boolean;
 }) {
-  const [expired, setExpired] = useState(initiallyExpired);
+  const [expired, setExpired] = useState(initiallyExpired && !signingOut);
 
   useEffect(() => {
     if (initiallyExpired) return;
+
+    signingOut = false;
 
     let cancelled = false;
     const originalFetch = window.fetch.bind(window);
@@ -59,7 +67,7 @@ export function SessionExpiryGuard({
     async function checkSession() {
       try {
         const response = await originalFetch(SESSION_CHECK_PATH, { cache: "no-store" });
-        if (!cancelled && response.status === 401) setExpired(true);
+        if (!cancelled && !signingOut && response.status === 401) setExpired(true);
       } catch {
         // Network errors are not treated as expiry.
       }
@@ -71,7 +79,7 @@ export function SessionExpiryGuard({
       if (!isSameOrigin(url) || isSessionCheck(url)) return response;
 
       if (response.status === 401) {
-        setExpired(true);
+        if (!signingOut) setExpired(true);
         return response;
       }
 
@@ -103,7 +111,7 @@ export function SessionExpiryGuard({
   }
 
   return (
-    <Dialog open={expired} onOpenChange={() => undefined}>
+    <Dialog open={expired && !signingOut} onOpenChange={() => undefined}>
       <DialogContent
         showCloseButton={false}
         onPointerDownOutside={(event) => event.preventDefault()}

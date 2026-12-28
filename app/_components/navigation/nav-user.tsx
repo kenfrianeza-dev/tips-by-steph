@@ -29,6 +29,7 @@ import {
 } from "@/app/_components/ui/sidebar"
 import { Spinner } from "@/app/_components/ui/spinner"
 import { logout } from "@/app/auth-actions/actions"
+import { markSigningOut } from "@/app/(admin)/_components/session-expiry-guard"
 import { useTheme } from "next-themes"
 
 export default function NavUser({
@@ -100,6 +101,7 @@ export default function NavUser({
                 event.preventDefault()
                 if (signingOut) return
                 setSigningOut(true)
+                markSigningOut()
                 void logout()
               }}
             >

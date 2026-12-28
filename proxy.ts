@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { decrypt, rotateSession } from "@/lib/auth";
-import { isFullDocumentRequest, shouldRedirectToLogin } from "@/lib/session-expiry";
+import { isFullDocumentRequest, shouldRedirectToLogin, SIGNING_OUT_COOKIE } from "@/lib/session-expiry";
 
 const protectedRoutes = ["/dashboard", "/admin", "/system-settings", "/user-management"];
 const authRoutes = ["/login"];
@@ -174,6 +174,10 @@ export default async function proxy(req: NextRequest) {
   // 🔁 Prevent logged-in users from visiting login
   if (isAuthRoute && session?.userId) {
     return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
+  }
+
+  if (isAuthRoute) {
+    response.cookies.delete(SIGNING_OUT_COOKIE);
   }
 
   return response;

@@ -5,8 +5,11 @@ import { verifyPassword } from "@/lib/password";
 import { createSession, deleteSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
+const cookieSet = vi.fn();
+
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-forwarded-for": "127.0.0.1" }),
+  cookies: async () => ({ set: cookieSet }),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -166,6 +169,11 @@ describe("Auth Actions", () => {
       await logout();
 
       expect(deleteSession).toHaveBeenCalled();
+      expect(cookieSet).toHaveBeenCalledWith(
+        "signing_out",
+        "1",
+        expect.objectContaining({ path: "/", maxAge: 15 }),
+      );
       expect(redirect).toHaveBeenCalledWith("/login");
     });
   });

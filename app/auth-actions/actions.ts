@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { deleteSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { LoginFormSchema, FormState } from "@/lib/definitions";
@@ -9,6 +9,7 @@ import { verifyPassword } from "@/lib/password";
 import { createSession } from "@/lib/auth";
 import { attemptWindowStart, clientIpFrom, isOverLoginLimit } from "@/lib/booking-rules";
 import { getAppSettings } from "@/lib/app-settings";
+import { SIGNING_OUT_COOKIE } from "@/lib/session-expiry";
 
 export async function login(state: FormState, formData: FormData) {
   const messageErrors: Record<string, string> = {
@@ -65,5 +66,11 @@ export async function login(state: FormState, formData: FormData) {
 
 export async function logout() {
   await deleteSession();
+  (await cookies()).set(SIGNING_OUT_COOKIE, "1", {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 15,
+  });
   redirect("/login");
 }
