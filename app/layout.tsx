@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/app/_components/theme-provider";
 import { QueryProvider } from "@/app/_components/query-provider";
 import { Toaster } from '@/app/_components/ui/sonner';
+import { getAppSettings } from "@/lib/app-settings";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,13 +22,16 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: "Tips by Steph",
-  description: "Book a nail appointment with Tips by Steph. No account needed.",
-  icons: {
-    icon: "/tips-by-steph-logo.ico",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getAppSettings();
+  return {
+    title: settings.appName,
+    description: `Book a nail appointment with ${settings.appName}. No account needed.`,
+    icons: {
+      icon: settings.favicon,
+    },
+  };
+}
 
 export default function RootLayout({
   children,

@@ -22,11 +22,11 @@ export default function NotFound() {
               Go back home
             </Link>
           </Button>
-          {/* <Button asChild variant="outline" size="lg">
+          <Button asChild variant="outline" size="lg">
             <Link href="/dashboard">
               Go to Dashboard
             </Link>
-          </Button> */}
+          </Button>
         </div>
       </div>
     </div>

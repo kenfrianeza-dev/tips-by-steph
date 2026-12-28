@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from 'zod';
-import { verifySession } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-api";
 import { UserManagementService } from "@/domain/user-management/user-management.service";
 
 const UserSchema = z.object({
@@ -45,7 +45,7 @@ export type UserActionState = {
 };
 
 export async function createUserAction(prevState: UserActionState, formData: FormData): Promise<UserActionState> {
-  const session = await verifySession();
+  const session = await requireAdmin();
   if (!session) {
     return { message: "Unauthorized", success: false };
   }
@@ -73,9 +73,12 @@ export async function createUserAction(prevState: UserActionState, formData: For
   }
 
   try {
-    await UserManagementService.createUser(session.permissions, validation.data);
+    const { temporaryPassword } = await UserManagementService.createUser(session.permissions, validation.data);
     revalidatePath('/user-management/users');
-    return { message: "User created successfully", success: true };
+    return {
+      message: `User created successfully. Temporary password: ${temporaryPassword}`,
+      success: true,
+    };
   } catch (error: any) {
     if (error.code === 'P2002') {
       return { 
@@ -96,7 +99,7 @@ export async function createUserAction(prevState: UserActionState, formData: For
 }
 
 export async function updateUserAction(id: string, prevState: UserActionState, formData: FormData): Promise<UserActionState> {
-  const session = await verifySession();
+  const session = await requireAdmin();
   if (!session) {
     return { message: "Unauthorized", success: false };
   }
@@ -148,7 +151,7 @@ export async function updateUserAction(id: string, prevState: UserActionState, f
 }
 
 export async function deleteUserAction(id: string): Promise<UserActionState> {
-  const session = await verifySession();
+  const session = await requireAdmin();
   if (!session) {
     return { message: "Unauthorized", success: false };
   }

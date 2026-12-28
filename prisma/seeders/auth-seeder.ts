@@ -78,8 +78,12 @@ export async function seedAuth(prisma: PrismaClient) {
     readSystemSettingsPermission.id,
     (await getPermission("read", "system-settings.organization")).id,
     (await getPermission("update", "system-settings.organization")).id,
-    (await getPermission("read", "system-settings.module-toggles")).id,
-    (await getPermission("update", "system-settings.module-toggles")).id,
+    (await getPermission("read", "system-settings.ui-branding")).id,
+    (await getPermission("update", "system-settings.ui-branding")).id,
+    (await getPermission("read", "system-settings.booking")).id,
+    (await getPermission("update", "system-settings.booking")).id,
+    (await getPermission("read", "system-settings.loyalty")).id,
+    (await getPermission("update", "system-settings.loyalty")).id,
     shopManagePermission.id,
   ]);
 

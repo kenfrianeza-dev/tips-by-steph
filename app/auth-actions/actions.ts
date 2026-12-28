@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/password";
 import { createSession } from "@/lib/auth";
 import { attemptWindowStart, clientIpFrom, isOverLoginLimit } from "@/lib/booking-rules";
+import { getAppSettings } from "@/lib/app-settings";
 
 export async function login(state: FormState, formData: FormData) {
   const messageErrors: Record<string, string> = {
@@ -33,7 +34,8 @@ export async function login(state: FormState, formData: FormData) {
       where: { ip, createdAt: { gt: attemptWindowStart() } },
     });
     await prisma.loginAttempt.create({ data: { ip } });
-    if (isOverLoginLimit(recent)) {
+    const settings = await getAppSettings();
+    if (isOverLoginLimit(recent, settings.maxLoginAttempts)) {
       return { message: "Too many login attempts. Try again later." };
     }
   }
@@ -58,7 +60,7 @@ export async function login(state: FormState, formData: FormData) {
 
   await createSession(user.id);
 
-  redirect("/admin/reservations");
+  redirect("/dashboard");
 }
 
 export async function logout() {

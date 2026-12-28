@@ -2,9 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { verifySession } from "@/lib/auth";
 import { isUuid } from "@/lib/booking-rules";
 import { AppError, ErrorCode, isAppError, isAppErrorCode } from "@/lib/errors";
+import { requireAdmin } from "@/lib/admin-api";
 import { CalendarService } from "@/domain/calendar/calendar.service";
 
 export type RangeScheduleInput = {
@@ -18,9 +18,7 @@ export type RangeScheduleInput = {
 };
 
 async function requireUser() {
-  const session = await verifySession();
-  if (!session?.userId) redirect("/login");
-  return session;
+  return requireAdmin();
 }
 
 function revalidateCalendars() {
@@ -41,6 +39,7 @@ function redirectCalendarError(error: unknown): never {
 
 export async function createSlot(formData: FormData) {
   const session = await requireUser();
+  if (!session) return;
   try {
     await CalendarService.createSlot(session.permissions, session.userId, {
       date: String(formData.get("date") || ""),
@@ -54,7 +53,10 @@ export async function createSlot(formData: FormData) {
 }
 
 export async function createSlotsForRange(input: RangeScheduleInput) {
-  const session = await requireUser();
+  const session = await requireAdmin();
+  if (!session) {
+    return { error: "Your session has expired. Sign in again to continue." };
+  }
   try {
     const result = await CalendarService.createSlotsForRange(
       session.permissions,
@@ -73,6 +75,7 @@ export async function createSlotsForRange(input: RangeScheduleInput) {
 
 export async function deleteSlot(formData: FormData) {
   const session = await requireUser();
+  if (!session) return;
   try {
     await CalendarService.deleteSlot(
       session.permissions,
@@ -88,6 +91,7 @@ export async function deleteSlot(formData: FormData) {
 
 export async function deleteAllSlots(formData: FormData) {
   const session = await requireUser();
+  if (!session) return;
   const confirmedBookedIds = formData
     .getAll("bookedId")
     .map(String)

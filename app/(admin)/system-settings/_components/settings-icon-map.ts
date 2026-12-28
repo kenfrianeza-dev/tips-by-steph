@@ -2,12 +2,10 @@ import {
   Palette,
   Settings,
   Building2,
-  Globe,
   ShieldCheck,
   Cpu,
-  ToggleLeft,
-  Receipt,
-  Code2,
+  CalendarHeart,
+  Stamp,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -17,12 +15,10 @@ import {
  */
 export const ICON_MAP: Record<string, LucideIcon> = {
   Building2,
-  Globe,
   ShieldCheck,
   Palette,
   Cpu,
-  ToggleLeft,
-  Receipt,
-  Code2,
+  CalendarHeart,
+  Stamp,
   Settings,
 };

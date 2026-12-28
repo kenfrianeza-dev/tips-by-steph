@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, useSidebar } from "@/app/_components/ui/sidebar"
 
 interface SidebarBrandProps {
@@ -8,6 +9,7 @@ interface SidebarBrandProps {
   appName?: string
   /** Short abbreviation shown in the collapsed icon (e.g. "ABC") */
   appNameShort?: string
+  logo?: string
 }
 
 /**
@@ -18,6 +20,7 @@ interface SidebarBrandProps {
 export default function SidebarBrand({
   appName = "Tips by Steph",
   appNameShort,
+  logo,
 }: SidebarBrandProps) {
   const { open } = useSidebar()
 
@@ -35,10 +38,19 @@ export default function SidebarBrand({
           // Not interactive — disable the hover/active states
           asChild={false}
         >
-          {/* Logo / initials badge */}
-          <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold tracking-wide">
-            {initials}
-          </div>
+          {logo ? (
+            <Image
+              src={logo}
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 shrink-0 rounded-lg object-cover"
+            />
+          ) : (
+            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold tracking-wide">
+              {initials}
+            </div>
+          )}
 
           {/* App name — hidden when sidebar is collapsed */}
           <div className="grid flex-1 text-left text-sm leading-tight">

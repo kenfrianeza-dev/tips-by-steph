@@ -27,6 +27,13 @@ describe("booking rules", () => {
     expect(isOverLoginLimit(5)).toBe(true);
   });
 
+  it("honors live booking and login limits", () => {
+    expect(isOverBookingLimit(3, 5)).toBe(false);
+    expect(isOverBookingLimit(5, 5)).toBe(true);
+    expect(isOverLoginLimit(6, 7)).toBe(false);
+    expect(isOverLoginLimit(7, 7)).toBe(true);
+  });
+
   it("keeps attempts from the last hour", () => {
     const now = Date.parse("2026-12-16T08:00:00.000Z");
     const start = attemptWindowStart(now);
@@ -76,6 +83,10 @@ describe("booking rules", () => {
 
   it("shows booking timestamps in Manila time", () => {
     expect(formatDateTime("2026-12-20T20:29:36.052Z")).toBe("Dec 21, 2026, 4:29 AM");
+  });
+
+  it("formats timestamps in the configured timezone", () => {
+    expect(formatDateTime("2026-12-20T20:29:36.052Z", "UTC")).toBe("Dec 20, 2026, 8:29 PM");
   });
 
   it("shows slot times with AM and PM", () => {

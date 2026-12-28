@@ -1,5 +1,6 @@
 import { AppError } from "@/lib/errors";
 import { formatDateTime, formatSlotDate, formatSlotTime, isUuid } from "@/lib/booking-rules";
+import { getAppSettings } from "@/lib/app-settings";
 import { readLocalProof, signProofUrl } from "@/lib/proof-storage";
 import { ReservationsPolicy } from "@/domain/reservations/reservations.policy";
 import { ReservationsRepo } from "@/domain/reservations/reservations.repo";
@@ -11,6 +12,7 @@ export const ReservationsService = {
     }
 
     const reservations = await ReservationsRepo.list();
+    const settings = await getAppSettings();
     const proofs = await Promise.all(reservations.map((item) => signProofUrl(item.proofUrl)));
 
     return reservations.map((reservation, index) => ({
@@ -24,7 +26,7 @@ export const ReservationsService = {
         email: reservation.customer.email,
       },
       scheduleLabel: `Scheduled on ${formatSlotDate(reservation.slot.date)} at ${formatSlotTime(reservation.slot.time)}`,
-      createdLabel: `Created booking at ${formatDateTime(reservation.createdAt)}`,
+      createdLabel: `Created booking at ${formatDateTime(reservation.createdAt, settings.timezone)}`,
       proofUrl: proofs[index] ?? null,
     }));
   },

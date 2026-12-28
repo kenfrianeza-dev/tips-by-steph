@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Container, ContainerHeader } from "@/app/_components/container";
 import { Alert, AlertDescription, AlertTitle } from "@/app/_components/ui/alert";
 import {
   Card,
@@ -29,7 +30,7 @@ export default async function CalendarPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const session = await verifySession();
-  if (!session) redirect("/");
+  if (!session) return null;
 
   const { error } = await searchParams;
 
@@ -44,13 +45,11 @@ export default async function CalendarPage({
   }
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-4">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold leading-8 tracking-tight">Availability</h1>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Publish a month of hours at once, or add a single time.
-        </p>
-      </div>
+    <Container className="min-w-0 space-y-4 overflow-x-hidden">
+      <ContainerHeader
+        title="Availability"
+        description="Publish a month of hours at once, or add a single time."
+      />
       {error === "has-bookings" ? (
         <Alert variant="destructive">
           <AlertTitle>That time already has bookings</AlertTitle>
@@ -109,6 +108,6 @@ export default async function CalendarPage({
           <PublishedTimes slots={slots} />
         </CardContent>
       </Card>
-    </div>
+    </Container>
   );
 }

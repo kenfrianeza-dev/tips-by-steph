@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Container, ContainerHeader } from "@/app/_components/container";
 import { verifySession } from "@/lib/auth";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { ReservationsService } from "@/domain/reservations/reservations.service";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ReservationsPage() {
   const session = await verifySession();
-  if (!session) redirect("/");
+  if (!session) return null;
 
   let items;
   try {
@@ -21,9 +22,12 @@ export default async function ReservationsPage() {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Reservations</h1>
+    <Container className="space-y-4">
+      <ContainerHeader
+        title="Reservations"
+        description="Review bookings and payment proofs."
+      />
       <ReservationsList items={items} />
-    </div>
+    </Container>
   );
 }

@@ -15,6 +15,7 @@ import { BookingService } from "@/domain/booking/booking.service";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { BookingProgress } from "../../_components/booking-progress";
 import { BookingForm } from "./booking-form";
+import { getAppSettings } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export default async function BookPage({ params }: { params: Promise<{ slotId: s
   }
 
   const { full, held, slotLabel } = slot;
+  const settings = await getAppSettings();
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -60,7 +62,15 @@ export default async function BookPage({ params }: { params: Promise<{ slotId: s
           </CardFooter>
         </Card>
       ) : (
-        <BookingForm slotId={slot.id} slotLabel={slotLabel} />
+        <BookingForm
+          slotId={slot.id}
+          slotLabel={slotLabel}
+          services={settings.services}
+          proofMaxMb={settings.proofMaxMb}
+          paymentInstructions={settings.paymentInstructions}
+          paymentAccountName={settings.paymentAccountName}
+          paymentAccountNumber={settings.paymentAccountNumber}
+        />
       )}
     </div>
   );

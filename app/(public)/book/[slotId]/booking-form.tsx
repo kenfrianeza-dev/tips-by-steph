@@ -42,23 +42,32 @@ import {
   isValidEmail,
   isValidName,
   isValidPhone,
-  PROOF_MAX_BYTES,
-  SERVICES,
 } from "@/lib/booking-rules";
 import { ProofDropzone } from "./proof-dropzone";
 
 export function BookingForm({
   slotId,
   slotLabel,
+  services,
+  proofMaxMb,
+  paymentInstructions,
+  paymentAccountName,
+  paymentAccountNumber,
 }: {
   slotId: string;
   slotLabel: string;
+  services: string[];
+  proofMaxMb: number;
+  paymentInstructions: string;
+  paymentAccountName: string;
+  paymentAccountNumber: string;
 }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState<string>(SERVICES[0]);
+  const [service, setService] = useState<string>(services[0] ?? "");
+  const proofMaxBytes = proofMaxMb * 1024 * 1024;
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const book = useMutation({
@@ -84,7 +93,7 @@ export function BookingForm({
   const pending = book.isPending;
 
   const proofRequired = process.env.NODE_ENV === "production";
-  const fileTooBig = file ? isProofTooLarge(file.size) : false;
+  const fileTooBig = file ? isProofTooLarge(file.size, proofMaxBytes) : false;
   const fileTypeOk =
     !file || file.type === "image/png" || file.type === "image/jpeg" || file.type === "";
   const nameOk = !name || isValidName(name);
@@ -105,8 +114,8 @@ export function BookingForm({
       setError("");
       return;
     }
-    if (isProofTooLarge(next.size)) {
-      setError("Image must be 4MB or smaller.");
+    if (isProofTooLarge(next.size, proofMaxBytes)) {
+      setError(`Image must be ${proofMaxMb}MB or smaller.`);
       return;
     }
     if (next.type && next.type !== "image/png" && next.type !== "image/jpeg") {
@@ -212,7 +221,7 @@ export function BookingForm({
                   </SelectTrigger>
                   <SelectContent className="shop-theme" position="popper">
                     <SelectGroup>
-                      {SERVICES.map((item) => (
+                      {services.map((item) => (
                         <SelectItem key={item} value={item}>
                           {item}
                         </SelectItem>
@@ -229,7 +238,10 @@ export function BookingForm({
           <FieldSet className="gap-2">
             <FieldLegend className="mb-1">Cashless payment</FieldLegend>
             <FieldDescription>
-              Send payment, then upload a screenshot of the receipt.
+              {paymentInstructions}
+              {paymentAccountName || paymentAccountNumber
+                ? ` ${[paymentAccountName, paymentAccountNumber].filter(Boolean).join(" · ")}`
+                : ""}
             </FieldDescription>
             <Field className="gap-1.5" data-invalid={fileTooBig || !fileTypeOk || undefined}>
               <FieldLabel htmlFor="proof">
@@ -243,10 +255,10 @@ export function BookingForm({
               />
               <FieldDescription>
                 {proofRequired
-                  ? `PNG or JPEG, up to ${PROOF_MAX_BYTES / (1024 * 1024)}MB.`
+                  ? `PNG or JPEG, up to ${proofMaxMb}MB.`
                   : "Optional while testing. An attached PNG or JPEG is saved so admin can review it."}
               </FieldDescription>
-              {fileTooBig ? <FieldError>Image must be 4MB or smaller.</FieldError> : null}
+              {fileTooBig ? <FieldError>{`Image must be ${proofMaxMb}MB or smaller.`}</FieldError> : null}
               {!fileTypeOk ? (
                 <FieldError>Upload a PNG or JPEG payment screenshot.</FieldError>
               ) : null}

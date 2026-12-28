@@ -30,6 +30,10 @@ vi.mock("@/lib/auth", () => ({
   deleteSession: vi.fn(),
 }));
 
+vi.mock("@/lib/app-settings", () => ({
+  getAppSettings: vi.fn(async () => ({ maxLoginAttempts: 5 })),
+}));
+
 vi.mock("next/navigation", () => ({
   redirect: vi.fn(),
 }));
@@ -153,7 +157,7 @@ describe("Auth Actions", () => {
       await login(undefined, formData);
 
       expect(createSession).toHaveBeenCalledWith("user_1");
-      expect(redirect).toHaveBeenCalledWith("/admin/reservations");
+      expect(redirect).toHaveBeenCalledWith("/dashboard");
     });
   });
 

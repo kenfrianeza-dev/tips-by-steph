@@ -8,14 +8,14 @@ import { Badge } from "@/app/_components/ui/badge";
 import { Button } from "@/app/_components/ui/button";
 import { Skeleton } from "@/app/_components/ui/skeleton";
 import { cn } from "@/app/utils";
-import { LOYALTY_GOAL } from "@/lib/booking-rules";
-
 export function LoyaltyCard({
   customerId,
   initialPoints,
+  loyaltyGoal,
 }: {
   customerId: string;
   initialPoints: number;
+  loyaltyGoal: number;
 }) {
   const [url, setUrl] = useState("");
   const pointsQuery = useQuery({
@@ -45,12 +45,12 @@ export function LoyaltyCard({
     link.click();
   }
 
-  const filled = Math.min(points, LOYALTY_GOAL);
+  const filled = Math.min(points, loyaltyGoal);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div className="grid grid-cols-5 gap-3">
-        {Array.from({ length: LOYALTY_GOAL }, (_, index) => (
+        {Array.from({ length: loyaltyGoal }, (_, index) => (
           <div
             key={index}
             className={cn(
@@ -62,7 +62,7 @@ export function LoyaltyCard({
       </div>
       <div className="flex justify-center">
         <Badge variant="secondary" className="normal-case tracking-normal px-3 py-1 text-sm">
-          {points}/{LOYALTY_GOAL} stamps
+          {points}/{loyaltyGoal} stamps
         </Badge>
       </div>
       {url ? (

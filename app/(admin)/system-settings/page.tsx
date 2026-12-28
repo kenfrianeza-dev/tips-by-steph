@@ -6,7 +6,7 @@ import { ErrorCode, isAppErrorCode } from '@/lib/errors';
 
 async function SystemSettingsPage() {
   const session = await verifySession();
-  if (!session) redirect('/');
+  if (!session) return null;
 
   try {
     const categories = await SystemSettingsService.getAllCategoriesWithSettings(session.permissions);

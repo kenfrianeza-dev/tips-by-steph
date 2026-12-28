@@ -14,6 +14,7 @@ import {
 } from '@/app/_components/ui/dialog';
 import { Input } from '@/app/_components/ui/input';
 import { Label } from '@/app/_components/ui/label';
+import { ScrollArea } from '@/app/_components/ui/scroll-area';
 import { Spinner } from '@/app/_components/ui/spinner';
 import { RolePermissionsForm } from '@/app/(admin)/user-management/_components/role-permissions-form';
 import { UserRolesForm } from '@/app/(admin)/user-management/_components/user-roles-form';
@@ -58,7 +59,8 @@ export function CreateUserDialog({
               Fill in the details to create a new user.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4 overflow-y-auto px-1 flex-1">
+          <ScrollArea className="h-[calc(90vh-11.5rem)] md:h-[calc(85vh-11.5rem)]">
+            <div className="grid gap-4 py-4 px-1 pr-3">
             <div className="grid grid-cols-2 gap-4 items-start">
               <div className="grid gap-2">
                 <Label htmlFor="firstName" className={createState.errors?.firstName ? 'text-destructive' : ''}>First Name <span className="text-red-500 ml-0.5">*</span></Label>
@@ -107,7 +109,8 @@ export function CreateUserDialog({
               rolesWithPermissions={rolesWithPermissions}
               selectedRoleIds={selectedRoleIds}
             />
-          </div>
+            </div>
+          </ScrollArea>
           <DialogFooter className="shrink-0 border-t border-t-accent pt-4">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
             <Button type="submit" disabled={isCreatePending}>

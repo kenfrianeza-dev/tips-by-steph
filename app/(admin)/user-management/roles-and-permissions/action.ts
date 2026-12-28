@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from 'zod';
-import { verifySession } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-api";
 import { UserManagementService } from "@/domain/user-management/user-management.service";
 import type { RoleActionState } from "@/app/(admin)/user-management/roles-and-permissions/_types";
 
@@ -15,7 +15,7 @@ const RoleSchema = z.object({
 
 
 export async function createRoleAction(prevState: RoleActionState, formData: FormData): Promise<RoleActionState> {
-  const session = await verifySession();
+  const session = await requireAdmin();
   if (!session) {
     return { message: "Unauthorized", success: false };
   }
@@ -61,7 +61,7 @@ export async function createRoleAction(prevState: RoleActionState, formData: For
 }
 
 export async function updateRoleAction(id: string, prevState: RoleActionState, formData: FormData): Promise<RoleActionState> {
-  const session = await verifySession();
+  const session = await requireAdmin();
   if (!session) {
     return { message: "Unauthorized", success: false };
   }
@@ -107,7 +107,7 @@ export async function updateRoleAction(id: string, prevState: RoleActionState, f
 }
 
 export async function deleteRoleAction(id: string): Promise<RoleActionState> {
-  const session = await verifySession();
+  const session = await requireAdmin();
   if (!session) {
     return { message: "Unauthorized", success: false };
   }

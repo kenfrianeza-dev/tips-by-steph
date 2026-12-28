@@ -2,14 +2,14 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/app/_components/ui/card';
 import { useDashboardStore } from '@/app/(admin)/dashboard/_store/use-dashboard-store';
-import { DollarSign, Users, CreditCard, Activity } from 'lucide-react';
+import { Clock3, CircleCheck, Users, Gift } from 'lucide-react';
 import { cn } from '@/app/utils';
 
 const icons = [
-  <DollarSign key="1" className="h-4 w-4 text-emerald-500" />,
-  <Users key="2" className="h-4 w-4 text-blue-500" />,
-  <CreditCard key="3" className="h-4 w-4 text-amber-500" />,
-  <Activity key="4" className="h-4 w-4 text-rose-500" />
+  <Clock3 key="1" className="h-4 w-4 text-amber-500" />,
+  <CircleCheck key="2" className="h-4 w-4 text-emerald-500" />,
+  <Users key="3" className="h-4 w-4 text-blue-500" />,
+  <Gift key="4" className="h-4 w-4 text-rose-500" />,
 ];
 
 export function DashboardStats() {
@@ -17,9 +17,9 @@ export function DashboardStats() {
 
   const getBorderColor = (i: number) => {
     switch (i) {
-      case 0: return 'border-t-emerald-500';
-      case 1: return 'border-t-blue-500';
-      case 2: return 'border-t-amber-500';
+      case 0: return 'border-t-amber-500';
+      case 1: return 'border-t-emerald-500';
+      case 2: return 'border-t-blue-500';
       case 3: return 'border-t-rose-500';
       default: return 'border-t-transparent';
     }

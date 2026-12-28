@@ -36,7 +36,7 @@ const RolesPageSkeleton = () => (
 
 const RolesPage = async () => {
   const session = await verifySession();
-  if (!session) redirect('/');
+  if (!session) return null;
 
   try {
     const roles = await UserManagementService.getRoles(session.permissions);

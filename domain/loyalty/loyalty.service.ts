@@ -1,6 +1,7 @@
 import { AppError } from "@/lib/errors";
 import { LoyaltyPolicy } from "@/domain/loyalty/loyalty.policy";
 import { LoyaltyRepo } from "@/domain/loyalty/loyalty.repo";
+import { getAppSettings } from "@/lib/app-settings";
 
 function requireCustomerId(customerId: string) {
   if (!LoyaltyPolicy.publicCard(customerId)) {
@@ -74,7 +75,8 @@ export const LoyaltyService = {
       throw AppError.forbidden("You do not have permission to redeem loyalty rewards.");
     }
     requireCustomerId(customerId);
-    const result = await LoyaltyRepo.redeem(customerId, userId);
+    const settings = await getAppSettings();
+    const result = await LoyaltyRepo.redeem(customerId, userId, settings.loyaltyGoal);
     if ("error" in result && result.error === "missing") {
       throw AppError.notFound("Customer not found");
     }

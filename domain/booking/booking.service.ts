@@ -11,8 +11,8 @@ import {
   isValidPhone,
   proofKind,
   slotDateKey,
-  PROOF_MAX_BYTES,
 } from "@/lib/booking-rules";
+import { getAppSettings } from "@/lib/app-settings";
 import {
   dayAvailability,
   slotState,
@@ -89,18 +89,23 @@ export const BookingService = {
   },
 
   async createGuestBooking(req: Request) {
+    const settings = await getAppSettings();
+    if (settings.maintenanceMode) {
+      throw AppError.unavailable(settings.maintenanceMessage);
+    }
+
     if (process.env.NODE_ENV === "production") {
       const ip = clientIpFrom((name) => req.headers.get(name));
       const recent = await BookingRepo.countRecentAttempts(ip);
       await BookingRepo.recordAttempt(ip);
-      if (isOverBookingLimit(recent)) {
+      if (isOverBookingLimit(recent, settings.bookingLimit)) {
         throw AppError.tooManyRequests("Too many booking attempts. Try again later.");
       }
     }
 
     const contentLength = Number(req.headers.get("content-length") || "0");
-    if (contentLength > PROOF_MAX_BYTES + FORM_OVERHEAD) {
-      throw AppError.payloadTooLarge("Image must be 4MB or smaller.");
+    if (contentLength > settings.proofMaxBytes + FORM_OVERHEAD) {
+      throw AppError.payloadTooLarge(`Image must be ${settings.proofMaxMb}MB or smaller.`);
     }
 
     const form = await req.formData();
@@ -114,7 +119,7 @@ export const BookingService = {
     if (!isValidName(name)) throw AppError.badRequest("Enter a name up to 100 characters.");
     if (!isValidPhone(phone)) throw AppError.badRequest("Enter a mobile number like 09XXXXXXXXX.");
     if (!isValidEmail(email)) throw AppError.badRequest("Enter a valid email address.");
-    if (!isAllowedService(service)) throw AppError.badRequest("Choose a service.");
+    if (!isAllowedService(service, settings.services)) throw AppError.badRequest("Choose a service.");
     if (!BookingPolicy.publicSlot(slotId)) throw AppError.notFound("That time slot was not found.");
 
     const proofRequired = process.env.NODE_ENV === "production";
@@ -129,13 +134,13 @@ export const BookingService = {
     let path = "dev-skip";
     let uploaded = false;
     if (hasProof) {
-      if (isProofTooLarge(proof.size)) {
-        throw AppError.payloadTooLarge("Image must be 4MB or smaller.");
+      if (isProofTooLarge(proof.size, settings.proofMaxBytes)) {
+        throw AppError.payloadTooLarge(`Image must be ${settings.proofMaxMb}MB or smaller.`);
       }
 
       const bytes = new Uint8Array(await proof.arrayBuffer());
-      if (isProofTooLarge(bytes.byteLength)) {
-        throw AppError.payloadTooLarge("Image must be 4MB or smaller.");
+      if (isProofTooLarge(bytes.byteLength, settings.proofMaxBytes)) {
+        throw AppError.payloadTooLarge(`Image must be ${settings.proofMaxMb}MB or smaller.`);
       }
       const kind = proofKind(bytes);
       if (!kind) {

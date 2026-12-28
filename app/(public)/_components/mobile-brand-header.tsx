@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { Badge } from '@/app/_components/ui/badge';
+import { getAppSettings } from '@/lib/app-settings';
 
 /**
  * Mobile-only brand header shown above the login card on small screens.
@@ -10,7 +11,8 @@ import { Badge } from '@/app/_components/ui/badge';
 
 const features = ['Nail appointments', 'Loyalty stamps', 'Reservations'] as const;
 
-export function MobileBrandHeader() {
+export async function MobileBrandHeader() {
+  const settings = await getAppSettings();
   return (
     <div className="lg:hidden px-6 pt-10 pb-4 space-y-4">
       <Badge
@@ -25,7 +27,7 @@ export function MobileBrandHeader() {
       </Badge>
 
       <h1 className="text-3xl font-bold tracking-tight text-foreground">
-        {process.env.NEXT_PUBLIC_APP_NAME}
+        {settings.appName}
       </h1>
       <p className="text-sm text-muted-foreground leading-relaxed max-w-sm font-light">
         Sign in to manage nail appointments, reservations, and loyalty cards.

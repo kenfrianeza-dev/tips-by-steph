@@ -16,12 +16,12 @@ export const PHONE_PATTERN = /^09\d{9}$/;
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export function isOverBookingLimit(count: number) {
-  return count >= BOOKING_LIMIT;
+export function isOverBookingLimit(count: number, limit = BOOKING_LIMIT) {
+  return count >= limit;
 }
 
-export function isOverLoginLimit(count: number) {
-  return count >= LOGIN_LIMIT;
+export function isOverLoginLimit(count: number, limit = LOGIN_LIMIT) {
+  return count >= limit;
 }
 
 export function attemptWindowStart(now = Date.now()) {
@@ -42,12 +42,25 @@ export function isValidName(value: string) {
   return name.length > 0 && name.length <= NAME_MAX;
 }
 
-export function isAllowedService(value: string) {
-  return (SERVICES as readonly string[]).includes(value);
+export function isAllowedService(value: string, services: readonly string[] = SERVICES) {
+  return services.includes(value);
 }
 
-export function isProofTooLarge(bytes: number) {
-  return bytes > PROOF_MAX_BYTES;
+export function isProofTooLarge(bytes: number, maxBytes = PROOF_MAX_BYTES) {
+  return bytes > maxBytes;
+}
+
+export function proofMaxBytesFromMb(megabytes: number) {
+  return megabytes * 1024 * 1024;
+}
+
+export function parseServicesList(value: string | null | undefined) {
+  if (!value) return [...SERVICES];
+  const items = value
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return items.length > 0 ? items : [...SERVICES];
 }
 
 export function isPng(bytes: Uint8Array) {
@@ -144,12 +157,12 @@ export function formatSlotTime(time: string) {
   }).format(new Date(Date.UTC(1970, 0, 1, hours, minutes)));
 }
 
-export function formatDateTime(value: Date | string) {
+export function formatDateTime(value: Date | string, timeZone = "Asia/Manila") {
   return new Intl.DateTimeFormat("en-PH", {
     dateStyle: "medium",
     timeStyle: "short",
     hour12: true,
-    timeZone: "Asia/Manila",
+    timeZone,
   }).format(new Date(value));
 }
 

@@ -1,14 +1,16 @@
 import { redirect } from "next/navigation";
+import { Container, ContainerHeader } from "@/app/_components/container";
 import { verifySession } from "@/lib/auth";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
 import { LoyaltyList } from "./loyalty-list";
+import { getAppSettings } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminLoyaltyPage() {
   const session = await verifySession();
-  if (!session) redirect("/");
+  if (!session) return null;
 
   let customers;
   try {
@@ -28,10 +30,15 @@ export default async function AdminLoyaltyPage() {
     loyaltyPoints: customer.loyaltyPoints,
   }));
 
+  const settings = await getAppSettings();
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Client&apos;s Loyalty Card</h1>
-      <LoyaltyList items={items} />
-    </div>
+    <Container className="space-y-4">
+      <ContainerHeader
+        title="Client's Loyalty Card"
+        description="View client stamp cards and loyalty progress."
+      />
+      <LoyaltyList items={items} loyaltyGoal={settings.loyaltyGoal} />
+    </Container>
   );
 }

@@ -7,7 +7,7 @@ import { LoginCard } from "@/app/(public)/_components/login-card";
 
 export default async function LoginPage() {
   const session = await verifySession();
-  if (session) redirect("/admin/reservations");
+  if (session) redirect("/dashboard");
 
   return (
     <div className="relative min-h-svh flex flex-col lg:flex-row bg-background text-foreground overflow-hidden">

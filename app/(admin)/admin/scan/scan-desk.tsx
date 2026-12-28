@@ -24,7 +24,7 @@ import { Spinner } from "@/app/_components/ui/spinner";
 import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
 import { cn } from "@/app/utils";
 import { adminFetchHeaders } from "@/lib/csrf";
-import { customerIdFromQr, formatDateTime, LOYALTY_GOAL, STAMP_UNDO_MS } from "@/lib/booking-rules";
+import { customerIdFromQr, formatDateTime, STAMP_UNDO_MS } from "@/lib/booking-rules";
 
 type CustomerView = {
   name: string;
@@ -92,7 +92,13 @@ async function stopScanner(scanner: Html5Qrcode | null) {
   }
 }
 
-export function ScanDesk() {
+export function ScanDesk({
+  loyaltyGoal,
+  timezone,
+}: {
+  loyaltyGoal: number;
+  timezone: string;
+}) {
   const queryClient = useQueryClient();
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const busy = useRef(false);
@@ -278,8 +284,7 @@ export function ScanDesk() {
   }, []);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Loyalty Card Scanner</h1>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div
         className={cn(
           "mx-auto flex w-full flex-col items-center gap-4",
@@ -326,21 +331,21 @@ export function ScanDesk() {
                     {customer.email}
                   </InfoLine>
                   <InfoLine icon={Stamp} className="text-sm leading-4">
-                    {customer.points}/{LOYALTY_GOAL} stamps
+                    {customer.points}/{loyaltyGoal} stamps
                   </InfoLine>
                 </div>
-                <Badge variant={customer.points >= LOYALTY_GOAL ? "active" : "secondary"}>
-                  {customer.points >= LOYALTY_GOAL ? "READY" : "COLLECTING"}
+                <Badge variant={customer.points >= loyaltyGoal ? "active" : "secondary"}>
+                  {customer.points >= loyaltyGoal ? "READY" : "COLLECTING"}
                 </Badge>
               </div>
               <InfoLine icon={Gift} className="text-xs leading-4 text-muted-foreground">
-                {customer.points >= LOYALTY_GOAL
+                {customer.points >= loyaltyGoal
                   ? "Ready to redeem a reward"
                   : "Collecting stamps toward a reward"}
               </InfoLine>
               <InfoLine icon={CalendarClock} wrap className="text-xs leading-4 text-muted-foreground">
                 {customer.lastVisit
-                  ? `Last visit ${formatDateTime(customer.lastVisit)}`
+                  ? `Last visit ${formatDateTime(customer.lastVisit, timezone)}`
                   : "No visits yet"}
               </InfoLine>
               <Separator className="my-1" />
@@ -358,7 +363,7 @@ export function ScanDesk() {
                   {stamp.isPending ? <Spinner data-icon="inline-start" /> : <Stamp data-icon="inline-start" />}
                   +1 Stamp
                 </Button>
-                {customer.points >= LOYALTY_GOAL ? (
+                {customer.points >= loyaltyGoal ? (
                   <Button
                     type="button"
                     variant="outline"

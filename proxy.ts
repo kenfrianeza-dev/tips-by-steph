@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { decrypt, rotateSession } from "@/lib/auth";
+import { isFullDocumentRequest, shouldRedirectToLogin } from "@/lib/session-expiry";
 
-const protectedRoutes = ["/dashboard", "/admin"];
+const protectedRoutes = ["/dashboard", "/admin", "/system-settings", "/user-management"];
 const authRoutes = ["/login"];
 
 // ─── Cookie Chunking Helpers (proxy-compatible) ─────────────────────────────
@@ -157,7 +158,14 @@ export default async function proxy(req: NextRequest) {
   const isServerAction =
     req.method === "POST" && Boolean(req.headers.get("next-action"));
 
-  if (isProtectedRoute && !session?.userId && !isServerAction) {
+  if (
+    shouldRedirectToLogin({
+      isProtectedRoute,
+      hasSession: Boolean(session?.userId),
+      isServerAction,
+      isDocumentRequest: isFullDocumentRequest((name) => req.headers.get(name)),
+    })
+  ) {
     const loginUrl = new URL("/login", req.nextUrl);
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
@@ -165,7 +173,7 @@ export default async function proxy(req: NextRequest) {
 
   // 🔁 Prevent logged-in users from visiting login
   if (isAuthRoute && session?.userId) {
-    return NextResponse.redirect(new URL("/admin/reservations", req.nextUrl));
+    return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
   }
 
   return response;

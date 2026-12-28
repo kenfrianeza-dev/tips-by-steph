@@ -16,7 +16,6 @@ import {
   useListFilter,
   type FilterOption,
 } from "@/app/(admin)/admin/_components/search-filter-bar";
-import { LOYALTY_GOAL } from "@/lib/booking-rules";
 import { LoyaltyTools } from "./loyalty-tools";
 
 export type LoyaltyListItem = {
@@ -37,15 +36,17 @@ function loyaltySearchValues(item: LoyaltyListItem) {
   return [item.name, item.phone, item.email, item.id, item.loyaltyPoints];
 }
 
-function loyaltyFilterValue(item: LoyaltyListItem) {
-  return item.loyaltyPoints >= LOYALTY_GOAL ? "ready" : "collecting";
-}
-
-export function LoyaltyList({ items }: { items: LoyaltyListItem[] }) {
+export function LoyaltyList({
+  items,
+  loyaltyGoal,
+}: {
+  items: LoyaltyListItem[];
+  loyaltyGoal: number;
+}) {
   const { query, setQuery, filter, setFilter, filtered } = useListFilter(
     items,
     loyaltySearchValues,
-    loyaltyFilterValue,
+    (item) => (item.loyaltyPoints >= loyaltyGoal ? "ready" : "collecting"),
   );
 
   if (items.length === 0) {
@@ -80,7 +81,7 @@ export function LoyaltyList({ items }: { items: LoyaltyListItem[] }) {
       ) : (
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((customer) => {
-            const ready = customer.loyaltyPoints >= LOYALTY_GOAL;
+            const ready = customer.loyaltyPoints >= loyaltyGoal;
             return (
               <li key={customer.id}>
                 <Card className="flex h-full flex-col gap-2 p-3">
@@ -105,7 +106,7 @@ export function LoyaltyList({ items }: { items: LoyaltyListItem[] }) {
                         {customer.email}
                       </InfoLine>
                       <InfoLine icon={Stamp} className="text-sm leading-4">
-                        {customer.loyaltyPoints}/{LOYALTY_GOAL} stamps
+                        {customer.loyaltyPoints}/{loyaltyGoal} stamps
                       </InfoLine>
                     </div>
                     <Badge variant={ready ? "active" : "secondary"}>

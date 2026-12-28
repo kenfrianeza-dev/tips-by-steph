@@ -18,4 +18,5 @@ export interface ChartDataPoint {
 export interface DashboardData {
   stats: DashboardStat[];
   chartData: ChartDataPoint[];
+  serviceChartData: ChartDataPoint[];
 }

@@ -10,6 +10,7 @@ import { ShopShell } from "@/app/_components/shop-shell";
 import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { LoyaltyCard } from "./loyalty-card";
+import { getAppSettings } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,8 @@ export default async function LoyaltyPage({
     throw error;
   }
 
+  const settings = await getAppSettings();
+
   return (
     <ShopShell>
       <Card className="rounded-2xl border-border shadow-[0_18px_50px_-24px_rgba(51,11,11,0.28)]">
@@ -38,7 +41,7 @@ export default async function LoyaltyPage({
           <CardDescription>Show this card at the shop so we can add your stamp.</CardDescription>
         </CardHeader>
         <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
-          <LoyaltyCard customerId={customerId} initialPoints={points} />
+          <LoyaltyCard customerId={customerId} initialPoints={points} loyaltyGoal={settings.loyaltyGoal} />
         </CardContent>
       </Card>
     </ShopShell>

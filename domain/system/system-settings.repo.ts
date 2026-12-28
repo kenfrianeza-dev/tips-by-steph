@@ -31,6 +31,16 @@ export const SystemSettingsRepo = {
   },
 
   /**
+   * Fetch every setting as a key→value map for runtime consumption.
+   */
+  async getAllSettings(): Promise<Record<string, string | null>> {
+    const settings = await prisma.systemSetting.findMany({
+      select: { key: true, value: true },
+    });
+    return Object.fromEntries(settings.map((s) => [s.key, s.value]));
+  },
+
+  /**
    * Fetch multiple settings by their keys and return a key→value map.
    * Useful for lightweight lookups (e.g. branding data for the sidebar).
    */

@@ -2,6 +2,8 @@ import { AppError } from "@/lib/errors";
 import { UserManagementPolicy } from '@/domain/user-management/user-management.policy';
 import { UserManagementRepo } from '@/domain/user-management/user-management.repo';
 import { hashPassword } from "@/lib/password";
+import { getAppSettings } from "@/lib/app-settings";
+import { defaultNewUserPassword, passwordSchema } from "@/lib/definitions";
 
 export const UserManagementService = {
   /**
@@ -52,12 +54,20 @@ export const UserManagementService = {
       throw AppError.forbidden("You do not have permission to create users.");
     }
 
-    const passwordHash = await hashPassword(data.password || "ChangeMeImmediately!"); // Default password
+    const settings = await getAppSettings();
+    const password = data.password || defaultNewUserPassword(settings.passwordMinLength);
+    const parsed = passwordSchema(settings.passwordMinLength).safeParse(password);
+    if (!parsed.success) {
+      throw AppError.badRequest(parsed.error.issues[0]?.message || "Password does not meet the requirements.");
+    }
+    const passwordHash = await hashPassword(parsed.data);
 
-    return UserManagementRepo.createUser({
+    const user = await UserManagementRepo.createUser({
       ...data,
       passwordHash,
     });
+
+    return { user, temporaryPassword: parsed.data };
   },
 
   /**

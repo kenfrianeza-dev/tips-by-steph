@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { Badge } from '@/app/_components/ui/badge';
+import { getAppSettings } from '@/lib/app-settings';
 
 /**
  * Left-side brand panel of the split-screen login layout.
@@ -17,7 +18,8 @@ const features = [
   'Reservations',
 ] as const;
 
-export function BrandPanel() {
+export async function BrandPanel() {
+  const settings = await getAppSettings();
   return (
     <section className="relative hidden lg:flex lg:w-[55%] flex-col items-start justify-between p-12 xl:p-16 overflow-hidden bg-background">
 
@@ -62,7 +64,7 @@ export function BrandPanel() {
 
         <div className="space-y-3">
           <h1 className="text-4xl xl:text-5xl font-bold tracking-tight text-foreground leading-[1.1]">
-            {process.env.NEXT_PUBLIC_APP_NAME}
+            {settings.appName}
           </h1>
           <p className="text-base xl:text-lg text-muted-foreground leading-relaxed max-w-md font-light">
             Sign in to manage nail appointments, approve reservations, and stamp

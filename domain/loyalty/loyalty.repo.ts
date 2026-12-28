@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit";
-import { isWithinMs, LOYALTY_GOAL, STAMP_COOLDOWN_MS, STAMP_UNDO_MS } from "@/lib/booking-rules";
+import { isWithinMs, STAMP_COOLDOWN_MS, STAMP_UNDO_MS } from "@/lib/booking-rules";
 
 export const LoyaltyRepo = {
   async findPublicPoints(customerId: string) {
@@ -86,14 +86,14 @@ export const LoyaltyRepo = {
     });
   },
 
-  async redeem(customerId: string, userId: string) {
+  async redeem(customerId: string, userId: string, loyaltyGoal: number) {
     return prisma.$transaction(async (tx) => {
       const rows = await tx.$queryRaw<Array<{ id: string; loyaltyPoints: number }>>`
         SELECT id, "loyaltyPoints" FROM "Customer" WHERE id::text = ${customerId} FOR UPDATE
       `;
       const customer = rows[0];
       if (!customer) return { error: "missing" as const };
-      if (customer.loyaltyPoints < LOYALTY_GOAL) return { error: "short" as const };
+      if (customer.loyaltyPoints < loyaltyGoal) return { error: "short" as const };
 
       await tx.customer.update({
         where: { id: customerId },

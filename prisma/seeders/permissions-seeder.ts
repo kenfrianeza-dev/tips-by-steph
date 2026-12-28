@@ -31,27 +31,21 @@ export async function seedPermissions(prisma: PrismaClient) {
     // System Settings - Categories
     { module: "System Settings", action: "read", resource: "system-settings.organization", description: "View organization settings" },
     { module: "System Settings", action: "update", resource: "system-settings.organization", description: "Update organization settings" },
-    
-    { module: "System Settings", action: "read", resource: "system-settings.localization", description: "View localization settings" },
-    { module: "System Settings", action: "update", resource: "system-settings.localization", description: "Update localization settings" },
-    
-    { module: "System Settings", action: "read", resource: "system-settings.user-auth-settings", description: "View user & auth settings" },
-    { module: "System Settings", action: "update", resource: "system-settings.user-auth-settings", description: "Update user & auth settings" },
-    
+
     { module: "System Settings", action: "read", resource: "system-settings.ui-branding", description: "View UI branding settings" },
     { module: "System Settings", action: "update", resource: "system-settings.ui-branding", description: "Update UI branding settings" },
-    
+
+    { module: "System Settings", action: "read", resource: "system-settings.booking", description: "View booking settings" },
+    { module: "System Settings", action: "update", resource: "system-settings.booking", description: "Update booking settings" },
+
+    { module: "System Settings", action: "read", resource: "system-settings.loyalty", description: "View loyalty settings" },
+    { module: "System Settings", action: "update", resource: "system-settings.loyalty", description: "Update loyalty settings" },
+
+    { module: "System Settings", action: "read", resource: "system-settings.user-auth-settings", description: "View staff auth settings" },
+    { module: "System Settings", action: "update", resource: "system-settings.user-auth-settings", description: "Update staff auth settings" },
+
     { module: "System Settings", action: "read", resource: "system-settings.system-behavior", description: "View system behavior settings" },
     { module: "System Settings", action: "update", resource: "system-settings.system-behavior", description: "Update system behavior settings" },
-    
-    { module: "System Settings", action: "read", resource: "system-settings.module-toggles", description: "View module toggle settings" },
-    { module: "System Settings", action: "update", resource: "system-settings.module-toggles", description: "Update module toggle settings" },
-    
-    { module: "System Settings", action: "read", resource: "system-settings.financial-billing", description: "View financial & billing settings" },
-    { module: "System Settings", action: "update", resource: "system-settings.financial-billing", description: "Update financial & billing settings" },
-    
-    { module: "System Settings", action: "read", resource: "system-settings.developer-integration", description: "View developer integration settings" },
-    { module: "System Settings", action: "update", resource: "system-settings.developer-integration", description: "Update developer integration settings" },
 
     // Shop
     { module: "Shop", action: "read", resource: "shop", description: "Access shop desk" },

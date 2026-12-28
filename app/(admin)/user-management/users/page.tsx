@@ -36,7 +36,7 @@ const UsersPageSkeleton = () => (
 
 const UsersPage = async () => {
   const session = await verifySession();
-  if (!session) redirect('/');
+  if (!session) return null;
 
   try {
     const [users, rolesData, allPermissions] = await Promise.all([

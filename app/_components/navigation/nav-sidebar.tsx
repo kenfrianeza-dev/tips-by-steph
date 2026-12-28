@@ -21,6 +21,7 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   permissions?: string[]
   appName?: string
   appNameShort?: string
+  logo?: string
 }
 
 function AppSidebar({
@@ -28,6 +29,7 @@ function AppSidebar({
   permissions,
   appName,
   appNameShort,
+  logo,
   ...props
 }: AppSidebarProps) {
   const categories = React.useMemo(
@@ -38,7 +40,7 @@ function AppSidebar({
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader className="flex items-center justify-center p-2">
-        <TeamSwitcher appName={appName} appNameShort={appNameShort} />
+        <TeamSwitcher appName={appName} appNameShort={appNameShort} logo={logo} />
       </SidebarHeader>
       <SidebarContent>
         <NavMain categories={categories} />
