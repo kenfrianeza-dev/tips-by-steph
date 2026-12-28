@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, Copy, Download, ExternalLink, Link } from "lucide-react";
 import QRCode from "qrcode";
 import { Button } from "@/app/_components/ui/button";
-import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
+import { InfoLine } from "@/app/(admin)/admin/_components";
 
 export function LoyaltyTools({ customerId }: { customerId: string }) {
   const [copied, setCopied] = useState(false);

@@ -3,7 +3,7 @@
 import { ColumnDef } from '@tanstack/react-table';
 import { ArrowUpDown, ArrowUp, ArrowDown, Shield } from 'lucide-react';
 import { Button } from '@/app/_components/ui/button';
-import { RolePermissionsList } from '@/app/(admin)/user-management/_components/role-permissions-list';
+import { RolePermissionsList } from '@/app/(admin)/user-management/_components';
 import { RoleActionsCell } from '@/app/(admin)/user-management/roles-and-permissions/_components/role-actions-cell';
 import type { RoleWithPermissions } from '@/app/(admin)/user-management/roles-and-permissions/_types';
 

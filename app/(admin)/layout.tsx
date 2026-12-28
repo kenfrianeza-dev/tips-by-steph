@@ -5,7 +5,7 @@ import { DynamicBreadcrumbs } from "@/app/_components/header";
 import { getAuthContext } from "@/lib/auth-context";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/app/_components/ui/sidebar";
 import { getAppSettings } from "@/lib/app-settings";
-import { SessionExpiryGuard } from "@/app/(admin)/_components/session-expiry-guard";
+import { SessionExpiryGuard } from "@/app/(admin)/_components";
 import { SIGNING_OUT_COOKIE } from "@/lib/session-expiry";
 
 const AdminLayout = async ({ children }: { children: React.ReactNode }) => {

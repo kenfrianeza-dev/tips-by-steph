@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/app/_components/theme-provider";
-import { QueryProvider } from "@/app/_components/query-provider";
+import { QueryProvider, ThemeProvider } from "@/app/_components";
 import { Toaster } from '@/app/_components/ui/sonner';
 import { getAppSettings } from "@/lib/app-settings";
 

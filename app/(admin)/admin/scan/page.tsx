@@ -3,7 +3,7 @@ import { Container, ContainerHeader } from "@/app/_components/container";
 import { verifySession } from "@/lib/auth";
 import { LoyaltyPolicy } from "@/domain/loyalty/loyalty.policy";
 import { getAppSettings } from "@/lib/app-settings";
-import { ScanDesk } from "./scan-desk";
+import { ScanDesk } from "@/app/(admin)/admin/scan/_components";
 
 export const dynamic = "force-dynamic";
 

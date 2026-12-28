@@ -10,21 +10,14 @@ import {
   EmptyTitle,
 } from "@/app/_components/ui/empty";
 import { Separator } from "@/app/_components/ui/separator";
-import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
 import {
+  InfoLine,
   SearchFilterBar,
   useListFilter,
   type FilterOption,
-} from "@/app/(admin)/admin/_components/search-filter-bar";
+} from "@/app/(admin)/admin/_components";
 import { LoyaltyTools } from "./loyalty-tools";
-
-export type LoyaltyListItem = {
-  id: string;
-  name: string;
-  phone: string;
-  email: string;
-  loyaltyPoints: number;
-};
+import type { LoyaltyListItem } from "@/app/(admin)/admin/loyalty/_types";
 
 const STAMP_FILTERS: FilterOption[] = [
   { value: "all", label: "All customers" },

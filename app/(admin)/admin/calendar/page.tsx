@@ -18,9 +18,7 @@ import { verifySession } from "@/lib/auth";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { CalendarService } from "@/domain/calendar/calendar.service";
 import { createSlot } from "./actions";
-import { AddSlotButton } from "./add-slot-button";
-import { PublishedTimes } from "./published-times";
-import { RangeScheduler } from "./range-scheduler";
+import { AddSlotButton, PublishedTimes, RangeScheduler } from "@/app/(admin)/admin/calendar/_components";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +45,7 @@ export default async function CalendarPage({
   return (
     <Container className="min-w-0 space-y-4 overflow-x-hidden">
       <ContainerHeader
-        title="Availability"
+        title="Calendar Availability"
         description="Publish a month of hours at once, or add a single time."
       />
       {error === "has-bookings" ? (

@@ -1,4 +1,4 @@
-import { ShopShell } from "@/app/_components/shop-shell";
+import { ShopShell } from "@/app/_components";
 import { getAppSettings } from "@/lib/app-settings";
 import {
   Card,

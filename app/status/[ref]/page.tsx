@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/app/_components/ui/card";
 import { Separator } from "@/app/_components/ui/separator";
-import { ShopShell } from "@/app/_components/shop-shell";
+import { ShopShell } from "@/app/_components";
 import { BookingService } from "@/domain/booking/booking.service";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 

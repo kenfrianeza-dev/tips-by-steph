@@ -30,19 +30,11 @@ import {
 } from "@/app/_components/ui/field";
 import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import { Spinner } from "@/app/_components/ui/spinner";
-import { deleteAllSlots, deleteSlot } from "./actions";
-import { slotHasBooking } from "./slot-delete";
+import { deleteAllSlots, deleteSlot } from "@/app/(admin)/admin/calendar/actions";
+import { slotHasBooking } from "@/domain/calendar/slot-delete";
+import type { PublishedSlot } from "@/app/(admin)/admin/calendar/_types";
 
 const PAGE_SIZE = 8;
-
-export type PublishedSlot = {
-  id: string;
-  date: string;
-  time: string;
-  booked: number;
-  capacity: number;
-  pending: number;
-};
 
 function slotLabel(slot: PublishedSlot) {
   return `${formatSlotDate(new Date(slot.date))} · ${formatSlotTime(slot.time)}`;

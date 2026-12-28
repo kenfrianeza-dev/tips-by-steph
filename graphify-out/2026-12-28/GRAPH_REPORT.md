@@ -1,27 +1,27 @@
 # Graph Report - tips-by-steph  (2026-12-28)
 
 ## Corpus Check
-- 407 files · ~135,655 words
+- 410 files · ~135,749 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 3, .css 2, .ico 2)
 
 ## Summary
-- 1921 nodes · 4672 edges · 187 communities (85 shown, 102 thin omitted)
+- 1926 nodes · 4688 edges · 199 communities (86 shown, 113 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a7c85343`
+- Built from commit: `10e4f33b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - next
 - auth.ts
-- range-scheduler.tsx
-- Button
-- booking-form.tsx
-- booking-form.tsx
+- verifySession
+- Input
+- cn
+- Card
 - Docker Compose
 - Breadcrumbs And Nav
 - Design Systems from DESIGN.md
@@ -29,11 +29,11 @@
 - TypeScript Config
 - Dev Dependencies
 - Component Aliases
-- toggle-group.tsx
-- booking-rules.ts
+- isAppErrorCode
+- prisma.ts
 - dependencies
 - pnpm Workspace
-- formatSlotTime
+- dashboard-chart.tsx
 - npm Scripts
 - ESLint Config
 - dotenv
@@ -43,18 +43,18 @@
 - booking.service.ts
 - next-cache-components-adoption
 - PostCSS Config
-- next
+- range-scheduler.tsx
 - app/layout.tsx
 - cn
 - errors.ts
 - user-management.service.ts
 - proxy.ts
-- auth-actions/actions.ts
+- Button
 - The Design System Page
 - Bundle optimizer
 - vitest
-- prisma.ts
-- scan/page.tsx
+- pg@^8.16.3
+- system-settings.service.ts
 - next-cache-components-optimizer
 - shadcn/ui
 - Reservation System — MVP Architecture & Plan
@@ -84,8 +84,8 @@
 - Registry Authoring and Addresses
 - Base vs Radix
 - build-postcss-simplify.md
-- users-client.tsx
-- @radix-ui/react-label
+- nav-user.tsx
+- availability-calendar.tsx
 - Forms & Inputs
 - 1. Eliminating Waterfalls
 - 2. Bundle Size Optimization
@@ -111,7 +111,7 @@
 - bundle-split-critical-css.md
 - comp-reference-directive.md
 - gen-css-first-config.md
-- password.ts
+- auth-actions/actions.ts
 - gen-oklch-colors.md
 - gen-utility-directive.md
 - resp-container-queries.md
@@ -125,8 +125,9 @@
 - theme-semantic-tokens.md
 - util-explicit-colors.md
 - util-gradient-via-none.md
-- ErrorCode
+- @radix-ui/react-collapsible
 - util-opacity-modifier.md
+- Badge
 - advanced-effect-event-deps.md
 - advanced-event-handler-refs.md
 - advanced-init-once.md
@@ -193,11 +194,22 @@
 - server-serialization.md
 - rules/_template.md
 - (public)/_types/index.ts
-- scan-desk.tsx
-- reservations.service.ts
+- showcase-coverage.mjs
+- @supabase/supabase-js
+- vite-tsconfig-paths
+- date-fns
+- proof-storage.ts
 - Frontend Design
-- admin/calendar/slot-delete.ts
-- app-settings.ts
+- @date-fns/tz@^1.5.0
+- calendar.service.ts
+- qrcode.react
+- @radix-ui/react-avatar
+- @radix-ui/react-dialog
+- @radix-ui/react-select
+- @radix-ui/react-toggle
+- react-dom
+- zustand
+- booking-rules.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 177 edges
@@ -226,31 +238,31 @@
 ## Import Cycles
 - None detected.
 
-## Communities (187 total, 102 thin omitted)
+## Communities (199 total, 113 thin omitted)
 
 ### Community 0 - "next"
-Cohesion: 0.14
-Nodes (28): dynamic, GET(), dynamic, GET(), dynamic, POST(), dynamic, GET() (+20 more)
+Cohesion: 0.13
+Nodes (29): dynamic, GET(), dynamic, GET(), dynamic, POST(), dynamic, GET() (+21 more)
 
 ### Community 1 - "auth.ts"
-Cohesion: 0.20
-Nodes (14): createSession(), decryptRefresh(), deleteChunkedCookie(), encodedKey, encodedRefreshKey, encrypt(), encryptRefresh(), getChunkedCookie() (+6 more)
+Cohesion: 0.19
+Nodes (16): createSession(), decrypt(), decryptRefresh(), deleteChunkedCookie(), deleteSession(), encodedKey, encodedRefreshKey, encrypt() (+8 more)
 
-### Community 2 - "range-scheduler.tsx"
+### Community 2 - "verifySession"
+Cohesion: 0.11
+Nodes (24): AdminLoyaltyPage(), dynamic, dynamic, ReservationsPage(), dynamic, ScanPage(), DashboardPage(), dynamic (+16 more)
+
+### Community 3 - "Input"
+Cohesion: 0.14
+Nodes (41): ProofPreview(), isSameOrigin(), isSessionCheck(), requestMethod(), requestUrl(), SessionExpiryGuard(), checkSession(), onVisible() (+33 more)
+
+### Community 4 - "cn"
+Cohesion: 0.09
+Nodes (32): SearchFilterBar(), EmptyContent(), FieldContent(), FieldTitle(), Pagination(), PaginationContent(), PaginationEllipsis(), PaginationLink() (+24 more)
+
+### Community 6 - "Card"
 Cohesion: 0.18
-Nodes (20): DEFAULT_TIMES, WEEKDAYS, Field(), FieldContent(), FieldDescription(), FieldError(), FieldGroup(), FieldLabel() (+12 more)
-
-### Community 3 - "Button"
-Cohesion: 0.06
-Nodes (92): AddSlotButton(), ConfirmSubmit(), DeleteSubmit(), PublishedSlot, PublishedTimes(), SlotBadges(), slotLabel(), ProofPreview() (+84 more)
-
-### Community 4 - "booking-form.tsx"
-Cohesion: 0.33
-Nodes (11): SearchFilterBar(), Select(), SelectContent(), SelectGroup(), SelectItem(), SelectLabel(), SelectScrollDownButton(), SelectScrollUpButton() (+3 more)
-
-### Community 6 - "booking-form.tsx"
-Cohesion: 0.06
-Nodes (91): CalendarPage(), RangeScheduler(), InfoLine(), FilterOption, useListFilter(), LoyaltyList(), LoyaltyListItem, loyaltySearchValues() (+83 more)
+Nodes (31): ChartCard(), DashboardStats(), icons, SettingsCard(), LoginForm(), ShopShell(), Card, CardContent (+23 more)
 
 ### Community 7 - "Docker Compose"
 Cohesion: 0.06
@@ -265,40 +277,40 @@ Cohesion: 0.10
 Nodes (21): Contents, Coverage check, Dark mode, Design Systems from DESIGN.md, Elevation, Focus, Fonts, Inputs to Confirm (+13 more)
 
 ### Community 10 - "package.json"
-Cohesion: 0.07
-Nodes (26): @date-fns/tz@^1.5.0, jose@^6.1.3, qrcode@^1.5.4, @radix-ui/react-avatar@^1.1.11, @radix-ui/react-dialog@^1.1.15, @radix-ui/react-scroll-area@^1.2.10, @radix-ui/react-select@^2.2.6, @radix-ui/react-slot@^1.2.4 (+18 more)
+Cohesion: 0.11
+Nodes (18): jose@^6.1.3, qrcode@^1.5.4, @radix-ui/react-dropdown-menu@^2.1.16, @radix-ui/react-label@^2.1.8, @radix-ui/react-separator@^1.1.8, @radix-ui/react-tooltip@^1.2.8, name, prisma (+10 more)
 
 ### Community 11 - "TypeScript Config"
 Cohesion: 0.09
 Nodes (22): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+14 more)
 
 ### Community 12 - "Dev Dependencies"
-Cohesion: 0.07
-Nodes (27): devDependencies, jsdom@^29.1.1, tailwindcss@^4, @tailwindcss/postcss@^4, ts-node@^10.9.2, tsx@^4.21.0, @types/node@^20, @types/pg@^8.16.0 (+19 more)
+Cohesion: 0.09
+Nodes (23): devDependencies, jsdom@^29.1.1, tailwindcss@^4, @tailwindcss/postcss@^4, ts-node@^10.9.2, tsx@^4.21.0, @types/node@^20, @types/pg@^8.16.0 (+15 more)
 
 ### Community 13 - "Component Aliases"
 Cohesion: 0.11
 Nodes (17): aliases, components, hooks, ui, utils, iconLibrary, registries, rsc (+9 more)
 
-### Community 14 - "toggle-group.tsx"
-Cohesion: 0.25
-Nodes (9): ToggleGroup(), ToggleGroupContext, ToggleGroupItem(), Toggle(), toggleVariants, class-variance-authority@^0.7.1, @radix-ui/react-toggle@^1.1.10, class-variance-authority (+1 more)
+### Community 14 - "isAppErrorCode"
+Cohesion: 0.28
+Nodes (13): createSlot(), createSlotsForRange(), deleteAllSlots(), deleteSlot(), RangeScheduleInput, redirectCalendarError(), requireUser(), revalidateCalendars() (+5 more)
 
-### Community 15 - "booking-rules.ts"
-Cohesion: 0.15
-Nodes (17): LoyaltyRepo, ReservationsRepo, Tx, writeAudit(), ATTEMPT_WINDOW_MS, EMAIL_MAX, EMAIL_PATTERN, isAllowedService() (+9 more)
+### Community 15 - "prisma.ts"
+Cohesion: 0.17
+Nodes (10): cookieSet, LoyaltyRepo, ReservationsRepo, Tx, writeAudit(), isWithinMs(), STAMP_COOLDOWN_MS, STAMP_UNDO_MS (+2 more)
 
 ### Community 16 - "dependencies"
-Cohesion: 0.05
-Nodes (37): dependencies, clsx@^2.1.1, date-fns@^4.4.0, html5-qrcode@^2.3.9, lucide-react@^0.562.0, next@16.2.12, pg@^8.16.3, @prisma/adapter-pg@^7.2.0 (+29 more)
+Cohesion: 0.07
+Nodes (27): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, html5-qrcode@^2.3.9, lucide-react@^0.562.0, next@16.2.12, @prisma/adapter-pg@^7.2.0, radix-ui@^1.4.3 (+19 more)
 
 ### Community 17 - "pnpm Workspace"
 Cohesion: 0.18
 Nodes (10): allowBuilds, esbuild, prisma, @prisma/engines, sharp, unrs-resolver, ignoredBuiltDependencies, onlyBuiltDependencies (+2 more)
 
-### Community 18 - "formatSlotTime"
-Cohesion: 0.43
-Nodes (7): addDefaultTime(), addOverrideTime(), timesFor(), updateOverride(), normalizeTimes(), formatSlotTime(), isSlotTime()
+### Community 18 - "dashboard-chart.tsx"
+Cohesion: 0.19
+Nodes (14): COLORS, DashboardChart(), DashboardClient(), DashboardClientProps, DashboardStore, useDashboardStore, ChartDataPoint, DashboardData (+6 more)
 
 ### Community 19 - "npm Scripts"
 Cohesion: 0.29
@@ -321,44 +333,44 @@ Cohesion: 0.17
 Nodes (11): Environment, Local setup without Docker, Main routes, Prerequisites, Setup with Docker, Shop data, Tech stack, Tips by Steph (+3 more)
 
 ### Community 24 - "settings-client.tsx"
-Cohesion: 0.17
-Nodes (14): saveSetting(), saveSettingsBulk(), SettingsEmptyState(), ICON_MAP, SettingsList(), SettingsListProps, useSettingsActions(), SettingsClient() (+6 more)
+Cohesion: 0.10
+Nodes (21): saveSetting(), SettingsCardProps, SettingsEmptyState(), ICON_MAP, SettingsList(), SettingsListProps, useSettingsActions(), SettingsClient() (+13 more)
 
 ### Community 25 - "booking.service.ts"
-Cohesion: 0.20
-Nodes (17): BookingPolicy, buildRangeDates(), dateFromKey(), DayAvailability, dayAvailability(), eachDateKey(), PublicDay, PublicSlot (+9 more)
+Cohesion: 0.29
+Nodes (13): buildRangeDates(), DayAvailability, dayAvailability(), eachDateKey(), PublicSlot, slotState(), WEEKDAY_VALUES, weekdayFromKey() (+5 more)
 
 ### Community 26 - "next-cache-components-adoption"
 Cohesion: 0.06
 Nodes (29): dev-only validation sweep, gotchas, the loop, what the build misses, when this shrinks, when to run it, deciding what to do with a blocking read, per-page decisions: removing `instant = false` (+21 more)
 
-### Community 28 - "next"
-Cohesion: 0.14
-Nodes (25): createSlot(), createSlotsForRange(), deleteAllSlots(), deleteSlot(), RangeScheduleInput, redirectCalendarError(), requireUser(), revalidateCalendars() (+17 more)
+### Community 28 - "range-scheduler.tsx"
+Cohesion: 0.12
+Nodes (38): ConfirmSubmit(), DeleteSubmit(), PublishedTimes(), SlotBadges(), slotLabel(), DEFAULT_TIMES, RangeScheduler(), addDefaultTime() (+30 more)
 
 ### Community 29 - "app/layout.tsx"
-Cohesion: 0.17
-Nodes (12): QueryProvider(), ThemeProvider(), Toaster(), cormorant, geistMono, geistSans, generateMetadata(), RootLayout() (+4 more)
+Cohesion: 0.20
+Nodes (10): QueryProvider(), ThemeProvider(), Toaster(), cormorant, geistMono, geistSans, generateMetadata(), RootLayout() (+2 more)
 
 ### Community 31 - "cn"
-Cohesion: 0.05
-Nodes (83): markSigningOut(), AdminLayout(), RoleActionsCell(), UserActionsCell(), getUserColumns(), NavItem, NavMain(), NavSubItem (+75 more)
+Cohesion: 0.07
+Nodes (54): AdminLayout(), NavItem, NavMain(), NavSubItem, AppSidebar(), AppSidebarProps, SidebarBrand(), SidebarBrandProps (+46 more)
 
 ### Community 32 - "errors.ts"
-Cohesion: 0.14
-Nodes (5): SystemSettingsPage(), SystemSettingsPolicy, SystemSettingsRepo, SystemSettingsService, AppError
+Cohesion: 0.15
+Nodes (4): E. PARITY: the refactor changed only whether the route is instant, LoyaltyPolicy, requireCustomerId(), AppError
 
 ### Community 33 - "user-management.service.ts"
-Cohesion: 0.23
-Nodes (9): createRoleAction(), deleteRoleAction(), RoleSchema, updateRoleAction(), initialState, useRoleActions(), UserManagementPolicy, UserManagementRepo (+1 more)
+Cohesion: 0.38
+Nodes (4): RoleSchema, updateRoleAction(), UserManagementRepo, UserManagementService
 
 ### Community 34 - "proxy.ts"
 Cohesion: 0.25
-Nodes (11): decrypt(), isFullDocumentRequest(), SESSION_CHECK_PATH, shouldRedirectToLogin(), authRoutes, config, deleteChunkedCookieOnResponse(), getChunkedCookieFromRequest() (+3 more)
+Nodes (11): isFullDocumentRequest(), SESSION_CHECK_PATH, shouldRedirectToLogin(), SIGNING_OUT_COOKIE, authRoutes, config, deleteChunkedCookieOnResponse(), getChunkedCookieFromRequest() (+3 more)
 
-### Community 35 - "auth-actions/actions.ts"
-Cohesion: 0.36
-Nodes (9): login(), logout(), deleteSession(), attemptWindowStart(), clientIpFrom(), isOverLoginLimit(), bufferToHex(), hexToBuffer() (+1 more)
+### Community 35 - "Button"
+Cohesion: 0.14
+Nodes (22): AddSlotButton(), Button, ButtonProps, buttonVariants, Calendar(), CalendarDayButton(), Spinner(), NotFound() (+14 more)
 
 ### Community 36 - "The Design System Page"
 Cohesion: 0.08
@@ -369,20 +381,16 @@ Cohesion: 0.08
 Nodes (22): Client dependencies, Discover emitted modules, Trace findings, Validate candidates, Duplicate browser dependency, Fix patterns, Lazy interaction feature, Other attributed assets (+14 more)
 
 ### Community 38 - "vitest"
-Cohesion: 0.29
-Nodes (7): slots, ALL_FILTER, filterItems(), matchesQuery(), rows, vitest@^4.1.6, vitest
+Cohesion: 0.60
+Nodes (4): ALL_FILTER, filterItems(), matchesQuery(), rows
 
-### Community 39 - "prisma.ts"
-Cohesion: 0.29
-Nodes (5): BookingRepo, ACTIVE_BOOKING, CalendarRepo, adapter, prisma
-
-### Community 40 - "scan/page.tsx"
+### Community 40 - "system-settings.service.ts"
 Cohesion: 0.47
-Nodes (3): dynamic, ScanPage(), LoyaltyPolicy
+Nodes (3): saveSettingsBulk(), SystemSettingsRepo, SystemSettingsService
 
 ### Community 41 - "next-cache-components-optimizer"
 Cohesion: 0.11
-Nodes (18): 0. SETUP: discover this project's rig, once per repo, A. RIG: a production build with the testing API exposed, After optimization, B. BASELINE (unlocked): development scaffold, do not ship, C. RED (locked) + the VERIFY-RED gate, D. FIX: apply the documented pattern, Driving the navigation in tests, E. PARITY: the refactor changed only whether the route is instant (+10 more)
+Nodes (17): 0. SETUP: discover this project's rig, once per repo, A. RIG: a production build with the testing API exposed, After optimization, B. BASELINE (unlocked): development scaffold, do not ship, C. RED (locked) + the VERIFY-RED gate, D. FIX: apply the documented pattern, Driving the navigation in tests, F. DIFFERENTIAL (+9 more)
 
 ### Community 42 - "shadcn/ui"
 Cohesion: 0.10
@@ -492,9 +500,13 @@ Nodes (9): Address Schemes, Build and Verify, GitHub Registries, Include, Item D
 Cohesion: 0.22
 Nodes (9): Accordion, Base vs Radix, Button / trigger as non-button element (base only), Composition: asChild (radix) vs render (base), Contents, Select, Select — multiple selection and object values (base only), Slider (+1 more)
 
-### Community 71 - "users-client.tsx"
-Cohesion: 0.11
-Nodes (36): CreateUserDialogProps, DeleteUserDialogProps, EditUserDialogProps, RolesTable(), RolesTableProps, createUserAction(), deleteUserAction(), updateUserAction() (+28 more)
+### Community 71 - "nav-user.tsx"
+Cohesion: 0.05
+Nodes (83): markSigningOut(), CreateRoleDialogProps, CreateUserDialogProps, DataTableSearch(), DataTableSearchProps, DeleteRoleDialogProps, DeleteUserDialogProps, EditRoleDialogProps (+75 more)
+
+### Community 72 - "availability-calendar.tsx"
+Cohesion: 0.14
+Nodes (27): InfoLine(), FilterOption, useListFilter(), LoyaltyList(), loyaltySearchValues(), STAMP_FILTERS, LoyaltyTools(), LoyaltyListItem (+19 more)
 
 ### Community 73 - "Forms & Inputs"
 Cohesion: 0.25
@@ -532,61 +544,65 @@ Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App
 Cohesion: 0.50
 Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
 
-### Community 98 - "password.ts"
-Cohesion: 0.16
-Nodes (13): hashPassword(), @prisma/client@^7.2.0, main(), generatePassword(), seedAuth(), seedPermissions(), BOILERPLATE_VALUES, SeedCategory (+5 more)
+### Community 98 - "auth-actions/actions.ts"
+Cohesion: 0.15
+Nodes (16): bufferToHex(), hashPassword(), hexToBuffer(), verifyPassword(), @prisma/client@^7.2.0, main(), generatePassword(), seedAuth() (+8 more)
 
 ### Community 107 - "definitions.ts"
 Cohesion: 0.24
 Nodes (9): signup(), SignupPage(), DEFAULT_NEW_USER_PASSWORD, defaultNewUserPassword(), FormState, LoginFormSchema, passwordSchema(), signupFormSchema() (+1 more)
 
-### Community 112 - "ErrorCode"
-Cohesion: 0.20
-Nodes (10): ErrorCode, BAD_REQUEST, CONFLICT, FORBIDDEN, INTERNAL_ERROR, NOT_FOUND, PAYLOAD_TOO_LARGE, TOO_MANY_REQUESTS (+2 more)
+### Community 114 - "Badge"
+Cohesion: 0.12
+Nodes (20): fetchCustomer(), guardInterruptedMediaPlay(), isAbortError(), readError(), ScanDesk(), stopScanner(), CustomerView, RecentScan (+12 more)
 
 ### Community 181 - "(public)/_types/index.ts"
-Cohesion: 0.25
-Nodes (7): useLoginActions(), BrandPanelProps, LoginCardProps, LoginFormFieldsProps, LoginFormState, OAuthSectionProps, PasswordInputProps
+Cohesion: 0.21
+Nodes (11): login(), useLoginActions(), BrandPanelProps, LoginCardProps, LoginFormFieldsProps, LoginFormState, OAuthSectionProps, PasswordInputProps (+3 more)
 
-### Community 184 - "scan-desk.tsx"
-Cohesion: 0.18
-Nodes (14): CustomerView, fetchCustomer(), guardInterruptedMediaPlay(), isAbortError(), readError(), RecentScan, ScanDesk(), stopScanner() (+6 more)
+### Community 182 - "showcase-coverage.mjs"
+Cohesion: 0.22
+Nodes (6): components, missing, source, [uiArg, ...roots], uiDir, walk()
 
-### Community 186 - "reservations.service.ts"
-Cohesion: 0.08
-Nodes (27): components, missing, source, [uiArg, ...roots], uiDir, walk(), ContainerVariant, SecondarySidebar() (+19 more)
+### Community 184 - "vite-tsconfig-paths"
+Cohesion: 0.40
+Nodes (4): vite-tsconfig-paths@^6.1.1, @vitejs/plugin-react@^6.0.1, vite-tsconfig-paths, @vitejs/plugin-react
+
+### Community 186 - "proof-storage.ts"
+Cohesion: 0.27
+Nodes (12): ReservationsPolicy, formatDateTime(), PROOF_URL_TTL_SECONDS, isProofFilename(), LOCAL_PROOF_DIR, localProofPath(), readLocalProof(), removeProof() (+4 more)
 
 ### Community 188 - "Frontend Design"
 Cohesion: 0.29
 Nodes (6): Design principles, Frontend Design, Ground your designs in the subject matter, More on writing in design, Process: plan, review against the brief, build, critique, Restraint and self-critique
 
-### Community 190 - "admin/calendar/slot-delete.ts"
-Cohesion: 0.31
-Nodes (6): CalendarPolicy, RangeScheduleInput, idsForDeleteAll(), slotHasBooking(), SlotHold, RANGE_MAX_DAYS
+### Community 190 - "calendar.service.ts"
+Cohesion: 0.16
+Nodes (12): CalendarPolicy, ACTIVE_BOOKING, CalendarRepo, CalendarService, RangeScheduleInput, idsForDeleteAll(), slotHasBooking(), SlotHold (+4 more)
 
-### Community 202 - "app-settings.ts"
-Cohesion: 0.20
-Nodes (13): AppSettings, DEFAULT_APP_SETTINGS, parseAppSettings(), readBoolean(), readNumber(), readString(), BOOKING_LIMIT, LOGIN_LIMIT (+5 more)
+### Community 202 - "booking-rules.ts"
+Cohesion: 0.10
+Nodes (33): onFile(), BookingPolicy, BookingRepo, AppSettings, DEFAULT_APP_SETTINGS, parseAppSettings(), readBoolean(), readNumber() (+25 more)
 
 ## Knowledge Gaps
 - **9 isolated node(s):** `BAD_REQUEST`, `CONFLICT`, `FORBIDDEN`, `INTERNAL_ERROR`, `NOT_FOUND` (+4 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 866 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **102 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 863 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **113 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `range-scheduler.tsx`, `Button`, `booking-form.tsx`, `booking-form.tsx`, `users-client.tsx`, `Breadcrumbs And Nav`, `Design Systems from DESIGN.md`, `shadcn/ui`, `toggle-group.tsx`, `scan-desk.tsx`, `Styling & Customization`, `reservations.service.ts`, `settings-client.tsx`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `Input`, `Button`, `Card`, `nav-user.tsx`, `availability-calendar.tsx`, `Design Systems from DESIGN.md`, `shadcn/ui`, `Breadcrumbs And Nav`, `Badge`, `settings-client.tsx`, `Styling & Customization`, `range-scheduler.tsx`, `cn`?**
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `cn()` (e.g. with `Type scale` and `Use cn() for conditional classes`) actually correct?**
   _`cn()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BAD_REQUEST`, `CONFLICT`, `FORBIDDEN` to the rest of the system?**
   _9 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `next` be split into smaller, more focused modules?**
-  _Cohesion score 0.13900134952766532 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Button` to `range-scheduler.tsx`, `booking-form.tsx`, `booking-form.tsx`, `Breadcrumbs And Nav`, `package.json`, `toggle-group.tsx`, `dependencies`, `settings-client.tsx`, `next`, `app/layout.tsx`, `cn`, `user-management.service.ts`, `The Design System Page`, `prisma.ts`, `(public)/_types/index.ts`, `scan-desk.tsx`, `reservations.service.ts`, `users-client.tsx`, `app-settings.ts`, `definitions.ts`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
-- **Should `Button` be split into smaller, more focused modules?**
-  _Cohesion score 0.06115107913669065 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1294871794871795 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `Button` to `verifySession`, `Input`, `cn`, `Card`, `Breadcrumbs And Nav`, `package.json`, `prisma.ts`, `dependencies`, `dashboard-chart.tsx`, `settings-client.tsx`, `range-scheduler.tsx`, `app/layout.tsx`, `cn`, `The Design System Page`, `(public)/_types/index.ts`, `nav-user.tsx`, `availability-calendar.tsx`, `booking-rules.ts`, `definitions.ts`, `Badge`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Should `verifySession` be split into smaller, more focused modules?**
+  _Cohesion score 0.10685483870967742 - nodes in this community are weakly interconnected._
 - **Why does `Styling & Customization` connect `Styling & Customization` to `shadcn/SKILL.md`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._

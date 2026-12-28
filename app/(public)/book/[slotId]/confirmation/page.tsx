@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/app/_components/ui/card";
 import { isUuid } from "@/lib/booking-rules";
-import { BookingProgress } from "../../../_components/booking-progress";
+import { BookingProgress } from "../../../_components";
 import { LoyaltyPopup } from "./loyalty-popup";
 
 export const dynamic = "force-dynamic";

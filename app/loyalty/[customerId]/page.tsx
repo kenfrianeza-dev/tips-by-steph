@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/app/_components/ui/card";
-import { ShopShell } from "@/app/_components/shop-shell";
+import { ShopShell } from "@/app/_components";
 import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { LoyaltyCard } from "./loyalty-card";

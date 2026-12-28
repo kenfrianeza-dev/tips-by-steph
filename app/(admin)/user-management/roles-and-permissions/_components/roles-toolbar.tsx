@@ -1,7 +1,6 @@
 'use client';
 
-import { DataTableSearch } from '@/app/(admin)/user-management/_components/data-table-search';
-import { CreateRoleDialog } from '@/app/(admin)/user-management/_components/create-role-dialog';
+import { CreateRoleDialog, DataTableSearch } from '@/app/(admin)/user-management/_components';
 import type { Table } from '@tanstack/react-table';
 import type { Permission, RoleActionState, RoleWithPermissions } from '@/app/(admin)/user-management/roles-and-permissions/_types';
 

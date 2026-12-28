@@ -13,7 +13,7 @@ import {
 } from "@/app/_components/ui/card";
 import { BookingService } from "@/domain/booking/booking.service";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
-import { BookingProgress } from "../../_components/booking-progress";
+import { BookingProgress } from "../../_components";
 import { BookingForm } from "./booking-form";
 import { getAppSettings } from "@/lib/app-settings";
 

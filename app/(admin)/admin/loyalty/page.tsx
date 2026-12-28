@@ -3,7 +3,7 @@ import { Container, ContainerHeader } from "@/app/_components/container";
 import { verifySession } from "@/lib/auth";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { LoyaltyService } from "@/domain/loyalty/loyalty.service";
-import { LoyaltyList } from "./loyalty-list";
+import { LoyaltyList } from "@/app/(admin)/admin/loyalty/_components";
 import { getAppSettings } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";

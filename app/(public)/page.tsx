@@ -16,8 +16,7 @@ import {
 } from "@/app/_components/ui/empty";
 import { Separator } from "@/app/_components/ui/separator";
 import { BookingService } from "@/domain/booking/booking.service";
-import { AvailabilityCalendar } from "./_components/availability-calendar";
-import { BookingProgress } from "./_components/booking-progress";
+import { AvailabilityCalendar, BookingProgress } from "./_components";
 
 export const dynamic = "force-dynamic";
 

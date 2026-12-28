@@ -1,9 +1,6 @@
 import { redirect } from "next/navigation";
 import { verifySession } from "@/lib/auth";
-import { BrandPanel } from "@/app/(public)/_components/brand-panel";
-import { MobileBrandHeader } from "@/app/(public)/_components/mobile-brand-header";
-import { BackgroundLayer } from "@/app/(public)/_components/background-layer";
-import { LoginCard } from "@/app/(public)/_components/login-card";
+import { BackgroundLayer, BrandPanel, LoginCard, MobileBrandHeader } from "@/app/(public)/_components";
 
 export default async function LoginPage() {
   const session = await verifySession();

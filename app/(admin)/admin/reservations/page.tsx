@@ -3,7 +3,7 @@ import { Container, ContainerHeader } from "@/app/_components/container";
 import { verifySession } from "@/lib/auth";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";
 import { ReservationsService } from "@/domain/reservations/reservations.service";
-import { ReservationsList } from "./reservations-list";
+import { ReservationsList } from "@/app/(admin)/admin/reservations/_components";
 
 export const dynamic = "force-dynamic";
 

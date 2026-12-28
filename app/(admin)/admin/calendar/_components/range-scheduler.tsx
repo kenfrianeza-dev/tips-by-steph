@@ -39,7 +39,7 @@ import {
   WEEKDAY_VALUES,
 } from "@/lib/availability";
 import { formatSlotTime, isSlotTime } from "@/lib/booking-rules";
-import { createSlotsForRange } from "./actions";
+import { createSlotsForRange } from "@/app/(admin)/admin/calendar/actions";
 
 const WEEKDAYS = [
   { value: "0", label: "Sun" },

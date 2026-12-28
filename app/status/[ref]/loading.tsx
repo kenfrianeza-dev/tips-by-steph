@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/app/_components/ui/card";
 import { Skeleton } from "@/app/_components/ui/skeleton";
-import { ShopShell } from "@/app/_components/shop-shell";
+import { ShopShell } from "@/app/_components";
 
 export default function StatusLoading() {
   return (

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { Container, ContainerHeader } from "@/app/_components/container";
-import { DashboardClient } from "@/app/(admin)/dashboard/_components/dashboard-client";
+import { DashboardClient } from "@/app/(admin)/dashboard/_components";
 import { DashboardService } from "@/domain/dashboard/dashboard.service";
 import { verifySession } from "@/lib/auth";
 import { ErrorCode, isAppErrorCode } from "@/lib/errors";

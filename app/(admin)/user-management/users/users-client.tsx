@@ -12,14 +12,10 @@ import {
   useReactTable,
 } from '@tanstack/react-table';
 import { UserManagementPolicy } from '@/domain/user-management/user-management.policy';
-import { EditUserDialog } from '@/app/(admin)/user-management/_components/edit-user-dialog';
-import { DeleteUserDialog } from '@/app/(admin)/user-management/_components/delete-user-dialog';
+import { DeleteUserDialog, EditUserDialog } from '@/app/(admin)/user-management/_components';
 import { useUsersStore } from '@/app/(admin)/user-management/users/_store/use-users-store';
 import { useUserActions } from '@/app/(admin)/user-management/users/_hooks/use-user-actions';
-import { getUserColumns } from '@/app/(admin)/user-management/users/_components/users-columns';
-import { UsersToolbar } from '@/app/(admin)/user-management/users/_components/users-toolbar';
-import { UsersTable } from '@/app/(admin)/user-management/users/_components/users-table';
-import { UsersPagination } from '@/app/(admin)/user-management/users/_components/users-pagination';
+import { getUserColumns, UsersPagination, UsersTable, UsersToolbar } from '@/app/(admin)/user-management/users/_components';
 import type { UsersClientProps } from '@/app/(admin)/user-management/users/_types';
 
 /**

@@ -21,26 +21,11 @@ import { Button } from "@/app/_components/ui/button";
 import { Card } from "@/app/_components/ui/card";
 import { Separator } from "@/app/_components/ui/separator";
 import { Spinner } from "@/app/_components/ui/spinner";
-import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
+import { InfoLine } from "@/app/(admin)/admin/_components";
 import { cn } from "@/app/utils";
 import { adminFetchHeaders } from "@/lib/csrf";
 import { customerIdFromQr, formatDateTime, STAMP_UNDO_MS } from "@/lib/booking-rules";
-
-type CustomerView = {
-  name: string;
-  phone: string;
-  email: string;
-  points: number;
-  lastVisit: string | null;
-};
-
-type RecentScan = {
-  key: string;
-  customerId: string;
-  name: string;
-  stampedAt?: number;
-  undone?: boolean;
-};
+import type { CustomerView, RecentScan } from "@/app/(admin)/admin/scan/_types";
 
 async function fetchCustomer(customerId: string) {
   const response = await fetch(`/api/loyalty/${customerId}`);

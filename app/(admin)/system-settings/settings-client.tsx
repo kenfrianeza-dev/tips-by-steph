@@ -6,9 +6,7 @@ import { Container } from '@/app/_components/container';
 import { SystemSettingsPolicy } from '@/domain/system/system-settings.policy';
 import { useSettingsStore } from '@/app/(admin)/system-settings/_store/use-settings-store';
 import { useSettingsActions } from '@/app/(admin)/system-settings/_hooks/use-settings-actions';
-import { ICON_MAP } from '@/app/(admin)/system-settings/_components/settings-icon-map';
-import { SettingsList } from '@/app/(admin)/system-settings/_components/settings-list';
-import { SettingsEmptyState } from '@/app/(admin)/system-settings/_components/settings-empty-state';
+import { ICON_MAP, SettingsEmptyState, SettingsList } from '@/app/(admin)/system-settings/_components';
 import type { MenuItems } from '@/app/_components/secondary-sidebar/_types';
 import type { SettingsClientProps } from '@/app/(admin)/system-settings/_types';
 

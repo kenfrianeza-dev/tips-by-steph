@@ -17,29 +17,15 @@ import {
   EmptyTitle,
 } from "@/app/_components/ui/empty";
 import { Separator } from "@/app/_components/ui/separator";
-import { InfoLine } from "@/app/(admin)/admin/_components/info-line";
 import {
+  InfoLine,
   SearchFilterBar,
   useListFilter,
   type FilterOption,
-} from "@/app/(admin)/admin/_components/search-filter-bar";
+} from "@/app/(admin)/admin/_components";
 import { ProofPreview } from "./proof-preview";
 import { ReservationActions } from "./reservation-actions";
-
-export type ReservationListItem = {
-  id: string;
-  status: string;
-  service: string;
-  customer: {
-    id: string;
-    name: string;
-    phone: string;
-    email: string;
-  };
-  scheduleLabel: string;
-  createdLabel: string;
-  proofUrl: string | null;
-};
+import type { ReservationListItem } from "@/app/(admin)/admin/reservations/_types";
 
 const STATUS_FILTERS: FilterOption[] = [
   { value: "all", label: "All statuses" },

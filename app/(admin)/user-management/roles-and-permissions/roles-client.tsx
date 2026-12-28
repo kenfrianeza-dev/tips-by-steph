@@ -12,14 +12,10 @@ import {
   useReactTable,
 } from '@tanstack/react-table';
 import { UserManagementPolicy } from '@/domain/user-management/user-management.policy';
-import { EditRoleDialog } from '@/app/(admin)/user-management/_components/edit-role-dialog';
-import { DeleteRoleDialog } from '@/app/(admin)/user-management/_components/delete-role-dialog';
+import { DeleteRoleDialog, EditRoleDialog } from '@/app/(admin)/user-management/_components';
 import { useRolesStore } from '@/app/(admin)/user-management/roles-and-permissions/_store/use-roles-store';
 import { useRoleActions } from '@/app/(admin)/user-management/roles-and-permissions/_hooks/use-role-actions';
-import { getRolesColumns } from '@/app/(admin)/user-management/roles-and-permissions/_components/roles-columns';
-import { RolesToolbar } from '@/app/(admin)/user-management/roles-and-permissions/_components/roles-toolbar';
-import { RolesTable } from '@/app/(admin)/user-management/roles-and-permissions/_components/roles-table';
-import { RolesPagination } from '@/app/(admin)/user-management/roles-and-permissions/_components/roles-pagination';
+import { getRolesColumns, RolesPagination, RolesTable, RolesToolbar } from '@/app/(admin)/user-management/roles-and-permissions/_components';
 import type { RolesClientProps } from '@/app/(admin)/user-management/roles-and-permissions/_types';
 
 /**
